@@ -1,6 +1,6 @@
 # Changelog
 
-## 15.0.0 (Not Released Yet)
+## 15.0.0
 
 ### New features
 
