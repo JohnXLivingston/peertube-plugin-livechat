@@ -566,3 +566,6 @@ enable_users_regexp_description: "Po povolení této funkce budou moci streameř
   speciálně upravený regulární výraz a způsobit botovi odmítnutí služby.\n"
 enable_users_regexp: Povolit regulární výrazy pro zakázaná slova v chatovacích 
   místnostech
+restart_prosody_html: |
+  Pokud chatovací server (Prosody) nefunguje, můžete se jej pokusit restartovat kliknutím na:
+  <a class="peertube-plugin-livechat-restart-prosody">Restartovat Prosody</a>.
