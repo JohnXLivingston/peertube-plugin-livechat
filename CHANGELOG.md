@@ -1,5 +1,11 @@
 # Changelog
 
+## ??? (Not Released Yet)
+
+### Minor changes and fixes
+
+* Translation updates.
+
 ## 15.0.0
 
 ### New features
