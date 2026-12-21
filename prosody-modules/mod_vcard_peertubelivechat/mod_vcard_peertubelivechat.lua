@@ -20,38 +20,75 @@ local cache_user = {}; -- keeps track of vCards requests. Foreach "who", keeps t
 local peertube_url = assert(module:get_option_string("peertubelivechat_vcard_peertube_url", nil), "'peertubelivechat_vcard_peertube_url' is a required option");
 if peertube_url:sub(-1,-1) == "/" then peertube_url = peertube_url:sub(1,-2); end
 
+local peertube_public_url = module:get_option_string("peertubelivechat_vcard_peertube_public_url", nil);
+if peertube_public_url and peertube_public_url:sub(-1,-1) == "/" then peertube_public_url = peertube_public_url:sub(1,-2); end
+
+local function get_avatar_url(avatar)
+  -- null
+  if type(avatar) ~= "table" then
+    return nil;
+  end
+  if type(avatar.fileUrl) == "string" and avatar.fileUrl ~= "" then
+    local url = avatar.fileUrl;
+
+    -- Use the internal url instead of the public one if we can
+    if peertube_public_url and url:sub(1, #peertube_public_url + 1) == peertube_public_url .. "/" then
+      url = peertube_url .. url:sub(#peertube_public_url + 1);
+    end
+    return url;
+  end
+
+  if type(avatar.path) == "string" and avatar.path ~= "" then
+    return peertube_url .. avatar.path;
+  end
+  return nil;
+end
+
 local function read_avatar_url(ret)
   -- Note:
-  -- * before Peertube v6.0.0: using ret.avatar
+  -- * before Peertube v6.0.0: using ret.avatar (deprecated)
   -- * after Peertube v6.0.0: using ret.avatars, searching for width 48, or for the smallest width
-  if ret.avatar and ret.avatar.path then
-    module:log("debug", "User avatar path (Peertube < v6): %s", peertube_url .. ret.avatar.path);
-    return peertube_url .. ret.avatar.path;
-  end
+  local url;
   local min_width = 100000;
-  local min_path = nil;
+  local min_url = nil;
   if ret.avatars and type(ret.avatars) == "table" then
     for _, avatar in ipairs(ret.avatars) do
-      if avatar.path and avatar.width then
+      url = get_avatar_url(avatar);
+      -- https://github.com/JohnXLivingston/peertube-plugin-livechat/issues/736
+      -- seems that in some case, avatar.width is a table... So we check that it is a number.
+      if url and type(avatar.width) == "number" then
         if (avatar.width == 48) then
-          module:log("debug", "User avatar path (Peertube >= v6, width 48): %s", peertube_url .. avatar.path);
-          return peertube_url .. avatar.path;
+          module:log("debug", "User avatar url (Peertube >= v6, width 48): %s", url);
+          return url;
         end
-        -- https://github.com/JohnXLivingston/peertube-plugin-livechat/issues/736
-        -- seems that in some case, avatar.width is a table... So we check that it is a number.
-        if (type(avatar.width) == 'number' and avatar.width < min_width) then;
-          min_path = avatar.path;
+        if (avatar.width < min_width) then
+          min_url = url;
           min_width = avatar.width;
         end
       end
     end
-    if min_path then
-      module:log("debug", "User avatar path (Peertube >= v6, minimal width): %s", peertube_url .. min_path);
-      return peertube_url .. min_path;
+    if min_url then
+      module:log("debug", "User avatar url (Peertube >= v6, minimal width): %s", min_url);
+      return min_url;
     end
+  end
+  url = get_avatar_url(ret.avatar);
+  if url then
+    module:log("debug", "User avatar url (Peertube < v6): %s", url);
+    return url;
   end
   module:log("debug", "Cant find user avatar url");
   return nil;
+end
+
+local function safe_callback(reject, who, fn)
+  return function (...)
+    local ok, err = pcall(fn, ...);
+    if not ok then
+      module:log("error", "Error while loading vCard for %s: %s", who, err);
+      reject("Error while loading vCard for " .. who .. ": " .. tostring(err));
+    end
+  end
 end
 
 module:hook("iq-get/bare/vcard-temp:vCard", function (event)
@@ -71,9 +108,9 @@ module:hook("iq-get/bare/vcard-temp:vCard", function (event)
     local p = promise.new(function(resolve, reject)
       local url = peertube_url .. '/api/v1/accounts/' .. uh.urlencode(who);
       module:log("debug", "Calling Peertube API: %s", url);
-      http.request(url, { accept = "application/json" }, function (body, code)
+      http.request(url, { accept = "application/json" }, safe_callback(reject, who, function (body, code)
         if not(math.floor(code / 100) == 2) then
-          reject("Rejected by API for " .. who .. ": " .. body);
+          reject("Rejected by API for " .. who .. ": " .. tostring(body));
           return;
         end
 
@@ -92,9 +129,9 @@ module:hook("iq-get/bare/vcard-temp:vCard", function (event)
         end
 
         module:log("debug", "Downloading user avatar using %s", avatar_url);
-        http.request(avatar_url, {}, function (body, code, response)
+        http.request(avatar_url, {}, safe_callback(reject, who, function (body, code, response)
           if not(math.floor(code / 100) == 2) then
-            reject("Cant load avatar for " .. who .. ": " .. body);
+            reject("Cant load avatar for " .. who .. ": " .. tostring(body));
             return;
           end
           if not (response and response.headers and response.headers["content-type"]) then
@@ -113,8 +150,8 @@ module:hook("iq-get/bare/vcard-temp:vCard", function (event)
           vcard_temp:up();
           resolve(vcard_temp);
           return;
-        end)
-      end);
+        end))
+      end));
     end);
     from_cache = { last_fetch_time = gettime(), promise = p };
     cache_user[who] = from_cache;

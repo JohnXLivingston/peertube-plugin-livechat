@@ -54,8 +54,8 @@ export class ChannelHomeElement extends LivechatElement {
         ${this._channels?.map((channel) => html`
           <li>
             <a href="${channel.livechatConfigurationUri}" aria-hidden="true">
-              ${channel.avatar
-                ? html`<img class="avatar channel" src="${channel.avatar.path}">`
+              ${channel.avatar && (channel.avatar.fileUrl ?? channel.avatar.path)
+                ? html`<img class="avatar channel" src="${channel.avatar.fileUrl ?? channel.avatar.path ?? ''}">`
                 : html`<div class="avatar channel initial gray"></div>`
               }
             </a>
