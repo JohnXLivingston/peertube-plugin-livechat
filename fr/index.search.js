@@ -47,7 +47,7 @@ Clients XMPPSe connecter au tchat avec un client XMPP
 Pour les streameur⋅eusesComment mettre en place le tchat pour vos diffusions en direct
 Quelques basiquesQuelques informations de base sur comment configurer et utiliser le tchat pour vos directs
 Configuration de la chaîneConfiguration des salons de discussion des chaînes Peertube
-AnnouncementsRoom owners and administrators can send special announcements in the chat.
+AnnoncesLes propriétaires et administrateur⋅rice⋅s de salon peuvent envoyer des annonces dans le chat.
 ModérationFonctions de modération avancées du plugin peertube-plugin-livechat
 Conditions d'utilisationConfigurer les conditions d'utilisation des tchats de la chaîne
 Mode lentMode lent du plugin peertube-plugin-livechat
@@ -74,7 +74,7 @@ Clients XMPPSe connecter au tchat avec un client XMPP
 Pour les streameur⋅eusesComment mettre en place le tchat pour vos diffusions en direct
 Quelques basiquesQuelques informations de base sur comment configurer et utiliser le tchat pour vos directs
 Configuration de la chaîneConfiguration des salons de discussion des chaînes Peertube
-AnnouncementsRoom owners and administrators can send special announcements in the chat.
+AnnoncesLes propriétaires et administrateur⋅rice⋅s de salon peuvent envoyer des annonces dans le chat.
 ModérationFonctions de modération avancées du plugin peertube-plugin-livechat
 Conditions d'utilisationConfigurer les conditions d'utilisation des tchats de la chaîne
 Mode lentMode lent du plugin peertube-plugin-livechat
@@ -86,7 +86,7 @@ Tâches / listes de choses à faireVous pouvez gérer les tâches et les listes 
 Moderation notesPlugin peertube-plugin-livechat moderation notes
 Bot de tchatConfiguration du bot de tchat
 Special charactersThe bot can automatically moderate messages containing too many special characters.
-No duplicate messageThe bot can automatically moderate duplicate messages.
+No duplicate messageLe bot peut automatiquement modérer les messages en double.
 Mots interditsLe bot peut automatiquement modérer les messages contenant des mots interdits.
 Messages pré-enregistrésLe bot peut envoyer des messages périodiquement.
 CommandesLe bot peut répondre à différentes commandes.`,description:"Documentation utilisateur⋅rice du plugin peertube-plugin-livechat",tags:[],title:"Documentation utilisateur⋅rice",uri:"/peertube-plugin-livechat/fr/documentation/user/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation d'installation",content:`Je viens juste d’installer/mettre-à-jour le plugin, mais rien ne se passe Si vous venez juste d’installer/mettre-à-jour le plugin, et que rien ne se passe (pas de tchat, pas de paramètres, des boutons qui ne fonctionnent pas dans les paramètres, …), essayez juste de recharger la page.
@@ -98,7 +98,8 @@ Dans ce cas, essayez de changer le paramètre “Url Peertube pour les appels d�
 Veuillez vous référer à la page d’aide pour ce paramètre.
 Websocket Si tout est OK d’après l’outil de diagnostique, mais que la fenêtre de tchat reste vide : cela peut être un soucis Websocket. Depuis la version 5.0.0 de Peertube, il y a de la configuration supplémentaire à faire du côté du serveur. Vérifiez avec les administrateur⋅rices de votre instance s’iels n’ont pas oublié d’appliquer les changements listés dans les notes de version 5.0.0 de Peertube.
 Vous pouvez confirmer si c’est un problème de Websocket en ouvrant la console de votre navigateur, et en vérifiant s’il y a des journaux d’erreur mentionnant une connexion Websocket échouée.
-Si vous ne pouvez pas corriger cela tout de suite, vous pouvez déactiver Websocket en décochant “Désactiver Websocket” dans la page des paramètres du plugin. En pareil cas, vous devriez aussi décocher “Ne pas publier les informations de tchats”, car la fédération du tchat ne fonctionnera pas sans Websocket.`,description:"Quelques erreurs classiques, et solutions de contournement.",tags:[],title:"En cas de problème",uri:"/peertube-plugin-livechat/fr/documentation/installation/troubleshooting/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation administrateur⋅rice",content:`Cette section décrit la page de configuration du plugin.
+Si vous ne pouvez pas corriger cela tout de suite, vous pouvez déactiver Websocket en décochant “Désactiver Websocket” dans la page des paramètres du plugin. En pareil cas, vous devriez aussi décocher “Ne pas publier les informations de tchats”, car la fédération du tchat ne fonctionnera pas sans Websocket.
+Redémarrer le serveur de tchat Information Cette fonctionnalité arrive avec le plugin livechat version 15.0.0. Si le tchat ne fonctionne pas correctement, vous pouvez redémarrer le serveur de tchat (Prosody) depuis la page des paramètres du plugin : un bouton est prévu à cet effet, juste en dessous du bouton de l’outil de diagnostic.`,description:"Quelques erreurs classiques, et solutions de contournement.",tags:[],title:"En cas de problème",uri:"/peertube-plugin-livechat/fr/documentation/installation/troubleshooting/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation administrateur⋅rice",content:`Cette section décrit la page de configuration du plugin.
 Conditions d’utilisation du tchat de la chaîne Vous pouvez configurer un message de “conditions d’utilisation” qui sera affiché aux utilisateur⋅rices qui rejoignent vos salons de discussion.
 Pour plus d’informations sur cette fonctionnalité, veuillez vous référer à la documentation des conditions d’utilisations de la chaîne.
 Information La modification de ce paramètre redémarre le serveur de tchat et tous les utilisateur⋅rices seront déconnecté⋅es pendant une courte période.
@@ -241,7 +242,7 @@ Raison Raison à affiche à côté des messages supprimés
 Également modérer les messages des modérateur⋅rices Par défaut, les messages des modérateur⋅rices ne seront pas affectés par cette fonctionnalité. En cochant cette option, leur messages seront également supprimés.`,description:"The bot can automatically moderate messages containing too many special characters.",tags:[],title:"Special characters",uri:"/peertube-plugin-livechat/fr/documentation/user/streamers/bot/special_chars/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation utilisateur⋅rice > Pour les streameur⋅euses > Bot de tchat",content:`Pas de message en double Information Cette fonctionnalité arrive avec le plugin livechat version 12.0.0. Configuration En activant cette option, le robot de modération modérera automatiquement les messages en double. Cela signifie que si un⋅e utilisateur⋅rice envoie deux fois le même message en l’espace de X secondes, le deuxième message sera supprimé.
 Intervalle de temps Intervalle, en secondes, pendant lequel un⋅e utilisateur⋅rice ne peut pas renvoyer le même message.
 Raison Raison à affiche à côté des messages supprimés
-Également modérer les messages des modérateur⋅rices Par défaut, les messages des modérateur⋅rices ne seront pas affectés par cette fonctionnalité. En cochant cette option, leur messages seront également supprimés.`,description:"The bot can automatically moderate duplicate messages.",tags:[],title:"No duplicate message",uri:"/peertube-plugin-livechat/fr/documentation/user/streamers/bot/no_duplicate/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation administrateur⋅rice",content:`Les utilisateur⋅rices qui ne sont pas connecté⋅es à votre instance Peertube rejoignent le chat en utilisant des “comptes anonymes” (iels peuvent librement choisir un surnom, et se verront attribuer un avatar aléatoire).
+Également modérer les messages des modérateur⋅rices Par défaut, les messages des modérateur⋅rices ne seront pas affectés par cette fonctionnalité. En cochant cette option, leur messages seront également supprimés.`,description:"Le bot peut automatiquement modérer les messages en double.",tags:[],title:"No duplicate message",uri:"/peertube-plugin-livechat/fr/documentation/user/streamers/bot/no_duplicate/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation administrateur⋅rice",content:`Les utilisateur⋅rices qui ne sont pas connecté⋅es à votre instance Peertube rejoignent le chat en utilisant des “comptes anonymes” (iels peuvent librement choisir un surnom, et se verront attribuer un avatar aléatoire).
 Vous pouvez activer des méthodes d’authentification externes pour permettre aux utilisateur⋅rices de créer des comptes pour tchater. Dans ce cas, leur pseudo et leur avatar seront automatiquement initialisés avec les informations du compte distant.
 Ces “utilisateur⋅rices de comptes externes” seront plus faciles à modérer que les comptes anonymes.
 Cela permet également à l’utilisateur⋅ice de rejoindre le tchat sans créer de compte Peertube (dans le cas où votre instance a fermé l’enregistrement par exemple, ou sans attendre l’approbation du compte).
@@ -268,14 +269,14 @@ Si vous pensez à un fournisseur standard qui n’est pas disponible, vous pouve
 En cas de problème Si le bouton n’apparaît pas pour les utilisateur⋅rices finaux, il se peut qu’il y ait un problème de configuration. Vous pouvez essayer l’outil de diagnostic pour obtenir plus d’informations.
 Note : si vous êtes connecté⋅e à votre compte Peertube, le bouton ne s’affichera jamais. Utilisez une fenêtre de navigation privée pour tester.
 Si le bouton s’affiche mais ne fonctionne pas, vérifiez les journaux de Peertube. Cela peut être dû au fait que le service distant n’utilise pas des scopes ou des noms d’attributs standard.
-Plus à venir… D’autres méthodes d’authentification seront mises en œuvre à l’avenir.`,description:"Paramètres du Plugin Peertube Livechat - Authentification Externe",tags:[],title:"Authentification externe",uri:"/peertube-plugin-livechat/fr/documentation/admin/external_auth/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation",content:` Information Avant de mettre à jour le plugin vers une nouvelle version majeure, merci de lire les notes de version, et la liste des éventuelles modifications non rétro-compatibles : CHANGELOG.
+À suivre D’autres méthodes d’authentification seront mises en œuvre à l’avenir.`,description:"Paramètres du Plugin Peertube Livechat - Authentification Externe",tags:[],title:"Authentification externe",uri:"/peertube-plugin-livechat/fr/documentation/admin/external_auth/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation",content:` Information Avant de mettre à jour le plugin vers une nouvelle version majeure, merci de lire les notes de version, et la liste des éventuelles modifications non rétro-compatibles : CHANGELOG.
 Astuce Pour installer ou mettre à jour ce plugin, utilisez simplement l’interface web d’administration de votre Peertube.
 Vous trouverez ci-dessous d’autres instructions :
 En cas de problèmeQuelques erreurs classiques, et solutions de contournement.
 Problème connu : compatibilité CPUPour l'instant le plugin ne supporte de base que les architectures CPU x86_64 et arm64. Veuillez trouver ici des instructions pour le faire fonctionner sur d'autres architectures CPU.
 Mise à jour depuis une version antérieure à 6.0.0Notes importantes pour la mise à jour depuis une ancienne version du plugin.`,description:"Installation du plugin peertube-plugin-livechat",tags:[],title:"Documentation d'installation",uri:"/peertube-plugin-livechat/fr/documentation/installation/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation utilisateur⋅rice > Pour les streameur⋅euses > Bot de tchat",content:`Vous pouvez configurer quelques mots qui seront automatiquement modérés par le bot (les messages contenant de tels mots seront instantanément supprimés). Vous pouvez aussi ajouter une raison optionnelle, qui sera affichée à la place des messages supprimés. Quelques exemples de configuration sont fournis sur la page de documentation.
-You can fill several “Mots ou expressions interdites” lines. When a user sends a message that match the configured criteria, the message will automatically be deleted.
-Mots ou expressions interdites Here you can configure several words, group of words, or “regular expressions”.
+Vous pouvez remplir plusieurs lignes «Mots ou expressions interdites"». Quand un⋅e utilisateur⋅rice envoie un message qui correspond à l’un des critère configuré, le message sera automatiquement supprimé.
+Mots ou expressions interdites Dans ce champs, vous pouvez configurer plusieurs mots, groupes de mots, ou «expressions régulières».
 Each time a user sends a message, these words will be tested. If the message contains one of them, the message will be deleted.
 Vous pouvez par exemple remplir ce champs avec une liste d’insultes.
 Pour avoir quelques exemples, merci de vous référer aux suggestions de mots interdits.
@@ -435,8 +436,8 @@ Vous pouvez ajouter ici plusieurs fichiers de configuration.
 Vous pouvez activer/désactiver chaque fichier.
 Les fichiers sont chargés dans l’ordre alphabétique. Vous pouvez utiliser des préfixes numériques pour facilement en définir l’ordre.
 Information Vous pouvez également modifier ces règles de pare-feu directement sur le serveur, dans le répertoire plugins/data/peertube-plugin-livechat/prosody/mod_firewall_config/. Les noms de fichiers doivent uniquement contenir des caractères alphanumériques, des traits de soulignement et des tirets. L’extension doit être .pfw, ou .pfw.disabled si vous souhaitez désactiver un fichier. Assurez-vous que l’utilisateur système peertube dispose des droits d’écriture sur ces fichiers, sinon l’interface web d’édition échouera. Une fois ces fichiers modifiés, vous devez recharger prosody. Cela peut être fait en enregistrant les paramètres du plugin, ou en sauvegardant la configuration de mod_firewall dans l’interface web, ou encore en redémarrant PeerTube.
-When you save the configuration, the server will automatically reload it, and your rules will apply immediatly. You can check that there is no parsing error in the Prosody error log. To do so, you can read the plugins/data/peertube-plugin-livechat/prosody/prosody.err file, or use the diagnostic tool that will show last Prosody errors.
-Examples Don’t hesitate to share your rules. To do so, you can for example edit this page.`,description:"Configurations avancées du pare-feu pour le serveur Prosody",tags:[],title:"mod_firewall Prosody",uri:"/peertube-plugin-livechat/fr/documentation/admin/mod_firewall/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation utilisateur⋅rice > Pour les streameur⋅euses > Bot de tchat",content:`Vous pouvez configurer le bot pour répondre à des commandes. Une commande est un message qui commence par un “!”, comme par exemple “!help” qui appellera la commande “help”.
+En sauvegardant la configuration, celle-ci sera rechargée automatiquement par le serveur. Vous pouvez vérifier l’absence d’erreur d’interprétation dans les journaux d’erreur de Prosody. Pour cela, vous pouvez lire le contenu de plugins/data/peertube-plugin-livechat/prosody/prosody.err ou utiliser l’outil de diagnostic qui indique les erreurs Prosody.
+Exemples N’hésitez pas à partager vos règles. Pour cela, vous pouvez par exemple éditer cette page.`,description:"Configurations avancées du pare-feu pour le serveur Prosody",tags:[],title:"mod_firewall Prosody",uri:"/peertube-plugin-livechat/fr/documentation/admin/mod_firewall/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation utilisateur⋅rice > Pour les streameur⋅euses > Bot de tchat",content:`Vous pouvez configurer le bot pour répondre à des commandes. Une commande est un message qui commence par un “!”, comme par exemple “!help” qui appellera la commande “help”.
 Vous pouvez paramétrer différentes commandes.
 Commande La commande, sans le “!” au début. Par exemple “help”, “sponsor”, …
 Message Le message à envoyer.`,description:"Le bot peut répondre à différentes commandes.",tags:[],title:"Commandes",uri:"/peertube-plugin-livechat/fr/documentation/user/streamers/bot/commands/index.html"},{breadcrumb:"Peertube plugin livechat > Contribuer",content:`Toujours annoncer les fonctionnalités sur lesquelles vous voulez travailler en créant un ticket ou en commentant un ticket existant, avant de commencer à travailler dessus.Et annoncez clairement à la communauté que vous commencez à travailler dessus. Ceci afin d’éviter que plusieurs personnes travaillent sur la même chose et entrent en conflit.
@@ -744,7 +745,7 @@ Ce lien «Salons de discussion» vous emmène sur une liste de vos chaînes. En 
 Ici vous pouvez configurer :
 Conditions d’utilisation du tchat de la chaîne Valeur par défaut pour Silencier les utilisateur⋅rices anonymes Le mode lent Le bot de tchat Emojis personnalisés Nouvelles fonctionnalités à venir… `,description:"Configuration des salons de discussion des chaînes Peertube",tags:[],title:"Configuration de la chaîne",uri:"/peertube-plugin-livechat/fr/documentation/user/streamers/channel/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation utilisateur⋅rice",content:` Quelques basiquesQuelques informations de base sur comment configurer et utiliser le tchat pour vos directs
 Configuration de la chaîneConfiguration des salons de discussion des chaînes Peertube
-AnnouncementsRoom owners and administrators can send special announcements in the chat.
+AnnoncesLes propriétaires et administrateur⋅rice⋅s de salon peuvent envoyer des annonces dans le chat.
 ModérationFonctions de modération avancées du plugin peertube-plugin-livechat
 Conditions d'utilisationConfigurer les conditions d'utilisation des tchats de la chaîne
 Mode lentMode lent du plugin peertube-plugin-livechat
@@ -756,15 +757,15 @@ Tâches / listes de choses à faireVous pouvez gérer les tâches et les listes 
 Moderation notesPlugin peertube-plugin-livechat moderation notes
 Bot de tchatConfiguration du bot de tchat
 Special charactersThe bot can automatically moderate messages containing too many special characters.
-No duplicate messageThe bot can automatically moderate duplicate messages.
+No duplicate messageLe bot peut automatiquement modérer les messages en double.
 Mots interditsLe bot peut automatiquement modérer les messages contenant des mots interdits.
 Messages pré-enregistrésLe bot peut envoyer des messages périodiquement.
-CommandesLe bot peut répondre à différentes commandes.`,description:"Comment mettre en place le tchat pour vos diffusions en direct",tags:[],title:"Pour les streameur⋅euses",uri:"/peertube-plugin-livechat/fr/documentation/user/streamers/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation utilisateur⋅rice > Pour les streameur⋅euses",content:` Information Cette fonctionnalité arrive avec le plugin livechat version 12.0.0. Room owners and administrators can send special announcements in the chat.
-These messages will be more visible than standard messages.
-To send announcements, owners and administrators will have a “Type de message” selector on the top of the message field:
-There are several message types:
-Standard: to send a standard message. Mise en évidence: these messages will simply be highlighted in a blue box. Annonce: these messages will be in a green box, and a bold “Annonce” title will be added. Avertissement: these messages will be in a rend box, and a bold “Annonce” title will be added. Information User that are not owner or administrator of the chatroom can’t send such messages.
-Avertissement Note: Standards XMPP clients will display announcements as standard messages.`,description:"Room owners and administrators can send special announcements in the chat.",tags:[],title:"Announcements",uri:"/peertube-plugin-livechat/fr/documentation/user/streamers/announcements/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation utilisateur⋅rice > Pour les streameur⋅euses",content:` Avertissement Cette section est encore incomplète.
+CommandesLe bot peut répondre à différentes commandes.`,description:"Comment mettre en place le tchat pour vos diffusions en direct",tags:[],title:"Pour les streameur⋅euses",uri:"/peertube-plugin-livechat/fr/documentation/user/streamers/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation utilisateur⋅rice > Pour les streameur⋅euses",content:` Information Cette fonctionnalité arrive avec le plugin livechat version 12.0.0. Les propriétaires et administrateur⋅rice⋅s de salon peuvent envoyer des annonces dans le chat.
+Ces messages seront plus visibles que des messages standards.
+Les propriétaires et administrateur⋅ice⋅s de salon peuvent utiliser le sélecteur “Type de message” en haut du champ message :
+Il existe différent types de messages :
+Standard : message standard. Mise en évidence : messages surlignés en bleu. Annonce : ces messages seront surlignés en vert et complétés d’un titre “Annonce” en gras. Avertissement : ces messages seront surlignés en rouge et complétés d’un titre “Annonce” en gras. Information User that are not owner or administrator of the chatroom can’t send such messages.
+Avertissement Note : Les clients XMPP affichent les annonces comme des messages standards.`,description:"Les propriétaires et administrateur⋅rice⋅s de salon peuvent envoyer des annonces dans le chat.",tags:[],title:"Annonces",uri:"/peertube-plugin-livechat/fr/documentation/user/streamers/announcements/index.html"},{breadcrumb:"Peertube plugin livechat > Documentation > Documentation utilisateur⋅rice > Pour les streameur⋅euses",content:` Avertissement Cette section est encore incomplète.
 Avertissement Cette page décrit le comportement des versions de livechat >= 10.0.0. Il y a eu quelques changements dans la façon dont nous gérons les droits d’accès pour les administrateur⋅rices et modérateur⋅rices de Peertube.
 Le bot de tchat Vous pouvez utiliser un bot de tchat, qui vous aidera pour la modération. Veuillez vous référer à la documentation du bot de tchat pour plus d’informations.
 Accéder aux outils de modération Vous pouvez accéder aux paramètres de la salle et aux outils de modération en utilisant le menu déroulant du tchat en haut à droite de celui-ci.
@@ -783,7 +784,7 @@ Vous pouvez promouvoir des utilisateur⋅rices en tant que modérateur⋅rices, 
 Anonymiser les actions de modération Information Cette fonctionnalité arrive avec le plugin livechat version 11.0.0. Il est possible d’anonymiser les actions de modération, afin d’éviter de divulguer qui bannit/expulse/… les participant⋅es.
 Pour activer ou désactiver cette fonctionnalité, utilisez le menu déroulant du chat, puis ouvrez le menu “configurer”. Dans le formulaire, vous trouverez une case à cocher “Anonymiser les actions de modération”.
 Vous pouvez choisir d’activer ou de désactiver cette fonctionnalité pour les nouveaux salons de discussion sur la page de configuration de la chaîne.
-Recherche dans l’historique des messages des participant⋅es Information Cette fonctionnalité arrive avec le plugin livechat version 11.0.0. En tant qu’administrateur⋅rice ou propriétaire d’un sallon, vous pouvez rechercher tous les messages envoyés par un⋅e participant⋅e donné⋅e.
+Recherche dans l’historique des messages des participant⋅es Information Cette fonctionnalité arrive avec le plugin livechat version 11.0.0. En tant qu’administrateur⋅rice ou propriétaire d’un salon, vous pouvez rechercher tous les messages envoyés par un⋅e participant⋅e donné⋅e.
 Pour ce faire, plusieurs possibilités s’offrent à vous :
 utiliser l’action “Rechercher tous les messages” dans le menu déroulant à côté des participant⋅es dans la barre latérale utilisation de l’action “Rechercher tous les messages” dans le menu déroulant à côté des messages de tchat Astuce Pour avoir plus d’espace et une meilleure lisibilité, ouvrez le tchat en mode pleine page.
 Dans les résultats de la recherche, plusieurs informations sont affichées à droite du pseudo de la personne participante :
@@ -887,7 +888,7 @@ Vous pouvez activer un bot de tchat dans vos salons. La configuration du bot se 
 Pour accéder à cette page, veuillez vous référer à la documentation sur la configuration des chaînes.
 Une fois ici, vous pouvez activer le bot, et configurer quelques options :
 Special charactersThe bot can automatically moderate messages containing too many special characters.
-No duplicate messageThe bot can automatically moderate duplicate messages.
+No duplicate messageLe bot peut automatiquement modérer les messages en double.
 Mots interditsLe bot peut automatiquement modérer les messages contenant des mots interdits.
 Messages pré-enregistrésLe bot peut envoyer des messages périodiquement.
 CommandesLe bot peut répondre à différentes commandes.
@@ -906,7 +907,7 @@ Clients XMPPSe connecter au tchat avec un client XMPP
 Pour les streameur⋅eusesComment mettre en place le tchat pour vos diffusions en direct
 Quelques basiquesQuelques informations de base sur comment configurer et utiliser le tchat pour vos directs
 Configuration de la chaîneConfiguration des salons de discussion des chaînes Peertube
-AnnouncementsRoom owners and administrators can send special announcements in the chat.
+AnnoncesLes propriétaires et administrateur⋅rice⋅s de salon peuvent envoyer des annonces dans le chat.
 ModérationFonctions de modération avancées du plugin peertube-plugin-livechat
 Conditions d'utilisationConfigurer les conditions d'utilisation des tchats de la chaîne
 Mode lentMode lent du plugin peertube-plugin-livechat

@@ -164,12 +164,12 @@ Los clientes XMPP deben usar este puerto para conectarse.
 Cámbielo si este puerto ya está en uso en su servidor.
 Puede mantener este puerto cerrado con su cortafuegos por ahora, no se accederá desde el mundo exterior.
 Nota: esto podría cambiar en un futuro cercano, ya que está previsto agregar una función para activar las conexiones externas.
-Client to server network interfaces The network interfaces to listen on for client to server connections.
-This setting is provided for advanced users. Don’t change this setting if you don’t fully understand what it means.
-List of IP to listen on, coma separated (spaces will be stripped).
-You can use «*» to listen on all IPv4 interfaces, and «::» for all IPv6.
-Examples:
-*, :: * 127.0.0.1, ::1 127.0.0.1, ::1, 172.18.0.42 Habilitar componentes externos personalizados de Prosody This setting enable XMPP external components to connect to the server. By default, this option only allows connections from localhost components. You have to change the “Interfaces de red de componentes externos de Prosody” value to listen on other network interfaces.
+Interfaces de red cliente a servidor Las interfaces de red para escuchar las conexiones c2s (client to server).
+Este parámetro es para usuarios avanzados. No cambie este parámetro si no entiende completamente lo que significa.
+Lista de IP separadas por comas (se quitarán los espacios)
+. Puede usar «*» para escuchar en todas las interfaces IPv4, y «::» para todas las IPv6.
+Ejemplos:
+*, :: * 127.0.0.1, ::1 127.0.0.1, ::1, 172.18.0.42 Habilitar componentes externos personalizados de Prosody This setting enable XMPP external components to connect to the server. By default, this option only allows connections from localhost components. You have to change the “Interfaces de red de componentes externos de Prosody” value to listen on other network interfaces.
 This feature could be used to connect bridges or bots.
 More informations on Prosody external components here.
 Habilitar componentes externos personalizados de Prosody Activar el uso de componentes XMPP externos.
@@ -208,7 +208,7 @@ support/documentation The support/documentation contains the documentation sourc
 vendor The vendor folder is not part of the source code. It is used during the build process to download some external source code.`,description:"Source code organization",tags:[],title:"Source code",uri:"/peertube-plugin-livechat/es/technical/sourcecode/index.html"},{breadcrumb:"Peertube livechat > Documentación > User documentation > For streamers > Chat bot",content:`Forbid special characters Información This feature comes with the livechat plugin version 12.0.0. Configuration By enabling this option, the moderation bot will automatically delete messages containing more than X special characters. Special characters are those that don’t fit into one of these categories: letters, numbers, punctuation symbols, currency symbols, emojis.
 Tolerance Number of special characters to accept in a message without deleting it.
 Motivo Motivo para mostrar además de eliminar los mensajes
-Moderar también los mensajes de los moderadores By default, moderator messages will not be affected by this feature. By checking this option, messages from moderators will also be deleted.`,description:"The bot can automatically moderate messages containing too many special characters.",tags:[],title:"Special characters",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/bot/special_chars/index.html"},{breadcrumb:"Peertube livechat > Documentación > Installation guide",content:`I just installed/upgraded the plugin, but nothing happens If you have just installed/upgraded the plugin, but nothing happens (no chat, no settings, buttons in the settings page does not work, …), just try to reload the page.
+Moderar también los mensajes de los moderadores Por defecto, los mensajes de los moderadores no serán afectados por esta funcionalidad. Si activa esta opción, los mensajes de los moderadores también serán suprimidos.`,description:"The bot can automatically moderate messages containing too many special characters.",tags:[],title:"Special characters",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/bot/special_chars/index.html"},{breadcrumb:"Peertube livechat > Documentación > Installation guide",content:`I just installed/upgraded the plugin, but nothing happens If you have just installed/upgraded the plugin, but nothing happens (no chat, no settings, buttons in the settings page does not work, …), just try to reload the page.
 Diagnostic tool If the chat does not work, there is a diagnostic tool in the plugin’s settings pages.
 Open the plugin settings, and click on the “launch diagnostic” button.
 If there is any error in the diagnostic page, you can search in this page for a solution, or refer to the Bug tracking documentation page if you can’t find any response.
@@ -217,7 +217,8 @@ In such case, try changing the “URL de Peertube para peticiones de API” sett
 Check the help for this setting for more information.
 Websocket If everything is fine in the diagnostic tools, but chat windows remains empty: it can be a Websocket issue. Since Peertube version 5.0.0, there are some additional configuration to do on the server side. Check with the instance administrators that they did not forgot to apply changes listed in the Peertube v5.0.0 release notes.
 You can confirm that it is a Websocket issue by opening your browser console, and checking for error logs talking about failed Websocket connection.
-If you can’t fix this immediatly, you can disable Websocket by unchecking “Desactivar Websocket” in the plugin setting page. In such case, you should also check “No publicar información del chat”, as chat federation won’t work without Websocket.`,description:"Some classic mistakes and workarounds.",tags:[],title:"Troubleshooting",uri:"/peertube-plugin-livechat/es/documentation/installation/troubleshooting/index.html"},{breadcrumb:"Peertube livechat > Documentación",content:` For viewersHow to chat for stream viewers
+If you can’t fix this immediatly, you can disable Websocket by unchecking “Desactivar Websocket” in the plugin setting page. In such case, you should also check “No publicar información del chat”, as chat federation won’t work without Websocket.
+Restart the chat server Información This feature comes with the livechat plugin version 15.0.0. If the chat seems broken, you can restart the chat server (Prosody) from the plugin settings page: there is a button for that just under the diagnostic tool button.`,description:"Some classic mistakes and workarounds.",tags:[],title:"Troubleshooting",uri:"/peertube-plugin-livechat/es/documentation/installation/troubleshooting/index.html"},{breadcrumb:"Peertube livechat > Documentación",content:` For viewersHow to chat for stream viewers
 OBSDocumentation to stream the chat content using OBS.
 XMPP ClientsConnect to chat using a XMPP client
 For streamersHow to setup the chat for your live stream
@@ -241,7 +242,7 @@ TimersThe bot can send periodically some messages.
 CommandsThe bot can respond to several commands.`,description:"Plugin peertube-plugin-livechat user documentation",tags:[],title:"User documentation",uri:"/peertube-plugin-livechat/es/documentation/user/index.html"},{breadcrumb:"Peertube livechat > Documentación > User documentation > For streamers > Chat bot",content:`No duplicate message Información This feature comes with the livechat plugin version 12.0.0. Configuration By enabling this options, the moderation bot will automatically moderate duplicate messages. That means if a user send the same message twice within X seconds, the second message will be deleted.
 Time interval The interval, in seconds, during which a user can’t send again the same message.
 Motivo Motivo para mostrar además de eliminar los mensajes
-Moderar también los mensajes de los moderadores By default, moderator messages will not be affected by this feature. By checking this option, messages from moderators will also be deleted.`,description:"The bot can automatically moderate duplicate messages.",tags:[],title:"No duplicate message",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/bot/no_duplicate/index.html"},{breadcrumb:"Peertube livechat > Documentación > Admin documentation",content:`Users that are not connected to your Peertube instance are joining the chat using “anonymous accounts” (they can freely choose a nickname, and will be assigned a random avatar).
+Moderar también los mensajes de los moderadores Por defecto, los mensajes de los moderadores no serán afectados por esta funcionalidad. Si activa esta opción, los mensajes de los moderadores también serán suprimidos.`,description:"The bot can automatically moderate duplicate messages.",tags:[],title:"No duplicate message",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/bot/no_duplicate/index.html"},{breadcrumb:"Peertube livechat > Documentación > Admin documentation",content:`Users that are not connected to your Peertube instance are joining the chat using “anonymous accounts” (they can freely choose a nickname, and will be assigned a random avatar).
 You can enable some external authentication methods to allow user to create chat accounts. In such case their nickname and avatar will be automatically initialized with the remote account information.
 Such “external account users” will be easier to moderate than anonymous accounts.
 This also allows user to join the chat without creating Peertube account (in case your instance has closed registration for example, or without waiting for account approval).
@@ -251,15 +252,15 @@ OpenID Connect Aviso This feature is still experimental. This feature is availab
 You can configure one external OpenID Connect compatible provider.
 Doing so, you can for example use your website for Single Sign-On.
 Popular CMS softwares (Wordpess, …) offers plugins implementing OpenID Connect.
-To enable this feature, first you have to create a client on your provider side (check the related documentation for enabling OpenID Connect). Then go to the plugin settings, and enable “Use an OpenID Connect provider”.
+To enable this feature, first you have to create a client on your provider side (check the related documentation for enabling OpenID Connect). Then go to the plugin settings, and enable “Utilizar un proveedor OpenID Connect”.
 Note: if you want to restrict allowed redirection urls on the provider side (best security practice), the plugin will show you the url to allow. Just copy it in your OpenID Connect application configuration.
 You will now have to fill some settings.
-Label for the connection button This label will be displayed to users, as the button label to authenticate with this OIDC provider.
+Etiqueta para el botón de conexión Esta etiqueta se mostrará a los usuarios, como etiqueta del botón para autenticarse con este proveedor OIDC.
 This is the button label in the following screenshot:
 For now, it is not possible to localize this label.
 Discovery URL Your OpenID Connect provider must implement the discovery URL. Just set here the discovery url, that should be something like https://example.com/.well-known/openid-configuration.
 Note: if your provider use the standard /.well-known/openid-configuration path, you can omit it. For example https://accounts.google.com will work.
-Client ID Your application Client ID.
+ID Cliente (Client ID) Your application Client ID.
 Client secret You application Client secret.
 Google, Facebook, … In addition to that, you can also configure one or several “standard” Open ID Connect provider (Google, Facebook, …).
 For these providers, discovery url and button label are preset. You just have to create an OAuth2 application on the provider side, and configure Client ID and Client Secret.
@@ -279,7 +280,7 @@ Consejo You can combine a short moderation delay (1 second for example) with the
 Aviso This features is still experimental. There might be some issues with non-latin alphabets. You can open an issue to report your problems.
 Considéralo como expresiones regulares Aviso This feature can be disabled by the instance’s adminitrators.
 By checking this option, each line of the “Palabras o expresiones prohibidas” field will be considered as a regular expression.
-Moderar también los mensajes de los moderadores By default, moderator messages will not be affected by this feature. By checking this option, messages from moderators will also be deleted.
+Moderar también los mensajes de los moderadores Por defecto, los mensajes de los moderadores no serán afectados por esta funcionalidad. Si activa esta opción, los mensajes de los moderadores también serán suprimidos.
 Motivo Motivo para mostrar además de eliminar los mensajes
 Comentarios Puedes añadir aquí algunos comentarios sobre esta regla, para recordar cómo y por qué la creaste. Estos comentarios son puramente indicativos, y no influyen en el comportamiento del bot.`,description:"The bot can automatically moderate messages containing forbidden words.",tags:[],title:"Forbidden words",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/bot/forbidden_words/index.html"},{breadcrumb:"Peertube livechat > Documentación",content:` Información Before updating to a major release, please read the release notes and breaking changes list : CHANGELOG.
 Consejo To install or update the plugin, just use the Peertube web admin interface.
@@ -723,7 +724,7 @@ Consejo There can be other settings in this tab, depending on plugins installed 
 Per channel chat On the instance level, Peertube’s administrators can choose if chat rooms are unique per video, or if there will be an unique chat room per channel. Please contact your instance’s administrators for more information on how they configure the livechat plugin.
 Share the chat On top of the chat, there is a “Compartir el enlace de esta sala de chat” button.
 This button opens a popup, where you can obtain an url to join the chat. This url can be shared.
-The “Embed” tab provide some links to embed the chat in websites, or in your live stream.
+The “Incorporar” tab provide some links to embed the chat in websites, or in your live stream.
 You can customize some options:
 Sólo lectura: you will only be able to read the chat, not write. This is useful to include the chat content in your live stream (see the OBS documentation). Utilizar los colores del tema actual: if checked, your current theme colors will be added to the url, so that any user that opens the link will have the same color set. Generar un iframe para incrustar el chat en un sitio web: instead of an url, you will obtain an HTML snippet that you can add to your website to embed the chat. For more information on the “Dock” tab, check the OBS documentation.
 In the “Web” tab, the provided url opens the chat in the Peertube interface. You can share this link to other users to invite them to join the chat.
@@ -768,7 +769,7 @@ Aviso This page describes the behaviour of livechat versions >= 10.0.0. There we
 The chat bot You can use a chat bot, that will help you for moderation. Check the chat bot documentation for more information.
 Accessing moderation tools You can access room settings and moderation tools using the chat dropdown menu at the top of the chat.
 Consejo The video owner will be owner of the chat room. This means they can configure the room, delete it, promote other users as admins, …
-Consejo Starting with livechat v10.0.0, Peertube instance’s admins and moderators have no special rights on rooms by default. However, they have a special button available on top of the chat: “Become moderator”. Clicking this button will give them owner access on the room.
+Consejo Starting with livechat v10.0.0, Peertube instance’s admins and moderators have no special rights on rooms by default. However, they have a special button available on top of the chat: “Hacerse moderador”. Clicking this button will give them owner access on the room.
 You can use ConverseJS moderation commands to moderate the room. When you open the chat room in full screen, there will also be a menu with dedicated commands on the top right.
 Mute anonymous users Información This feature comes with the livechat plugin version 10.2.0. You can prevent anonymous users to send messages. In such case, only registered users will be able to talk in the chat.
 To enable or disable this feature, use the chat dropdown menu, open the “configure” menu. In the form, you will find a “Mute anonymous users” checkbox.
@@ -790,7 +791,7 @@ if the current nickname is different than the nickname when the participant has 
 Delete room content You can delete old rooms: join the room, and use the menu on the top to destroy the room.
 Instance moderation As Peertube instance moderator or administrator, you will probably need to check that your users are not behaving badly.
 You can list all existing chatrooms: in the plugin settings screen, there is a button «List rooms».
-From there, you can also promote yourself as room moderator by using the “Become moderator” button on the right.`,description:"Plugin peertube-plugin-livechat advanced moderation features",tags:[],title:"Moderation",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/moderation/index.html"},{breadcrumb:"Peertube livechat > Documentación > User documentation > For streamers",content:` Información This feature comes with the livechat plugin version 10.2.0. Configuration You can add terms & conditions to your channel. These terms will be shown to all users joining the chat.
+From there, you can also promote yourself as room moderator by using the “Hacerse moderador” button on the right.`,description:"Plugin peertube-plugin-livechat advanced moderation features",tags:[],title:"Moderation",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/moderation/index.html"},{breadcrumb:"Peertube livechat > Documentación > User documentation > For streamers",content:` Información This feature comes with the livechat plugin version 10.2.0. Configuration You can add terms & conditions to your channel. These terms will be shown to all users joining the chat.
 To configure the terms & conditions, go to the channel configuration page:
 URL in the message will be clickable. You can also do some styling: Message Styling.
 Viewers When joining the chat, viewers will see the terms:
@@ -820,10 +821,10 @@ To modify the value for an already existing room, just open the room “configur
 Aviso Currently, this feature has one known bug: users that join the chat will get all messages, even messages that are still pending for other participants. However, messages sent after they joined will be delayed correctly.
 Consejo You can combine a short moderation delay (1 second for example) with the moderation bot to delete messages containing swear words before any non-moderator user will see them.
 In the chat As a moderator, you will see the remaining time (in seconds) before the message is broadcasted, just besides the message datetime.`,description:"Plugin peertube-plugin-livechat moderation delay",tags:[],title:"Moderation delay",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/moderation_delay/index.html"},{breadcrumb:"Peertube livechat > Documentación > User documentation > For streamers",content:` Información This feature comes with the livechat plugin version 10.1.0. Channel emojis Streamers can add custom emojis to their channels.
-On the channel configuration page, open the “Channel emojis” tab:
-You can configure custom emojis for your channel. These emojis will be available in the emoji picker. Users can also use them by with their short name (for example by writing “:shortname:”).
-You can use emojis in the chat using “:shortname:”. The short name can start and/or end by a colon (:), and only contain alphanumerical characters, underscores and hyphens. It is strongly recommended to start them by a colon, so that users can use autocompletion (by typing “:” then press TAB).
-Import / Export On the channel configuration page, there are an “Import” and an “Export” button. The “Export” button generates a file than you can then import on another channel.
+On the channel configuration page, open the “Emojis del canal” tab:
+Puede configurar los emojis personalizados para su canal. Estos emojis estarán disponibles en el selector de emojis. Los usuarios también pueden usarlos con su nombre corto (por ejemplo escribiendo “:nombre_corto:”).
+Puede utilizar emojis en el chat usando “:nombre_corto:”. El nombre corto puede empezar y/o terminar por dos puntos (:), y sólo incluir caracteres alfanuméricos, guiones bajos y guiones. Se recomienda que empiecen por dos puntos, para que los usuarios puedan utilizar el autocompletado (escribiendo “:” y después pulsando TAB)
+Import / Export On the channel configuration page, there are an “Importar” and an “Exportar” button. The “Exportar” button generates a file than you can then import on another channel.
 You can also generate a file to import from any other source (for example you can import your Twitch custom emojis). The file must be a valid JSON file, using the following format:
 [ { "sn": ":short_name:", "url": "https://example.com/image.png" } ] The sn attribute is the short name code. The url attribute can be any image url than your browser can access, or a Data URL representing the file you want to import.`,description:"Plugin peertube-plugin-livechat custom emojis",tags:[],title:"Custom emojis",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/emojis/index.html"},{breadcrumb:"Peertube livechat > Documentación > User documentation > For streamers",content:` Información This feature comes with the livechat plugin version 12.0.0. Emojis only mode You can enable an “Emojy only mode” in your chatrooms. When this mode is enabled, participants can only send emojis (standard, or channel custom emojis). Moderators are not affected by this limitation.
 This mode can be usefull for example:
@@ -849,7 +850,7 @@ Información For viewers using XMPP clients or outdated livechat plugin versions
 When the poll ends, a new message will be sent in the chat, with the results.
 Información The only way to get old polls results is to search for the poll end message in the chat. For now, polls results are not saved by any other means. So don’t forget to note polls results if you want to keep them.`,description:"You can create polls to ask viewers their opinion",tags:[],title:"Polls",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/polls/index.html"},{breadcrumb:"Peertube livechat > Documentación > User documentation > For streamers",content:` Información This feature comes with the livechat plugin version 10.0.0. Introduction The livechat plugin includes a Task Application: a kind of “to-do list” feature where you can create task lists and add tasks to them. Every room’s admins have access to these tasks, so you can edit them collaboratively.
 You can for example use the Task Application to:
-prepare a list of themes you want to discuss during your livestream, so you can be sure you won’t forget anything highlight questions from your viewers, so you can come back to them later without forgetting to answer them … Using the Task Application Opening the Task Application To open the Task Application, there is a “Tasks” button in the top chat menu:
+prepare a list of themes you want to discuss during your livestream, so you can be sure you won’t forget anything highlight questions from your viewers, so you can come back to them later without forgetting to answer them … Using the Task Application Opening the Task Application To open the Task Application, there is a “Tareas” button in the top chat menu:
 Clicking this button will toggle the Task Application display:
 Consejo To have more space and better readability, open the chat in full-page mode.
 Access rights Every room’s admins have access to the Task Application (read and write access).
@@ -862,7 +863,7 @@ Tasks Create tasks You can create a task using the button on the right of task l
 Edit tasks Tasks can be edited by using the edit button on the right.
 Tasks can be marked complete (or uncomplete) by clicking directly on the checkbox in the list.
 Sorting tasks / change task list You can sort tasks, or move tasks from one list to another, simply using drag & drop.
-Create a task from a chat message You can create a task from a message in a chat, using the “Create a new task” button in the dropdown menu at the right of the message. This will open a dialog box where you can choose which task list you want to add the task into. The task name will be the user nickname, and the task description the message content.
+Create a task from a chat message You can create a task from a message in a chat, using the “Crear una nueva tarea” button in the dropdown menu at the right of the message. This will open a dialog box where you can choose which task list you want to add the task into. The task name will be the user nickname, and the task description the message content.
 Using this feature, for example, you can ask your moderators to highlight all chat questions, so you can see them at a glance during your livestream, and check them as answered.`,description:"You can handle tasks and task lists with your moderation team.",tags:[],title:"Tasks / To-do lists",uri:"/peertube-plugin-livechat/es/documentation/user/streamers/tasks/index.html"},{breadcrumb:"Peertube livechat > Documentación > User documentation > For streamers",content:` Información This feature comes with the livechat plugin version 11.0.0. Introduction The livechat plugin includes a Moderator Notes Application: you can write some notes, that could be associated to chat participants. Every room’s admins have access to these notes, so they can edit them collaboratively.
 You can for example use this Application to:
 share some notes between moderators take notes about participants that were kicked or caused troubles … Using the Moderator Notes Application Opening the Moderator Notes Application To open the Moderator Notes Application, there is a “Moderation notes” button in the top chat menu:

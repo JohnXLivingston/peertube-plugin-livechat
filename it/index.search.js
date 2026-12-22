@@ -115,12 +115,12 @@ Lз utentə possono attivare la chat per i loro video in diretta Se selezionata,
 The video owner will be able to activate web chats.
 Attiva la chat per tutti i video in diretta Se selezionata, la chat sarà attivata per tutti i video in diretta.
 Attiva la chat per tutti i video che non sono dirette Se selezionata, la chat sarà attivata per tutti i video non in diretta.
-Attiva la chat per questi video Inserisci gli UUID dei video per i quali desideri forzare l’attivazione della chat (uno per riga). Questi possono essere dei video in diretta o no.
-Puoi anche inserire dei commenti: tutto ciò che si trova dopo il carattere # verrà eliminato e le righe vuote saranno ignorate.
-Non aggiungere video privati: gli UUID sarebbero inviati al frontend e dunque esposti a tutti gli utenti.
-Nascondi la chat per gli utenti anonimi (non connessi) Se selezionata, gli utenti anonimi (non connessi) non vedranno la chat.
+Attiva la chat per questi video UUID dei video per i quali si vuole l’attivazione di una web chat (UUID breve o UUIDv4). Possono essere dei video non in diretta. Uno per linea.
+Si possono aggiungere commenti: tutto ciò che si trova dopo il carattere # verrà eliminato e le righe vuote saranno ignorate.
+Non aggiungere video privati: gli UUID verranno inviati al frontend.
+Nascondi la chat per gli utenti anonimi (non connessi) Se selezionata, gli utenti anonimi di Peertube non vedranno la chat. Questa funzionalità è sperimentale. Se viene attivata, è vivamente consigliato selezionare anche “Non pubblicare le informazioni della chat”. In caso contrario, alcuni strumenti di terze parti potrebbero tentare di aprire la chat, con conseguenti comportamenti imprevedibili.
 Note: for now this feature simply hide the chat. In a future release, the chat will be replaced by a message saying «please log in to […]». See v5.7.0 Release Notes for more information.
-Ban anonymous user’s IP when user is banned from a chatroom By enabling this option, each time an anonymous user is banned from a chatroom, it’s IP will also be banned from the chat server. Warning: if your instance is open to registration, any user could create a trapped-room, invite users to join, and automatically ban all anonymous user’s IPs. The banned IP list is not stored, it will be cleared on server restart, or when you change some plugin’s settings. The banned IP are logged in the Prosody server log files, so server’s administrators can eventually use some external tools (like fail2ban) to ban IPs more widely.
+Blocca l’IP dell’utente anonimo quando l’utente è bannato da una chatroom By enabling this option, each time an anonymous user is banned from a chatroom, it’s IP will also be banned from the chat server. Warning: if your instance is open to registration, any user could create a trapped-room, invite users to join, and automatically ban all anonymous user’s IPs. The banned IP list is not stored, it will be cleared on server restart, or when you change some plugin’s settings. The banned IP are logged in the Prosody server log files, so server’s administrators can eventually use some external tools (like fail2ban) to ban IPs more widely.
 Important note: If you enable this feature, and are using a custom reverse proxy on front of Peertube, please make sure that your setup is correctly configured to forward real user’s IPs to Peertube. Otherwise it could block all anonymous users at once.
 Theming Avatar set You can choose from several different sets the default avatars that will be used for chat users.
 Sepia (Peertube mascot): David Revoy’s Peertube avatar generator, CC-By license
@@ -220,7 +220,8 @@ In such case, try changing the “URL di Peertube per le chiamate API” setting
 Check the help for this setting for more information.
 Websocket If everything is fine in the diagnostic tools, but chat windows remains empty: it can be a Websocket issue. Since Peertube version 5.0.0, there are some additional configuration to do on the server side. Check with the instance administrators that they did not forgot to apply changes listed in the Peertube v5.0.0 release notes.
 You can confirm that it is a Websocket issue by opening your browser console, and checking for error logs talking about failed Websocket connection.
-If you can’t fix this immediatly, you can disable Websocket by unchecking “Disattiva Websocket” in the plugin setting page. In such case, you should also check “Non pubblicare le informazioni sulla chat”, as chat federation won’t work without Websocket.`,description:"Some classic mistakes and workarounds.",tags:[],title:"Troubleshooting",uri:"/peertube-plugin-livechat/it/documentation/installation/troubleshooting/index.html"},{breadcrumb:"Peertube livechat > Documentation",content:` For viewersHow to chat for stream viewers
+If you can’t fix this immediatly, you can disable Websocket by unchecking “Disattiva Websocket” in the plugin setting page. In such case, you should also check “Non pubblicare le informazioni sulla chat”, as chat federation won’t work without Websocket.
+Restart the chat server Informazione This feature comes with the livechat plugin version 15.0.0. If the chat seems broken, you can restart the chat server (Prosody) from the plugin settings page: there is a button for that just under the diagnostic tool button.`,description:"Some classic mistakes and workarounds.",tags:[],title:"Troubleshooting",uri:"/peertube-plugin-livechat/it/documentation/installation/troubleshooting/index.html"},{breadcrumb:"Peertube livechat > Documentation",content:` For viewersHow to chat for stream viewers
 OBSDocumentation to stream the chat content using OBS.
 XMPP ClientsConnect to chat using a XMPP client
 For streamersHow to setup the chat for your live stream
@@ -254,16 +255,16 @@ OpenID Connect Attenzione This feature is still experimental. This feature is av
 You can configure one external OpenID Connect compatible provider.
 Doing so, you can for example use your website for Single Sign-On.
 Popular CMS softwares (Wordpess, …) offers plugins implementing OpenID Connect.
-To enable this feature, first you have to create a client on your provider side (check the related documentation for enabling OpenID Connect). Then go to the plugin settings, and enable “Use an OpenID Connect provider”.
+To enable this feature, first you have to create a client on your provider side (check the related documentation for enabling OpenID Connect). Then go to the plugin settings, and enable “Utilizza un provider OpenID Connect”.
 Note: if you want to restrict allowed redirection urls on the provider side (best security practice), the plugin will show you the url to allow. Just copy it in your OpenID Connect application configuration.
 You will now have to fill some settings.
-Label for the connection button This label will be displayed to users, as the button label to authenticate with this OIDC provider.
+Etichetta per il pulsante di connessione Questa etichetta verrà visualizzata agli utenti come testo del pulsante per l’autenticazione con questo provider OIDC.
 This is the button label in the following screenshot:
 For now, it is not possible to localize this label.
-Discovery URL Your OpenID Connect provider must implement the discovery URL. Just set here the discovery url, that should be something like https://example.com/.well-known/openid-configuration.
+URL di individuazione Your OpenID Connect provider must implement the discovery URL. Just set here the discovery url, that should be something like https://example.com/.well-known/openid-configuration.
 Note: if your provider use the standard /.well-known/openid-configuration path, you can omit it. For example https://accounts.google.com will work.
-Client ID Your application Client ID.
-Client secret You application Client secret.
+ID Client Your application Client ID.
+Secret Client You application Client secret.
 Google, Facebook, … In addition to that, you can also configure one or several “standard” Open ID Connect provider (Google, Facebook, …).
 For these providers, discovery url and button label are preset. You just have to create an OAuth2 application on the provider side, and configure Client ID and Client Secret.
 If you think of a standard provider that is not available, you can ask for implementation by opening a new issue.

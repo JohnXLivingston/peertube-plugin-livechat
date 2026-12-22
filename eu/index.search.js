@@ -1,25 +1,202 @@
-var relearn_search_index=[{breadcrumb:"Peertube livechat",content:`What is the livechat plugin? This Peertube plugin is meant to provide a chat system for Peertube videos.
-By default, once you have installed the plugin on your Peertube instance, a chat room will automatically be created for each live stream.
-On the following screenshot, you can see a classic Peertube video page, with a chat room on the right (click on the picture to view it full screen):
-The chat room will be accessible for all viewers, even those who don’t have an account on your instance. Those “anonymous” users just have to choose a nickname before they can begin talking in the chat.
-By default, the chat is displayed next to the video. But you can open it in another browser tab, using the button on top of it :
-Tip You can test the livechat plugin with this demo page.
-Installation As a Peertube administrator, you can setup this plugin on your instance simply by using the Peertube plugin marketplace included in the administration interface. Search for “livechat”, then click “install”: that’s it!
-Livechat capabilities The plugin has many advanced features. As it is using the XMPP standard “under the hood”, it is possible for Peertube administrators to allow advanced usages (connection using XMPP clients, chatbots, bridge to other chat protocols, …). More information in the relevant sections of this documentation.
-Federation Peertube is part of the fediverse: you can create a network of Peertube instances, sharing content between them.
-This plugin can handle federation: when viewing a livestream from a remote instance, you will join the chat room with your local account. You will be automatically connected with your current nickname and avatar.
-Of course, for the federation to work, the plugin must be installed on both instances.
-Moderation Some times, you have to protect your community from bad people. As an instance administrator, you can choose to disallow federation for the livechat plugin. If remote actors behave badly, streamers, moderators and administrators can ban or mute users.
-Chat bot This plugin comes with a built-in chat bot. Check its documentation for more information.
-You can also plug in any other XMPP chat bot, using XMPP External Components. To do so, you just have to configure External Components access in the plugin settings.
-Chat persistence When joining a room, you will see previous messages. Even those sent before you joined the room.
-This behaviour can be changed room by room, and default retention duration can be chosen by instance’s administrators.
-Integrate the chat in your live stream When using software as OBS for you live stream, you can embed the chat in the video stream. This is for example useful for replays.
-In the following screenshot, you can see a live replay, where the chat content is embeded on bottom of the video:
-In the following screenshot, you can see an OBS setup, where the chat is included as a source in the current scene (background color can be changed, and can be transparent):
-Other usages By default, each streamer will be able to activate/deactivate the chat for their live streams.
-But on the instance level, administrators can choose to activate the chat for all videos (live and/or VOD).
-You can even activate the chat for specific VOD videos. This is how the demo page works: it is not a live stream, but I have activated the chat specifically for this video.`,description:"Introduction",tags:[],title:"Introduction",uri:"/peertube-plugin-livechat/eu/intro/index.html"},{breadcrumb:"Peertube livechat > Contributing",content:` Tip This Code of Conduct is adapted from the Contributor Covenant, version 2.1, available at https://www.contributor-covenant.org/version/2/1/code_of_conduct.html. Translations are available at https://www.contributor-covenant.org/translations. Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement by mail at git.[at].john-livingston.fr.
+var relearn_search_index=[{breadcrumb:"Peertube livechat",content:`Zer da livechat osagarria? PeerTube osagarri honen helburua PeerTube bideoetarako txat-sistema bat eskaintzea da.
+Lehenespenez, osagarria zure PeerTube instantzian instalatu ondoren, txat-gela bat sortuko da automatikoki zuzeneko igorpen bakoitzerako.
+Hurrengo pantaila-argazkian, PeerTube bideo-orri klasiko bat ikus dezakezu, txat-gela bat eskuinean duela (egin klik irudian pantaila osoan ikusteko):
+Txat-gela ikusle guztientzat egongo da eskuragarri, baita zure instantzian konturik ez dutenentzat ere. Erabiltzaile “anonimo” horiek ezizen bat aukeratu besterik ez dute egin behar txatean hitz egiten hasi aurretik.
+Lehenespenez, txata bideoaren ondoan erakusten da. Baina nabigatzailearen beste fitxa batean ireki dezakezu, haren gaineko botoia erabiliz:
+Tip Livechat osagarria demo-orri honekin proba dezakezu.
+Instalazioa PeerTubeko administratzaile gisa, osagarri hau zure instantzian konfigura dezakezu administrazio-interfazean dagoen PeerTube osagarri-dendaren bidez, besterik gabe. Bilatu “livechat”, eta egin klik “instalatu” aukeran: hori da dena!
+Livechataren gaitasunak Osagarriak eginbide aurreratu asko ditu. Barnean XMPP estandarra erabiltzen duenez, PeerTubeko administratzaileek erabilera aurreratuak baimen ditzakete (XMPP bezeroen bidezko konexioa, txatbotak, beste txat-protokolo batzuetarako zubiak, …). Informazio gehiago dokumentazio honetako dagozkion ataletan.
+Federazioa PeerTube fedibertsoaren parte da: PeerTube instantzien sare bat sor dezakezu, haien artean edukia partekatuz.
+Osagarri honek federazioa kudea dezake: urruneko instantzia bateko zuzeneko igorpen bat ikustean, zure kontu lokalarekin sartuko zara txat-gelara. Automatikoki konektatuko zara zure uneko ezizenarekin eta abatarrarekin.
+Jakina, federazioak funtziona dezan, osagarria bi instantzietan instalatuta egon behar da.
+Moderazioa Batzuetan, zure komunitatea pertsona gaiztoengandik babestu behar duzu. Instantziako administratzaile gisa, livechat osagarriaren federazioa ez baimentzea aukera dezakezu. Urruneko aktoreak gaizki portatzen badira, igorleek, moderatzaileek eta administratzaileek erabiltzaileak debekatu edo mututu ditzakete.
+Txatbota Osagarri honek txatbot integratu bat dakar. Ikusi haren dokumentazioa informazio gehiagorako.
+Beste edozein XMPP txatbot ere konekta dezakezu, XMPP kanpoko osagaiak erabiliz. Horretarako, kanpoko osagaien sarbidea konfiguratu besterik ez duzu egin behar osagarriaren ezarpenetan.
+Txataren iraunkortasuna Gela batera sartzean, aurreko mezuak ikusiko dituzu. Baita gelara sartu aurretik bidalitakoak ere.
+Portaera hau gelaz gela alda daiteke, eta instantziako administratzaileek gordetzeko iraupen lehenetsia aukera dezakete.
+Integratu txata zure zuzeneko igorpenean Zure zuzeneko igorpenerako OBS bezalako softwarea erabiltzen duzunean, txata bideo-igorpenean txerta dezakezu. Hori erabilgarria da, adibidez, errepikapenetarako.
+Hurrengo pantaila-argazkian, zuzeneko baten errepikapena ikus dezakezu, txataren edukia bideoaren behealdean txertatuta duela:
+Hurrengo pantaila-argazkian, OBS konfigurazio bat ikus dezakezu, txata uneko eszenan iturburu gisa sartuta duela (atzeko planoaren kolorea alda daiteke, eta gardena izan daiteke):
+Beste erabilera batzuk Lehenespenez, igorle bakoitzak bere zuzeneko igorpenetarako txata aktibatu/desaktibatu ahal izango du.
+Baina instantzia mailan, administratzaileek bideo guztietarako (zuzenekoak eta/edo VOD) txata aktibatzea aukera dezakete.
+VOD bideo jakin batzuetarako ere aktiba dezakezu txata. Horrela funtzionatzen du demo orriak: ez da zuzeneko igorpen bat, baina txata berariaz aktibatu dut bideo honetarako.`,description:"Sarrera",tags:[],title:"Sarrera",uri:"/peertube-plugin-livechat/eu/intro/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Instalazio-gida",content:`Osagarria instalatu/eguneratu berri dut, baina ez da ezer gertatzen Osagarria instalatu/eguneratu berri baduzu, baina ez bada ezer gertatzen (txatik ez, ezarpenik ez, ezarpen-orriko botoiek ez dute funtzionatzen, …), saiatu orria birkargatzen.
+Diagnostiko-tresna Txatak funtzionatzen ez badu, diagnostiko-tresna bat dago osagarriaren ezarpen-orrietan.
+Ireki osagarriaren ezarpenak, eta egin klik “abiarazi diagnostikoa” botoian.
+Diagnostiko-orrian erroreren bat badago, orri honetan bila dezakezu konponbide bat, edo ikusi Akatsen jarraipenaren dokumentazio-orria erantzunik aurkitzen ez baduzu.
+Txata ez da kargatzen Barneko API deiak Kasu batzuetan (Docker bidezko PeerTube instalazio batzuetan, adibidez), diagnostiko-tresnak errore bat erakusten du “API Prosody -> Peertube is KO” izeneko probarako.
+Kasu horretan, saiatu “API deietarako PeerTube URLa” ezarpena aldatzen, http://127.0.0.1:9000 ezarriz (9000 PeerTubek entzuten duen ataka dela suposatuz; galdetu zure instantziako administratzaileei ez badakizu).
+Ikusi ezarpen honen laguntza informazio gehiagorako.
+Websocket Diagnostiko-tresnetan dena ondo badago, baina txat-leihoa hutsik geratzen bada: Websocket arazo bat izan daiteke. PeerTube 5.0.0 bertsiotik, konfigurazio gehigarri batzuk egin behar dira zerbitzariaren aldean. Egiaztatu instantziako administratzaileekin PeerTube v5.0.0 bertsio-oharretan zerrendatutako aldaketak aplikatzea ahaztu ez dutela.
+Websocket arazo bat dela baiezta dezakezu zure nabigatzailearen kontsola irekiz, eta huts egindako Websocket konexioei buruzko errore-erregistroak bilatuz.
+Hau berehala konpondu ezin baduzu, Websocket desgai dezakezu osagarriaren ezarpen-orrian “Desgaitu Websocket” desmarkatuz. Kasu horretan, “Ez argitaratu txataren informazioa” ere markatu beharko zenuke, txat-federazioak ez baitu funtzionatuko Websocket gabe.
+Restart the chat server Info Eginbide hau livechat osagarriaren 15.0.0 bertsioarekin dator. If the chat seems broken, you can restart the chat server (Prosody) from the plugin settings page: there is a button for that just under the diagnostic tool button.`,description:"Ohiko akats batzuk eta haien konponbideak.",tags:[],title:"Arazoak konpontzea",uri:"/peertube-plugin-livechat/eu/documentation/installation/troubleshooting/index.html"},{breadcrumb:"Peertube livechat",content:` Erabiltzaile-dokumentazioapeertube-plugin-livechat osagarriaren erabiltzaile-dokumentazioa
+IkusleentzatNola txateatu igorpenen ikusleek
+OBSTxataren edukia OBS erabiliz igortzeko dokumentazioa.
+XMPP bezeroakKonektatu txatera XMPP bezero bat erabiliz
+IgorleentzatNola konfiguratu txata zure zuzeneko igorpenerako
+Oinarri batzukZure zuzeneko igorpenerako txata konfiguratu eta erabiltzeko oinarri batzuk
+Kanalaren konfigurazioaPeerTube kanalen txat-gelen konfigurazioa
+IragarpenakGelen jabeek eta administratzaileek iragarpen bereziak bidal ditzakete txatean.
+Moderazioapeertube-plugin-livechat osagarriaren moderazio-eginbide aurreratuak
+BaldintzakKonfiguratu kanalaren txataren baldintzak
+Modu motelapeertube-plugin-livechat osagarriaren modu motela
+Moderazio-atzerapenapeertube-plugin-livechat osagarriaren moderazio-atzerapena
+Emoji pertsonalizatuakpeertube-plugin-livechat osagarriaren emoji pertsonalizatuak
+Emoji soilik moduapeertube-plugin-livechat osagarriaren emoji soilik modua
+InkestakInkestak sor ditzakezu ikusleei beren iritzia galdetzeko
+Zereginak / Egitekoen zerrendakZereginak eta zeregin-zerrendak kudea ditzakezu zure moderazio-taldearekin.
+Moderazio-oharrakpeertube-plugin-livechat osagarriaren moderazio-oharrak
+TxatbotaTxatbotaren konfigurazioa
+Instalazio-gidapeertube-plugin-livechat osagarriaren instalazio-gida
+Arazoak konpontzeaOhiko akats batzuk eta haien konponbideak.
+Arazo ezagunak: PUZ bateragarritasunaOraingoz, osagarriak x86_64 eta arm64 PUZ arkitekturetan soilik funtzionatzen du zuzenean. Hona hemen beste PUZ arkitektura batzuetarako argibide batzuk.
+6.0.0 baino zaharragoa den bertsio batetik eguneratzeaOhar garrantzitsuak bertsio zaharrago batetik eguneratzean.
+Administrazio-dokumentazioaPeerTube Livechat osagarriaren administrazioa
+EzarpenakPeerTube Livechat osagarriaren ezarpenak
+Kanpoko autentifikazioaPeerTube Livechat osagarriaren ezarpenak - Kanpoko autentifikazioa
+Prosody mod_firewallProsody zerbitzariaren suebaki-arau aurreratuak
+Erabilera aurreratuaEginbide aurreratu batzuk
+XMPP bezeroakBaimendu konexioak XMPP bezeroak erabiliz
+Matterbridge erabiltzeaMatterbridge erabiltzea beste txat batzuekin zubia egiteko`,description:"Osagarriaren dokumentazioa",tags:[],title:"Dokumentazioa",uri:"/peertube-plugin-livechat/eu/documentation/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa",content:` IkusleentzatNola txateatu igorpenen ikusleek
+OBSTxataren edukia OBS erabiliz igortzeko dokumentazioa.
+XMPP bezeroakKonektatu txatera XMPP bezero bat erabiliz
+IgorleentzatNola konfiguratu txata zure zuzeneko igorpenerako
+Oinarri batzukZure zuzeneko igorpenerako txata konfiguratu eta erabiltzeko oinarri batzuk
+Kanalaren konfigurazioaPeerTube kanalen txat-gelen konfigurazioa
+IragarpenakGelen jabeek eta administratzaileek iragarpen bereziak bidal ditzakete txatean.
+Moderazioapeertube-plugin-livechat osagarriaren moderazio-eginbide aurreratuak
+BaldintzakKonfiguratu kanalaren txataren baldintzak
+Modu motelapeertube-plugin-livechat osagarriaren modu motela
+Moderazio-atzerapenapeertube-plugin-livechat osagarriaren moderazio-atzerapena
+Emoji pertsonalizatuakpeertube-plugin-livechat osagarriaren emoji pertsonalizatuak
+Emoji soilik moduapeertube-plugin-livechat osagarriaren emoji soilik modua
+InkestakInkestak sor ditzakezu ikusleei beren iritzia galdetzeko
+Zereginak / Egitekoen zerrendakZereginak eta zeregin-zerrendak kudea ditzakezu zure moderazio-taldearekin.
+Moderazio-oharrakpeertube-plugin-livechat osagarriaren moderazio-oharrak
+TxatbotaTxatbotaren konfigurazioa
+Karaktere bereziakBotak automatikoki modera ditzake karaktere berezi gehiegi dituzten mezuak.
+Mezu bikoiztuen debekuaBotak automatikoki modera ditzake mezu bikoiztuak.
+Debekatutako hitzakBotak automatikoki modera ditzake debekatutako hitzak dituzten mezuak.
+TenporizadoreakBotak aldian-aldian mezu batzuk bidal ditzake.
+KomandoakBotak hainbat komandori erantzun diezaieke.`,description:"peertube-plugin-livechat osagarriaren erabiltzaile-dokumentazioa",tags:[],title:"Erabiltzaile-dokumentazioa",uri:"/peertube-plugin-livechat/eu/documentation/user/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Administrazio-dokumentazioa",content:`Atal honek osagarriaren ezarpen-orria deskribatzen du.
+Kanalaren txataren baldintzak Zure txat-geletara sartzen diren erabiltzaileei erakutsiko zaien “baldintzak” mezu bat konfigura dezakezu.
+Eginbide honi buruzko informazio gehiagorako, ikusi kanalaren baldintzei buruzko dokumentazioa.
+Info Ezarpen hau aldatzeak txat-zerbitzaria berrabiaraziko du, eta erabiltzaile guztiak deskonektatuta egongo dira denbora laburrez.
+Zerrendatu dauden gelak «Zerrendatu gelak» botoia sakatzean, dauden txat-gela guztiak zerrendatuko dira. Ondoren, haiek aurkitu eta moderatu ditzakezu.
+Federazioa Ezarpen hauek beste PeerTube instantzia batzuekin eta fedibertsoko beste software batzuekin egiten den federazioari dagozkio.
+Ez erakutsi urruneko txatak Ezarpen hau markatuz gero, zure instantziak ez ditu inoiz urruneko bideoetako txatak erakutsiko.
+Ez argitaratu txataren informazioa Ezarpen hau markatuz gero, zure instantziak ez du txataren informaziorik argitaratuko fedibertsoan. Urruneko PeerTube instantziek ez dute jakingo zure bideoei lotutako txat-gelak daudenik.
+Kontuan hartu: dagoeneko txatak abian bazenituen, baliteke informazioa argitaratuta egotea. Bideoaren hurrengo eguneraketara itxaron beharko duzu informazioa argitaratzeari uzteko. Era berean, ezarpen hau desgaitzen baduzu, bideoak eguneratu arte itxaron beharko duzu informazioa berriz argitaratzeko. Eguneraketa hori gertatzen da, besteak beste, zuzeneko bat berriz hasten edo gelditzen denean.
+Kontuan hartu: ezarpen honek ActivityPub protokoloaren bidezko informazio-argitalpenari soilik eragiten dio. Ez du eragotziko urruneko aplikazio batek txatak daudela beste modu batean detektatzea eta haietara konektatzen saiatzea.
+Autentifikazioa Desgaitu livechat tokenak Iraupen luzeko autentifikazio-tokenekin arazoren bat baduzu, eginbidea hemen desgai dezakezu.
+Kanpoko autentifikazioa Ikusi dokumentazio-orri xehatua:
+Kanpoko autentifikazioa
+Kanalaren konfigurazio aurreratua Ezarpen hauek kanalaren aukera aurreratuei dagozkie: erabiltzaileek pertsonalizazio batzuk gehitu ahal izango dituzte beren kanaletan, moderazio-bota gaitu, …
+Desgaitu kanalaren konfigurazio aurreratua eta txatbota Eginbide honekin arazoren bat baduzu, desgai dezakezu.
+Gaitu adierazpen erregularrak txat-gelen debekatutako hitzetarako Eginbide hau gaituz gero, igorleek adierazpen erregularrak erabili ahal izango dituzte txatbota konfiguratzean. Ez zenuke eginbide hau gaitu behar zure erabiltzaileez fidatzen ez bazara (txat-gelak sor ditzaketenez, hau da, zuzeneko igorpenak sor ditzaketenez). Erabiltzaile maltzur batek berariaz landutako adierazpen erregular bat sor dezake, eta botaren zerbitzu-ukapena eragin.
+Txataren portaera Gela mota Hemen aukera dezakezu bideo bakoitzerako gela bereizia izatea, edo kanalka taldekatzea.
+Ireki txata automatikoki Bideo bat ikustean, txat-koadroa automatikoki irekiko da.
+Erakutsi «ireki leiho berrian» botoia Txata leiho berri batean irekitzeko botoi bat egongo da.
+Erakutsi «partekatu txataren esteka» botoia Eginbide honek «partekatu txataren esteka» leiho modal bat gaitzen du. Leiho horrekin, txatera sartzeko URLak sor ditzakezu. Txata pertsonaliza daiteke (irakurtzeko soilik modua, uneko gaia erabili, …).
+Adibidez, irakurtzeko soilik den URL bat sor dezakezu eta OBSn erabili txata zure zuzeneko igorpenean integratzeko!
+Ezarpen honek leiho modal honetara nork sar daitekeen aukeratzeko aukera ematen dizu.
+Erabiltzaileek beren zuzenekoetarako txata gai dezakete Markatuta badago, zuzeneko bideo guztiek kontrol-lauki bat izango dute beren propietateetan, txata gaitzeko.
+Bideoaren jabeak txatak gaitu ahal izango ditu.
+Gaitu txata zuzeneko guztietarako Markatuta badago, txata gaituta egongo da zuzeneko guztietarako.
+Gaitu txata zuzenekoak ez diren bideo guztietarako Markatuta badago, txata gaituta egongo da zuzenekoak ez diren bideo guztietarako.
+Gaitu txata bideo hauetarako Txata izatea nahi dugun bideoen UUIDak (UUID laburra edo UUIDv4). Zuzenekoak ez diren bideoak izan daitezke. Bat lerro bakoitzeko. Iruzkinak gehi ditzakezu: # karakterearen ondorengo guztia kenduko da, eta lerro hutsak ez dira kontuan hartuko.
+Ez gehitu bideo pribaturik, UUIDak interfazera bidaliko baitira.
+Ezkutatu txata erabiltzaile anonimoei Markatuta badago, PeerTubeko erabiltzaile anonimoek ez dute txata ikusiko. Eginbide hau esperimentala da oraindik. Gaitzen baduzu, oso gomendagarria da “Ez argitaratu txataren informazioa” ere markatzea. Bestela, hirugarrenen tresna batzuk txata irekitzen saia daitezke, eta portaera ezustekoak izan.
+Oharra: oraingoz eginbide honek txata ezkutatu besterik ez du egiten. Etorkizuneko bertsio batean, txata «hasi saioa […]» dioen mezu batekin ordeztuko da. Ikusi v5.7.0 bertsio-oharrak informazio gehiagorako.
+Debekatu erabiltzaile anonimoaren IPa txat-gela batetik debekatzen denean Aukera hau gaituz gero, erabiltzaile anonimo bat txat-gela batetik debekatzen den bakoitzean, haren IPa ere debekatuko da txat-zerbitzarian. Kontuz: zure instantzia izen-ematera irekita badago, edozein erabiltzailek tranpa-gela bat sor dezake, erabiltzaileak sartzera gonbidatu eta erabiltzaile anonimo guztien IPak automatikoki debekatu. Debekatutako IPen zerrenda ez da gordetzen; zerbitzaria berrabiaraztean edo osagarriaren ezarpen batzuk aldatzean garbituko da. Debekatutako IPak Prosody zerbitzariaren erregistro-fitxategietan jasotzen dira; beraz, zerbitzariaren administratzaileek kanpoko tresnak (fail2ban, adibidez) erabil ditzakete IPak modu zabalagoan debekatzeko.
+Ohar garrantzitsua: Eginbide hau gaitzen baduzu eta PeerTuberen aurrean alderantzizko proxy pertsonalizatu bat erabiltzen baduzu, ziurtatu zure konfigurazioak erabiltzaileen benetako IPak PeerTubera behar bezala birbidaltzen dituela. Bestela, erabiltzaile anonimo guztiak batera blokea ditzake.
+Gaiak Abatar-sorta Txateko erabiltzaileentzat erabiliko diren abatar lehenetsiak hainbat sortaren artean aukera ditzakezu.
+Sepia (PeerTuberen maskota): David Revoyren PeerTube abatar-sortzailea, CC-By lizentzia
+Katuak: David Revoyren katu-abatarren sortzailea, CC-By lizentzia
+Txoriak: David Revoyren txori-abatarren sortzailea, CC-By lizentzia
+Fenekak (Mobilizonen maskota): David Revoyren fenek/mobilizon abatarren sortzailea, CC-By lizentzia
+Abstraktuak: David Revoyren abatar abstraktuen sortzailea, CC-By lizentzia
+Sepiaren abatar zaharrak (osagarriaren aurreko bertsioetan zeudenak): David Revoyren lanean oinarritua, AGPL-v3 lizentzia
+Aldaketa berehala ikusten ez baduzu, baliteke zure nabigatzailearen cachearen ondorioz izatea. Garbitu zure nabigatzailearen saio-biltegia, edo berrabiarazi.
+ConverseJS gaia ConverseJSrako zein gai erabili aukera dezakezu:
+PeerTube gaia: gai berezi bat da, PeerTuben integratzeko berariaz egina. ConverseJS gai lehenetsia: ConverseJSren gai lehenetsia da. ConverseJS cyberpunk gaia: ConverseJSk eskaintzen duen gai bat da. Koloreen detekzio automatikoa Saiatu koloreak automatikoki detektatzen erabiltzailearen uneko gaitik.
+Ezarpen hau gaituta dagoenean, osagarria txataren gaiari aplikatu beharreko koloreak automatikoki detektatzen saiatzen da.
+Zure PeerTube gairen batekin behar bezala ez badabil, aukera hau desgai dezakezu. Akatsaren berri eman dezakezu arazoen jarraipen-sistema ofizialean. Ez ahaztu zein gaik ez duen funtzionatzen zehaztea.
+Txataren iframearen style atributua Iframearen style atributuari gehitu beharreko estilo gehigarriak. Adibidea: height:400px;
+Txat-zerbitzariaren ezarpen aurreratuak Erabili sistemako Prosody Osagarriak AppImage bat dakar, Prosody XMPP zerbitzaria exekutatzeko erabiltzen dena. AppImage honek ez badu funtzionatzen, zure zerbitzarirako paketatutako Prosody erabil dezakezu. Instalatu prosody paketea, besterik ez.
+Ezarpen hau osagarria hautsita dagoenean eta adabaki baten zain dagoenean soilik erabili beharko litzateke.
+Desgaitu Websocket PeerTube >= 5.0.0 bertsioarekin, osagarri hau Websocket konexioa erabiltzen saiatzen da txaterako. Erabiltzailearen nabigatzailea edo konexioa bateraezina bada, nabigatzaileak automatikoki BOSH protokoloa erabiliko du. Baina kasu bakanetan, horrek huts egin dezake. Adibidez, PeerTuberen aurrean alderantzizko proxy bat baduzu eta osagarrientzako Websocket konexioak baimentzen ez baditu. Kasu horretan, ezarpen hau marka dezakezu Websocket konexioak desgaitzeko.
+Prosody ataka Prosody zerbitzariak erabiliko duen ataka.
+Aldatu ataka hori zure zerbitzarian dagoeneko erabiltzen ari bada.
+Ataka hau zure suebakian itxi dezakezu, ez baita kanpotik atzituko.
+Oharra: hau alda daiteke etorkizun hurbilean, kanpoko konexioak gaitzeko eginbide bat gehitzea aurreikusita baitago.
+API deietarako PeerTube URLa Utzi ezarpen hau hutsik zertan ari zaren ez badakizu.
+Kasu bakan batzuetan, Prosodyk ezin du PeerTuberen APIa deitu haren URI publikotik. Eremu hau erabil dezakezu Prosody moduluentzako PeerTuberen URIa pertsonalizatzeko (adibidez, «http://localhost:9000» edo «http://127.0.0.1:9000» erabiliz).
+Ezarpen hau hutsik uzten bada eta PeerTube >= 5.1 edo berriagoa erabiltzen baduzu, osagarriak zure PeerTube konfigurazio-fitxategiko balioak erabiliko ditu eskaerak zein interfaze eta atakatan egin behar diren asmatzeko.
+Azken aukera gisa, zure PeerTuberen URI publikoa erabiliko du. Beraz, API dei guztiak zure Nginx zerbitzaritik pasatuko dira. Horrek huts egin dezake kasu batzuetan: adibidez, Docker edukiontzi batean bazaude, eta ostalari-izen publikoa ez bada IP zuzenera ebazten. Kasu horretan, saiatu “API deietarako PeerTube URLa” ezarpena aldatzen, http://127.0.0.1:9000 ezarriz (9000 PeerTubek entzuten duen ataka dela suposatuz; galdetu zure instantziako administratzaileei ez badakizu).
+Gorde gelen edukia lehenespenez Markatuta badago, gelen edukia lehenespenez gordeko da. Gela batera sartzen den edozein erabiltzailek ikusiko du sartu aurretik idatzitakoa.
+Kontuan hartu gela jakin baten edukiaren artxibatzea beti gai/desgai daitekeela, haren propietateak editatuz.
+Gelen erregistroen iraungitzea Hemen aukera dezakezu zerbitzariak zenbat denboraz gordeko duen txat-gelen edukia. Balioa hau izan daiteke:
+60: edukia 60 segundoz gordeko da. 60 edozein zenbaki osorekin ordez dezakezu. 1d: edukia egun 1ez gordeko da. 1 edozein zenbaki osorekin ordez dezakezu. 1w: edukia aste 1ez gordeko da. 1 edozein zenbaki osorekin ordez dezakezu. 1m: edukia hilabete 1ez gordeko da. 1 edozein zenbaki osorekin ordez dezakezu. 1y: edukia urte 1ez gordeko da. 1 edozein zenbaki osorekin ordez dezakezu. never: edukia ez da inoiz iraungiko, eta betiko gordeko da. Gaitu geletara kanpoko XMPP kontuekin konektatzea Aukera hau gaituz gero, geletara konektatu ahal izango da kanpoko XMPP kontuak eta XMPP bezeroak erabiliz.
+Kontuz: aukera hau gaitzeak zerbitzariaren eta DNSaren konfigurazio gehigarria eska dezake. Ikusi dokumentazioa: Gaitu kanpoko XMPP kontuen konexioak. Prosodyren zerbitzaritik zerbitzarirako ataka XMPP s2s (zerbitzaritik zerbitzarira) konexioetarako erabiliko den ataka.
+5269 ataka estandarra erabili beharko zenuke. Bestela, DNS erregistro berezi bat konfiguratu beharko zenuke.
+Zerbitzaritik zerbitzarirako sare-interfazeak Zerbitzaritik zerbitzarirako konexioak entzuteko sare-interfazeak.
+Entzun beharreko IPen zerrenda, komaz bereizita (zuriuneak kenduko dira).
+«*» erabil dezakezu IPv4 interfaze guztiak entzuteko, eta «::» IPv6 guztietarako.
+Adibideak:
+*, :: * 127.0.0.1, ::1 172.18.0.42 Ziurtagirien karpeta Eremu hau hutsik badago, osagarriak auto-sinatutako ziurtagiriak sortu eta erabiliko ditu.
+Beste ziurtagiri batzuk erabili nahi badituzu, zehaztu hemen Prosodyk haiek aurki ditzakeen karpeta. Oharra: “peertube” erabiltzaileak irakurtzeko sarbidea izan behar du karpeta honetan.
+Gaitu bezerotik zerbitzarirako konexioak Baimendu XMPP bezeroei barneko Prosody zerbitzarira konektatzea.
+Aukera honek, bakarrik, localhost bezeroen konexioak baino ez ditu baimentzen.
+Ezarpen honek XMPP bezeroei barneko Prosody zerbitzarira konektatzeko aukera ematen die. Oraingoz, aukera honek localhost bezeroen konexioak soilik baimentzen ditu.
+Adibidez, aukera honi esker Matterbridge instantzia bat (saio-hasiera anonimoa erabil dezakeenean) makina berean zure txata beste zerbitzu batzuekin (Matrix gela bat, adibidez) zubitzeko gai izan daiteke.
+Prosodyren bezerotik zerbitzarirako ataka Barneko Prosody zerbitzariaren c2s moduluak erabiliko duen ataka.
+XMPP bezeroek ataka hau erabili beharko dute konektatzeko.
+Aldatu ataka hori zure zerbitzarian dagoeneko erabiltzen ari bada.
+Oraingoz, ataka hau itxita utz dezakezu zure suebakian, ez baita kanpotik atzituko.
+Oharra: hau alda daiteke etorkizun hurbilean, kanpoko konexioak gaitzeko eginbide bat gehitzea aurreikusita baitago.
+Bezerotik zerbitzarirako sare-interfazeak Bezerotik zerbitzarirako konexioak entzuteko sare-interfazeak.
+Ezarpen hau erabiltzaile aurreratuentzat da. Ez aldatu ezarpen hau zer esan nahi duen guztiz ulertzen ez baduzu.
+Entzun beharreko IPen zerrenda, komaz bereizita (zuriuneak kenduko dira).
+«*» erabil dezakezu IPv4 interfaze guztiak entzuteko, eta «::» IPv6 guztietarako.
+Adibideak:
+*, :: * 127.0.0.1, ::1 127.0.0.1, ::1, 172.18.0.42 Gaitu Prosodyren kanpoko osagai pertsonalizatuak Ezarpen honek kanpoko XMPP osagaiei zerbitzarira konektatzeko aukera ematen die. Lehenespenez, aukera honek localhost osagaien konexioak soilik baimentzen ditu. “Prosodyren kanpoko osagaien sare-interfazeak” balioa aldatu behar duzu beste sare-interfaze batzuetan entzuteko.
+Eginbide hau zubiak edo botak konektatzeko erabil liteke.
+Prosodyren kanpoko osagaiei buruzko informazio gehiago hemen.
+Gaitu Prosodyren kanpoko osagai pertsonalizatuak Gaitu kanpoko XMPP osagaien erabilera.
+Aukera honek, bakarrik, localhost-eko konexioak baino ez ditu baimentzen. Entzuteko interfazeak konfiguratu eta ataka zure suebakian ireki behar duzu urruneko zerbitzarietatik erabilgarri egon dadin.
+Eginbide hau, adibidez, bot batzuk txat-geletara konektatzeko erabil daiteke.
+Prosodyren kanpoko osagaien ataka XMPP osagaiek Prosody zerbitzarira konektatzeko erabiliko duten ataka.
+Aldatu ataka hori zure zerbitzarian dagoeneko erabiltzen ari bada.
+Ataka hau itxita utz dezakezu zure suebakian, localhost ez den beste interfazerik baimentzen ez baduzu.
+Prosodyren kanpoko osagaien sare-interfazeak Kanpoko osagaien konexioak entzuteko sare-interfazeak.
+Entzun beharreko IPen zerrenda, komaz bereizita (zuriuneak kenduko dira).
+«*» erabil dezakezu IPv4 interfaze guztiak entzuteko, eta «::» IPv6 guztietarako.
+Adibideak:
+*, :: * 127.0.0.1, ::1 172.18.0.42 Kanpoko osagaiak Deklaratu beharreko kanpoko osagaiak:
+Bat lerro bakoitzeko. Erabili «osagaiaren_izena:osagaiaren_sekretua» formatua (zuriuneak kenduko dira). Iruzkinak gehi ditzakezu: # karakterearen ondorengo guztia kenduko da, eta lerro hutsak ez dira kontuan hartuko. Izenak latin karaktere alfanumerikoak eta puntuak soilik izan ditzake. Izenak karaktere alfanumerikoak soilik baditu, XMPP domeinua gehituko zaio atzizki gisa. Adibidez, «bridge» «bridge.zure_domeinua.tld» bihurtuko da. Domeinu-izen osoa ere zehaztu dezakezu, baina zure DNSa behar bezala konfiguratu behar duzu. Erabili karaktere alfanumerikoak soilik pasaesaldi sekretuan (erabili gutxienez 15 karaktere). Gaitu Prosodyren mod_firewall mod_firewall gai dezakezu zure Prosody zerbitzarian.
+Informazio gehiagorako, ikusi dokumentazioa.`,description:"PeerTube Livechat osagarriaren ezarpenak",tags:[],title:"Ezarpenak",uri:"/peertube-plugin-livechat/eu/documentation/admin/settings/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa",content:`Txat-geletara sartzea Txata aktibatuta duen PeerTube bideo bat ikusten ari zarenean, txata bideoaren ondoan ikusiko duzu:
+Bi erabilera-kasu apur bat desberdin daude, PeerTube instantzian kontua duzun ala ez kontuan hartuta. Ikusi behean informazio gehiagorako.
+PeerTube konturik ez baduzu Warning Eginbide hau instantziako administratzaileek desgai dezakete.
+Bideoa ikusten ari zaren PeerTube instantzian saioa hasita ez baduzu, automatikoki sartuko zara txatera. Ausazko ezizen bat esleituko zaizu (“Anonymous 12345” bezalako zerbait).
+Txat-gelan hitz egin ahal izan aurretik, ezizen bat idatzi behar duzu leihoaren behealdeko eremuan.
+Hasi saioa kanpoko autentifikazio-hornitzaile bat erabiliz Warning Eginbide hau instantziako administratzaileek desgai dezakete.
+PeerTube instantziak kanpoko autentifikazio-hornitzaileak konfigura ditzake (Mastodon kontuak, Google kontuak, …). Kasu horretan, “Hasi saioa kanpoko kontu batekin” botoi bat ikusiko duzu, elkarrizketa-koadro modal bat irekiko duena. Elkarrizketa-koadro horretan, urruneko kontu bat erabiliz konektatzeko botoi batzuk egongo dira.
+Urruneko kontuan saioa hasi eta sarbidea eman ondoren, zure ezizena eta abatarra (eskuragarri badaude) automatikoki eskuratuko dira. Ez da beste daturik gordeko. Datu hauek automatikoki ezabatuko dira txatetik irten eta zenbait ordura.
+PeerTube kontu bat baduzu Zure PeerTube kontuarekin konektatuta bazaude, automatikoki sartuko zara gelara, zure PeerTube ezizena eta abatarra erabiliz.
+Tip Konturik ez duzun instantzia bateko zuzeneko bat ikusten ari bazara, baina beste instantzia batean kontua baduzu: livechat osagarria bi instantzietan instalatuta badago, zure kontua erabiliz sar zaitezke txatera. Horretarako, ireki bideoa zure instantzian (adibidez, bideoaren URLa kopiatu eta itsats dezakezu zure instantziako bilaketa-eremuan).
+Beste PeerTube instantzia batean PeerTube kontua baduzu Info Eginbide hau livechat osagarriaren 9.0.0 bertsioarekin dator. PeerTube kontu bat baduzu, baina ez uneko instantzian, “Hasi saioa kanpoko kontu batekin” botoi bat dago. Botoi honek elkarrizketa-koadro bat irekiko du, zure PeerTube instantziaren URLa idazteko. Idatzi ondoren, livechat osagarria urruneko instantzian erabilgarri dagoen eta bideoa erabilgarri dagoen egiaztatuko du. Hala bada, urruneko instantziako bideora birbideratuko zaitu.
+Txateatzea Mezuak bidaltzeko, idatzi pantailaren behealdeko “mezua” eremuan, besterik gabe. Teklatuko sartu tekla sakatuz bidal ditzakezu, edo “bidali” botoian klik eginez.
+Zure mezuetan lerro-jauziak gehitu nahi badituzu, “shift+enter” tekla-konbinazioa erabil dezakezu.
+Emojiak gehi ditzakezu zure mezuetan. Adibidez, emojien menua erabil dezakezu, edo zuzenean idatzi emojien lasterbideak, :smiley: adibidez.
+Beste parte-hartzaile batzuk aipa ditzakezu. Horretarako, idatzi ezizenaren lehen letrak, eta sakatu tabuladore tekla. @ ere idatz dezakezu: menua zuzenean irekiko da. Parte-hartzaileen zerrendako ezizen batean klik egin dezakezu mezu-eremuan txertatzeko.
+Parte-hartzaileen zerrenda Parte-hartzaileen zerrenda ikusteko, ireki eskuineko menua, besterik gabe:
+Parte-hartzaile batzuek eskubide bereziak dituztela ikus dezakezu (moderatzailea, jabea, …).
+Txataren goitibeherako menua Txataren goialdean goitibeherako menu bat dago, eginbide aurreratu batzuekin. Bereziki erabilgarria da moderazio-eginbideetarako. Eskuragarri dauden eginbideak zure sarbide-mailaren araberakoak dira.
+Pantaila osoan irekitzea Txataren goialdean, txata pantaila osoan irekitzeko botoi bat dago. Horrek nabigatzailearen fitxa berri bat irekiko du eduki honekin:
+Errazagoa izan daiteke nabigatzaileko fitxa oso bat erabiliz txateatzea.
+Ezizena aldatzea Zure ezizena alda dezakezu mezu-eremuan /nick your_new_nickname idatziz.
+Zure ezizena txataren menua erabiliz ere alda dezakezu.`,description:"Nola txateatu igorpenen ikusleek",tags:[],title:"Ikusleentzat",uri:"/peertube-plugin-livechat/eu/documentation/user/viewers/index.html"},{breadcrumb:"Peertube livechat > Lagundu",content:` Tip Jokabide-kode hau Contributor Covenant kodearen 2.1 bertsiotik egokitua da, helbide honetan eskuragarri: https://www.contributor-covenant.org/version/2/1/code_of_conduct.html. Itzulpenak helbide honetan daude: https://www.contributor-covenant.org/translations. Portaera iraingarri, jazarle edo bestela onartezinen berri eman dakieke aplikatzeaz arduratzen diren komunitateko arduradunei, git.[at].john-livingston.fr helbidera idatziz.
 Our Pledge We as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.
 We pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.
 Our Standards Examples of behavior that contributes to a positive environment for our community include:
@@ -40,153 +217,10 @@ Consequence: A temporary ban from any sort of interaction or public communicatio
 Consequence: A permanent ban from any sort of public interaction within the community.
 Attribution This Code of Conduct is adapted from the Contributor Covenant, version 2.1, available at https://www.contributor-covenant.org/version/2/1/code_of_conduct.html.
 Community Impact Guidelines were inspired by Mozilla’s code of conduct enforcement ladder.
-For answers to common questions about this code of conduct, see the FAQ at https://www.contributor-covenant.org/faq. Translations are available at https://www.contributor-covenant.org/translations.`,description:"Contributor Covenant Code of Conduct",tags:[],title:"Code of Conduct",uri:"/peertube-plugin-livechat/eu/contributing/codeofconduct/index.html"},{breadcrumb:"Peertube livechat",content:` User documentationPlugin peertube-plugin-livechat user documentation
-For viewersHow to chat for stream viewers
-OBSDocumentation to stream the chat content using OBS.
-XMPP ClientsConnect to chat using a XMPP client
-For streamersHow to setup the chat for your live stream
-Some basicsSome basics about how to setup and use the chat for your live stream
-Channel configurationPeertube channel chatrooms configuration
-AnnouncementsRoom owners and administrators can send special announcements in the chat.
-ModerationPlugin peertube-plugin-livechat advanced moderation features
-Terms & conditionsConfigure channel's chat terms & conditions
-Slow modePlugin peertube-plugin-livechat slow mode
-Moderation delayPlugin peertube-plugin-livechat moderation delay
-Custom emojisPlugin peertube-plugin-livechat custom emojis
-Emojis only modePlugin peertube-plugin-livechat emojis only mode
-PollsYou can create polls to ask viewers their opinion
-Tasks / To-do listsYou can handle tasks and task lists with your moderation team.
-Moderation notesPlugin peertube-plugin-livechat moderation notes
-Chat botChat bot setup
-Installation guidePlugin peertube-plugin-livechat installation guide
-TroubleshootingSome classic mistakes and workarounds.
-Known issues: CPU CompatibilityFor now, the plugin only works out of the box for x86_64 and arm64 CPU architecture. Here are some instructions for other CPU architectures.
-Upgrade from version older than 6.0.0Important notes when upgrading for an older version.
-Admin documentationPlugin Peertube Livechat administration
-SettingsPlugin Peertube Livechat settings
-External AuthenticationPlugin Peertube Livechat settings - External Authentication
-Prosody mod_firewallAdvanced firewall rules for the Prosody server
-Advanced usageSome advanced features
-XMPP clientsAllow connections using XMPP clients
-Using MatterbridgeUsing Matterbridge to bridge with other chats`,description:"Plugin documentation",tags:[],title:"Documentation",uri:"/peertube-plugin-livechat/eu/documentation/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation",content:`Joining chat rooms When you are watching a Peertube video that has the chat activated, you will see the chat next to the video:
-There are two slightly different use cases, depending on wether or not you have an account on the Peertube instance. See bellow for more informations.
-If you haven’t a Peertube account Warning This feature can be disabled by the instance’s adminitrators.
-If you are not logged in on the Peertube instance where you are watching the video, you will automatically join the chat. You will be assigned a random nickname (something like “Anonymous 12345”).
-Before being able to speak in the chat room, you have to enter a nickname in the field on the bottom of the window.
-Log in using an external authentication provider Warning This feature can be disabled by the instance’s adminitrators.
-The Peertube instance can configure external authentication providers (Mastodon accounts, Google accounts, …). In such case, you will see a “Log in using an external account” button, that will open a dialog modal. In this dialog modal, there will be some buttons to connect using a remote account.
-Once you signed in the remote account, and have granted access, your nickname and avatar (if available) will be automatically fetched. No other data will be stored. These data will be automatically deleted several hours after your quit the chat.
-If you have a Peertube account If you are connected with your Peertube account, you will automatically join the room, using your Peertube nickname and avatar.
-Tip If you are watching a live on an instance on which you have no account, but you have an account on another instance: if the livechat plugin is installed on both instances, it is possible to join the chat using your account. To do so, just open the video on your instance (you can for example copy/paste the video url in the search field of your instance).
-If you have a Peertube account on another Peertube instance Info This feature comes with the livechat plugin version 9.0.0. If you have a Peertube account, but not on the current instance, there is a “Log in using an external account” button. This button will open a dialog where you can enter your Peertube instance URL. Once you entered it, it will check if the livechat plugin is available on the remote instance, and if the video is available. If it is the case, you will be redirected to the video on the remote instance.
-Chatting To send messages, just type them in the “message” field on the bottom of the screen. You can send them by pressing the enter key on your keyboard, or by clicking on the “send” button.
-If you want to add line breaks in your messages, you can use the “shift+enter” key combination.
-You can add emojis to your messages. You can for example use the emojis menu, or directly type emojis shortcuts like :smiley:.
-You can mention other participants. To do so, you can type the first nickname letters, then press the tab key. You can also type @: this will directly open the menu. You can also click on a nickname in the participants list to insert it in the message field.
-Participants list To see the list of participants, just open the right menu:
-You can see that some participants have special rights (moderator, owner, …).
-Chat dropdown menu There is a dropdown menu on the top of the chat, with some advanced features. This is especially useful for moderation features. Available features depends on your access level.
-Opening full screen On top of the chat, there is a button to open the chat in fullscreen. This will open a new browser tab with the following content:
-It can be easier to chat using a full browser tab.
-Changing nickname You can change your nickname by typing /nick your_new_nickname in the message field.
-You can also change your nickname using the chat menu.`,description:"How to chat for stream viewers",tags:[],title:"For viewers",uri:"/peertube-plugin-livechat/eu/documentation/user/viewers/index.html"},{breadcrumb:"Peertube livechat > Documentation > Admin documentation",content:`This section describes the plugin settings page.
-Channel’s chat terms & conditions You can configure a “terms & conditions” message that will be shown to users joining your chatrooms.
-For more information on this feature, check the documentation for channel’s terms & conditions.
-Info Changing this setting will restart the chat server, and all users will be disconnected for a short time.
-List existing rooms When pressing the «List rooms» button, all existing chatrooms will be listed. You can then find them and moderated them.
-Federation Following settings concern the federation with other Peertube instances, and other fediverse softwares.
-Don’t display remote chats By checking this setting, your instance will never display chats from remote videos.
-Don’t publish chat information By checking this setting, your instance will not publish chat information on the fediverse. Remote Peertube instances will not be aware that they are chat rooms associated to your videos.
-Please note: if you already had chats in progress, it is possible that the information has already been published. You will have to wait for the next video update before the information is unpublished. Also, if you disable this setting, you’ll have to wait for the videos to be updated before the information are published again. This update happens among others when a live event resumes or stops.
-Please note: this setting only affects the publication of information via the ActivityPub protocol. It will not prevent a remote application from otherwise detecting the presence of chats, and trying to connect to it.
-Authentication Disable livechat tokens In case you have any trouble with the long term authentication tokens, you can disable the feature here.
-External Authentication See the detailed documentation page:
-External Authentication
-Channel advanced configuration Following settings concern the advanced channel options: users will be able to add some customization on their channels, activate the moderation bot, …
-Disable the advanced channel configuration and the chatbot If you encounter any issue with this feature, you can disable it.
-Enable regular expressions for chatrooms’ forbidden words When enabling this feature, streamers will be able to use Regular Expressions when configuring the chat bot. You should not enable this feature if you don’t trust your users (those who can create chat rooms, in other words: those who can create live streams). A malicious user could create a specially crafted regular expression, and cause a bot denial of service.
-Chat behaviour Room type You can choose here to have separate rooms for each video, or to group them by channel.
-Automatically open the chat When watching a video, the chatbox will automatically open.
-Show the «open in new window» button There will be a button for opening the web chat in a new window.
-Show the «share chat link» button This feature enables a «share chat link» modal. With this modal, you can generate URLs to join the chat. The chat can be customized (readonly mode, use the current theme, …).
-You can for example generate a readonly URL and use it in OBS to integrate the chat in your live stream!
-This setting allows you to choose who can access this modal.
-Users can activate the chat for their lives If checked, all live videos will have a checkbox in their properties for enabling the web chat.
-The video owner will be able to activate web chats.
-Activate chat for all lives If checked, the chat will be enabled for all lives.
-Activate chat for all non-lives If checked, the chat will be enabled for all video that are not lives.
-Activate chat for these videos Videos UUIDs for which we want a web chat (short UUID or UUIDv4). Can be non-live videos. One per line. You can add comments: everything after the # character will be stripped off, and empty lines ignored.
-Don’t add private videos, the UUIDs will be sent to the frontend.
-Hide the chat for anonymous users If checked, anonymous Peertube users won’t see the chat. This feature is still experimental. If you enabled it, it is highly recommended to also check “Don’t publish chat information”. Otherwise, some third party tools could try to open the chat, and have unpredictable behaviours.
-Note: for now this feature simply hide the chat. In a future release, the chat will be replaced by a message saying «please log in to […]». See v5.7.0 Release Notes for more information.
-Ban anonymous user’s IP when user is banned from a chatroom By enabling this option, each time an anonymous user is banned from a chatroom, it’s IP will also be banned from the chat server. Warning: if your instance is open to registration, any user could create a trapped-room, invite users to join, and automatically ban all anonymous user’s IPs. The banned IP list is not stored, it will be cleared on server restart, or when you change some plugin’s settings. The banned IP are logged in the Prosody server log files, so server’s administrators can eventually use some external tools (like fail2ban) to ban IPs more widely.
-Important note: If you enable this feature, and are using a custom reverse proxy on front of Peertube, please make sure that your setup is correctly configured to forward real user’s IPs to Peertube. Otherwise it could block all anonymous users at once.
-Theming Avatar set You can choose from several different sets the default avatars that will be used for chat users.
-Sepia (Peertube mascot): David Revoy’s Peertube avatar generator, CC-By license
-Cats: David Revoy’s cat avatar generator, CC-By license
-Birds: David Revoy’s bird avatar generator, CC-By license
-Fenecs (Mobilizon mascot): David Revoy’s fenec/mobilizon avatar generator, CC-By license
-Abstract: David Revoy’s Abstract avatar generator, CC-By license
-Legacy Sepia avatars (those included in previous plugin versions): Based on David Revoy' work, AGPL-v3 license
-If you can’t see the change immediatly, it could be because of your browser cache. Just clear your browser session storage, or restart it.
-ConverseJS theme You can choose which theme to use for ConverseJS:
-Peertube theme: this is a special theme, made especially for peertube’s integration. Default ConverseJS theme: this is the default ConverseJS theme. ConverseJS cyberpunk theme: this is a theme provided by ConverseJS. Automatic color detection Try to autodetect colors from user’s current theme.
-When this setting is enabled, the plugin tries to auto-detect colors to apply to the chat theme.
-If this is not correctly working for some of your Peertube theme, you can disable this option. You can report the bug on the official issue tracker . Don’t forget to specify which theme is not working.
-Webchat iframe style attribute Additional styles to be added on the iframe style attribute. Example: height:400px;
-Chat server advanced settings Use system Prosody The plugin comes with an AppImage that is used to run the Prosody XMPP server. If this AppImage is not working, you can fallback to the Prosody that is packaged for your server. Just install the prosody package.
-This setting should only be used if the plugin is broken, and waiting for a patch.
-Disable Websocket With Peertube >= 5.0.0, this plugin try to use Websocket connection for chatting. If the user’s browser or connection is incompatible, the browser will automatically fall back on the BOSH protocol. But in rare case, this can fail. For example, if you have a reverse proxy in front of Peertube that does not allow Websocket connection for plugins. In this case, you can check this setting to disable Websocket connections.
-Prosody port The port that will be used by the Prosody server.
-Change it if this port is already in use on your server.
-You can close this port on your firewall, it will not be accessed from the outer world.
-Note: this might change in a near future, as it is planned to add a feature to activate external connections.
-Peertube url for API calls Please let this setting empty if you don’t know what you are doing.
-In some rare cases, Prosody can’t call Peertube’s API from its public URI. You can use this field to customize Peertube’s URI for Prosody modules (for example, with «http://localhost:9000» or «http://127.0.0.1:9000»).
-If this setting is left empty, and you are using Peertube >= 5.1 or later, the plugin will use values from your Peertube configuration file to guess on which interface and port request have to be done.
-In last resort, it will use your Peertube public URI. So, any API Call will go throught your Nginx server. This could fail in some case: for example if you are in a Docker container, where the public hostname does not resolve to the correct IP. In such case, try changing the “Peertube url for API calls” settings, by setting http://127.0.0.1:9000 (assuming 9000 is the port on which Peertube listen, ask your instance administrators if you don’t know).
-Log rooms content by default If checked, room contents will be saved by default. Any user who joins a room will see what was written before they joins.
-Please note that it is always possible to enable/disable the content archiving for a specific room, by editing its properties.
-Room logs expiration You can choose here how long the chatting room’s content is kept by the server. The value can be:
-60: the content will be saved for 60 seconds. You can replace 60 by any integer value. 1d: the content will be saved for 1 day. You can replace 1 by any integer value. 1w: the content will be saved for 1 week. You can replace 1 by any integer value. 1m: the content will be saved for 1 month. You can replace 1 by any integer value. 1y: the content will be saved for 1 year. You can replace 1 by any integer value. never: the content will never expire, and will be kept forever. Enable connection to room using external XMPP accounts By enabling this option, it will be possible to connect to rooms using external XMPP accounts and XMPP clients.
-Warning, enabling this option can request extra server and DNS configuration. Please refer to the documentation: Enable external XMPP account connections. Prosody server to server port The port that will be used for XMPP s2s (server to server) connections.
-You should use the standard 5269 port. Otherwise you should setup a specific DNS record .
-Server to server network interfaces The network interfaces to listen on for server to server connections.
-List of IP to listen on, coma separated (spaces will be stripped).
-You can use «*» to listen on all IPv4 interfaces, and «::» for all IPv6.
-Examples:
-*, :: * 127.0.0.1, ::1 172.18.0.42 Certificates folder If this field is empty, the plugin will generate and use self-signed certificates.
-If you want to use other certificates, just specify here the folder where Prosody can find them. Note: the “peertube” user must have read access to this folder.
-Enable client to server connections Enable XMPP clients to connect to the built-in Prosody server.
-This option alone only allows connections from localhost clients.
-This setting enable XMPP clients to connect to the built-in Prosody server. For now, this option only allows connections from localhost clients.
-As example, this option can allow an instance of Matterbridge (once it could use anonymous login) on the same machine to bridge your chat with another services like a Matrix room.
-Prosody client to server port The port that will be used by the c2s module of the built-in Prosody server.
-XMPP clients shall use this port to connect.
-Change it if this port is already in use on your server.
-You can keep this port closed on your firewall for now, it will not be accessed from the outer world.
-Note: this might change in a near future, as it is planned to add a feature to activate external connections.
-Client to server network interfaces The network interfaces to listen on for client to server connections.
-This setting is provided for advanced users. Don’t change this setting if you don’t fully understand what it means.
-List of IP to listen on, coma separated (spaces will be stripped).
-You can use «*» to listen on all IPv4 interfaces, and «::» for all IPv6.
-Examples:
-*, :: * 127.0.0.1, ::1 127.0.0.1, ::1, 172.18.0.42 Enable custom Prosody external components This setting enable XMPP external components to connect to the server. By default, this option only allows connections from localhost components. You have to change the “Prosody external components network interfaces” value to listen on other network interfaces.
-This feature could be used to connect bridges or bots.
-More informations on Prosody external components here.
-Enable custom Prosody external components Enable the use of external XMPP components.
-This option alone only allows connections from localhost. You have to setup the listening interfaces and open the port on your firewall to make it available from remote servers.
-This feature can, for example, be used to connect some bots to the chatting rooms.
-Prosody external components port The port that will be used by XMPP components to connect to the Prosody server.
-Change it if this port is already in use on your server.
-You can keep this port closed on your firewall if you don’t allow access on interfaces other than localhost.
-Prosody external components network interfaces The network interfaces to listen on for external components connections.
-List of IP to listen on, coma separated (spaces will be stripped).
-You can use «*» to listen on all IPv4 interfaces, and «::» for all IPv6.
-Examples:
-*, :: * 127.0.0.1, ::1 172.18.0.42 External components The external components to declare:
-One per line. Use the format «component_name:component_secret» (spaces will be trimmed). You can add comments: everything after the # character will be stripped off, and empty lines ignored. The name can only contain latin alphanumeric characters and dots. If the name contains only alphanumeric characters, it will be suffixed with the XMPP domain. For example, «bridge» will become «bridge.your_domain.tld». You can also specify a full domain name, but you have to make sure to configure your DNS correctly. Only use alphanumeric characters in the secret passphrase (use at least 15 characters). Enable Prosody mod_firewall You can enable mod_firewall on your Prosody server.
-For more information, please check the documentation.`,description:"Plugin Peertube Livechat settings",tags:[],title:"Settings",uri:"/peertube-plugin-livechat/eu/documentation/admin/settings/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`This page describes the different source code folders and their content.
+For answers to common questions about this code of conduct, see the FAQ at https://www.contributor-covenant.org/faq. Translations are available at https://www.contributor-covenant.org/translations.`,description:"Contributor Covenant jokabide-kodea",tags:[],title:"Jokabide-kodea",uri:"/peertube-plugin-livechat/eu/contributing/codeofconduct/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat > Txatbota",content:`Debekatu karaktere bereziak Info Eginbide hau livechat osagarriaren 12.0.0 bertsioarekin dator. Konfigurazioa Aukera hau gaituz gero, moderazio-botak automatikoki ezabatuko ditu X karaktere berezi baino gehiago dituzten mezuak. Karaktere bereziak kategoria hauetako batean sartzen ez direnak dira: letrak, zenbakiak, puntuazio-ikurrak, moneta-ikurrak, emojiak.
+Tolerantzia Mezu batean ezabatu gabe onartu beharreko karaktere berezien kopurua.
+Arrazoia Ezabatutako mezuen ondoan erakutsi beharreko arrazoia
+Moderatu moderatzaileen mezuak ere Lehenespenez, eginbide honek ez die eragingo moderatzaileen mezuei. Aukera hau markatuz gero, moderatzaileen mezuak ere ezabatuko dira.`,description:"Botak automatikoki modera ditzake karaktere berezi gehiegi dituzten mezuak.",tags:[],title:"Karaktere bereziak",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/special_chars/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`This page describes the different source code folders and their content.
 build files Files in the root dir that begins with build- are files used to build the plugin. See the package.json file for more information.
 assets assets/images The assets/images folder contains all icons files used by the plugin.
 There is also the assets/images/avatars folders, which contains avatars used for anonymous chat users. These files are used to generate multiple avatars (see the build-avatars.js script for more information).
@@ -206,101 +240,92 @@ Some of them are “officials” plugins, others are specific to this plugin.
 server The server folder contains the backend source code.
 shared The shared folder contains comme code that will be used both on frontend and backend.
 support/documentation The support/documentation contains the documentation source code.
-vendor The vendor folder is not part of the source code. It is used during the build process to download some external source code.`,description:"Source code organization",tags:[],title:"Source code",uri:"/peertube-plugin-livechat/eu/technical/sourcecode/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers > Chat bot",content:`Forbid special characters Info This feature comes with the livechat plugin version 12.0.0. Configuration By enabling this option, the moderation bot will automatically delete messages containing more than X special characters. Special characters are those that don’t fit into one of these categories: letters, numbers, punctuation symbols, currency symbols, emojis.
-Tolerance Number of special characters to accept in a message without deleting it.
-Reason Reason to display besides deleted messages
-Also moderate messages from moderators By default, moderator messages will not be affected by this feature. By checking this option, messages from moderators will also be deleted.`,description:"The bot can automatically moderate messages containing too many special characters.",tags:[],title:"Special characters",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/special_chars/index.html"},{breadcrumb:"Peertube livechat > Documentation > Installation guide",content:`I just installed/upgraded the plugin, but nothing happens If you have just installed/upgraded the plugin, but nothing happens (no chat, no settings, buttons in the settings page does not work, …), just try to reload the page.
-Diagnostic tool If the chat does not work, there is a diagnostic tool in the plugin’s settings pages.
-Open the plugin settings, and click on the “launch diagnostic” button.
-If there is any error in the diagnostic page, you can search in this page for a solution, or refer to the Bug tracking documentation page if you can’t find any response.
-Chat does not load Internal API calls In some case (like for some Docker Peertube installation), the diagnostic tools displays an error for the test called “API Prosody -> Peertube is KO”.
-In such case, try changing the “Peertube url for API calls” settings, by setting http://127.0.0.1:9000 (assuming 9000 is the port on which Peertube listen, ask your instance administrators if you don’t know).
-Check the help for this setting for more information.
-Websocket If everything is fine in the diagnostic tools, but chat windows remains empty: it can be a Websocket issue. Since Peertube version 5.0.0, there are some additional configuration to do on the server side. Check with the instance administrators that they did not forgot to apply changes listed in the Peertube v5.0.0 release notes.
-You can confirm that it is a Websocket issue by opening your browser console, and checking for error logs talking about failed Websocket connection.
-If you can’t fix this immediatly, you can disable Websocket by unchecking “Disable Websocket” in the plugin setting page. In such case, you should also check “Don’t publish chat information”, as chat federation won’t work without Websocket.`,description:"Some classic mistakes and workarounds.",tags:[],title:"Troubleshooting",uri:"/peertube-plugin-livechat/eu/documentation/installation/troubleshooting/index.html"},{breadcrumb:"Peertube livechat > Documentation",content:` For viewersHow to chat for stream viewers
-OBSDocumentation to stream the chat content using OBS.
-XMPP ClientsConnect to chat using a XMPP client
-For streamersHow to setup the chat for your live stream
-Some basicsSome basics about how to setup and use the chat for your live stream
-Channel configurationPeertube channel chatrooms configuration
-AnnouncementsRoom owners and administrators can send special announcements in the chat.
-ModerationPlugin peertube-plugin-livechat advanced moderation features
-Terms & conditionsConfigure channel's chat terms & conditions
-Slow modePlugin peertube-plugin-livechat slow mode
-Moderation delayPlugin peertube-plugin-livechat moderation delay
-Custom emojisPlugin peertube-plugin-livechat custom emojis
-Emojis only modePlugin peertube-plugin-livechat emojis only mode
-PollsYou can create polls to ask viewers their opinion
-Tasks / To-do listsYou can handle tasks and task lists with your moderation team.
-Moderation notesPlugin peertube-plugin-livechat moderation notes
-Chat botChat bot setup
-Special charactersThe bot can automatically moderate messages containing too many special characters.
-No duplicate messageThe bot can automatically moderate duplicate messages.
-Forbidden wordsThe bot can automatically moderate messages containing forbidden words.
-TimersThe bot can send periodically some messages.
-CommandsThe bot can respond to several commands.`,description:"Plugin peertube-plugin-livechat user documentation",tags:[],title:"User documentation",uri:"/peertube-plugin-livechat/eu/documentation/user/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers > Chat bot",content:`No duplicate message Info This feature comes with the livechat plugin version 12.0.0. Configuration By enabling this options, the moderation bot will automatically moderate duplicate messages. That means if a user send the same message twice within X seconds, the second message will be deleted.
-Time interval The interval, in seconds, during which a user can’t send again the same message.
-Reason Reason to display besides deleted messages
-Also moderate messages from moderators By default, moderator messages will not be affected by this feature. By checking this option, messages from moderators will also be deleted.`,description:"The bot can automatically moderate duplicate messages.",tags:[],title:"No duplicate message",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/no_duplicate/index.html"},{breadcrumb:"Peertube livechat > Documentation > Admin documentation",content:`Users that are not connected to your Peertube instance are joining the chat using “anonymous accounts” (they can freely choose a nickname, and will be assigned a random avatar).
-You can enable some external authentication methods to allow user to create chat accounts. In such case their nickname and avatar will be automatically initialized with the remote account information.
-Such “external account users” will be easier to moderate than anonymous accounts.
-This also allows user to join the chat without creating Peertube account (in case your instance has closed registration for example, or without waiting for account approval).
-This page will describe available authentication methods.
-For the user documentation, see user documentation
-OpenID Connect Warning This feature is still experimental. This feature is available with the plugin version >= 9.0.0.
-You can configure one external OpenID Connect compatible provider.
-Doing so, you can for example use your website for Single Sign-On.
-Popular CMS softwares (Wordpess, …) offers plugins implementing OpenID Connect.
-To enable this feature, first you have to create a client on your provider side (check the related documentation for enabling OpenID Connect). Then go to the plugin settings, and enable “Use an OpenID Connect provider”.
-Note: if you want to restrict allowed redirection urls on the provider side (best security practice), the plugin will show you the url to allow. Just copy it in your OpenID Connect application configuration.
-You will now have to fill some settings.
-Label for the connection button This label will be displayed to users, as the button label to authenticate with this OIDC provider.
-This is the button label in the following screenshot:
-For now, it is not possible to localize this label.
-Discovery URL Your OpenID Connect provider must implement the discovery URL. Just set here the discovery url, that should be something like https://example.com/.well-known/openid-configuration.
-Note: if your provider use the standard /.well-known/openid-configuration path, you can omit it. For example https://accounts.google.com will work.
-Client ID Your application Client ID.
-Client secret You application Client secret.
-Google, Facebook, … In addition to that, you can also configure one or several “standard” Open ID Connect provider (Google, Facebook, …).
-For these providers, discovery url and button label are preset. You just have to create an OAuth2 application on the provider side, and configure Client ID and Client Secret.
-If you think of a standard provider that is not available, you can ask for implementation by opening a new issue.
-Troubleshooting If the button does not appear for end users, there might be a configuration issue. You can try the diagnostic tool to get more information.
-Note: if you are connected to your Peertube account, the button will never show. So use a private browser window to test.
-If the button is displayed but is not working, check your Peertube logs. It could be because the remote service does not use standard scopes or attribute names.
-More to come Other authentication methods will be implemented in the future.`,description:"Plugin Peertube Livechat settings - External Authentication",tags:[],title:"External Authentication",uri:"/peertube-plugin-livechat/eu/documentation/admin/external_auth/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers > Chat bot",content:`You can configure some words that will be automatically moderated by the bot (messages containing such words will be instantly deleted). You can also add an optional reason that will be displayed at the place of deleted messages. Several examples are provided on the documentation page.
-You can fill several “Forbidden words or expressions” lines. When a user sends a message that match the configured criteria, the message will automatically be deleted.
-Forbidden words or expressions Here you can configure several words, group of words, or “regular expressions”.
-Each time a user sends a message, these words will be tested. If the message contains one of them, the message will be deleted.
-You can for example fill this field with a swear words list.
-To get some examples, please check these forbidden words suggestions.
-If you have some usefull words lists, you are welcome to contribute to this suggestion page. There are in the support/forbidden_words folder of the livechat source code. See the contribution guide for more information.
-Tip These words are case insensitive.
-Tip You can combine a short moderation delay (1 second for example) with the moderation bot to delete messages containing swear words before any non-moderator user will see them.
-Warning This features is still experimental. There might be some issues with non-latin alphabets. You can open an issue to report your problems.
-Consider as regular expressions Warning This feature can be disabled by the instance’s adminitrators.
-By checking this option, each line of the “Forbidden words or expressions” field will be considered as a regular expression.
-Also moderate messages from moderators By default, moderator messages will not be affected by this feature. By checking this option, messages from moderators will also be deleted.
-Reason Reason to display besides deleted messages
-Comments You can add here some comments about this rule, to remember how and why you created it. These comments are purely indicative, and have no influence on the bot’s behavior.`,description:"The bot can automatically moderate messages containing forbidden words.",tags:[],title:"Forbidden words",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/forbidden_words/index.html"},{breadcrumb:"Peertube livechat > Documentation",content:` Info Before updating to a major release, please read the release notes and breaking changes list : CHANGELOG.
-Tip To install or update the plugin, just use the Peertube web admin interface.
-Here are some other more specific instructions:
-TroubleshootingSome classic mistakes and workarounds.
-Known issues: CPU CompatibilityFor now, the plugin only works out of the box for x86_64 and arm64 CPU architecture. Here are some instructions for other CPU architectures.
-Upgrade from version older than 6.0.0Important notes when upgrading for an older version.`,description:"Plugin peertube-plugin-livechat installation guide",tags:[],title:"Installation guide",uri:"/peertube-plugin-livechat/eu/documentation/installation/index.html"},{breadcrumb:"Peertube livechat > Documentation > Installation guide",content:`The Prosody AppImage included in the plugin will only work on x86_64 and arm64 CPU. It is not compatible with other CPU architectures.
-To use the plugin, you will have to manually install Prosody on your server (see below).
-Note: the plugin requires Prosody >= 0.12.0. If you are using an older version, Chat Federation could be broken, and it could have some unexpected behaviour.
-Once it is done, you have to check Use system Prosody in the plugin settings.
-On non-docker Peertube installation For standard installation, you just have to install the official prosody package for your linux distribution.
-For example, on Debian/Ubuntu:
-sudo apt install prosodyYou can then disable the service that starts automatically when you install Prosody (the plugin will launch a Prosody process, there is no need for the service to run). For example, on Debian/Ubuntu (and other Systemd based linux distributions):
-sudo systemctl disable prosody && sudo systemctl stop prosodyWarning: do not disable Prosody if it is used for another service on your server, like for example Jitsi.
-Docker You will have to generate a Peertube image that includes Prosody in the same container that Peertube. I know this is not the standard way to do this with Docker, but keep in mind it is a temporary workaround.
-To generate and use such an image, please refer to the Docker documentation. The Docker file to generate the image should be:
-FROM chocobozzz/peertube:production-bullseye RUN apt -y update && apt install -y prosody && apt -y cleanYunohost You have to disable metronome (the XMPP server provided by Yunohost), and install prosody.
-This is already done by the Yunohost Peertube application, as it was required for the plugin before the v6.0.0.
-But it may be removed in a near feature (to avoid drawbacks of this method). I have to discuss with Yunohost team, to decide how we can do to minimize drawbacks, and maximize compatibility.`,description:"For now, the plugin only works out of the box for x86_64 and arm64 CPU architecture. Here are some instructions for other CPU architectures.",tags:[],title:"Known issues: CPU Compatibility",uri:"/peertube-plugin-livechat/eu/documentation/installation/cpu_compatibility/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:` Warning This page describes experimental features. These features are available with the plugin version >= 7.2.0.
-Introduction Peertube is part of the Fediverse. So Peertube video can be watched from other Peertube instances, and from various other softwares:
+vendor The vendor folder is not part of the source code. It is used during the build process to download some external source code.`,description:"Source code organization",tags:[],title:"Source code",uri:"/peertube-plugin-livechat/eu/technical/sourcecode/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat > Txatbota",content:`Mezu bikoiztuen debekua Info Eginbide hau livechat osagarriaren 12.0.0 bertsioarekin dator. Konfigurazioa Aukera hau gaituz gero, moderazio-botak automatikoki moderatuko ditu mezu bikoiztuak. Hau da, erabiltzaile batek mezu bera bi aldiz bidaltzen badu X segundoren barruan, bigarren mezua ezabatuko da.
+Denbora-tartea Erabiltzaile batek mezu bera berriz bidali ezin duen denbora-tartea, segundotan.
+Arrazoia Ezabatutako mezuen ondoan erakutsi beharreko arrazoia
+Moderatu moderatzaileen mezuak ere Lehenespenez, eginbide honek ez die eragingo moderatzaileen mezuei. Aukera hau markatuz gero, moderatzaileen mezuak ere ezabatuko dira.`,description:"Botak automatikoki modera ditzake mezu bikoiztuak.",tags:[],title:"Mezu bikoiztuen debekua",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/no_duplicate/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Administrazio-dokumentazioa",content:`Zure PeerTube instantzian konektatuta ez dauden erabiltzaileak “kontu anonimoak” erabiliz sartzen dira txatera (ezizen bat libreki aukera dezakete, eta ausazko abatar bat esleituko zaie).
+Kanpoko autentifikazio-metodo batzuk gai ditzakezu, erabiltzaileek txat-kontuak sor ditzaten. Kasu horretan, haien ezizena eta abatarra automatikoki hasieratuko dira urruneko kontuaren informazioarekin.
+“Kanpoko kontuko erabiltzaile” horiek errazago moderatuko dira kontu anonimoak baino.
+Horri esker, erabiltzaileak txatera sar daitezke PeerTube konturik sortu gabe (adibidez, zure instantziak izen-ematea itxita badu, edo kontuaren onarpenaren zain egon gabe).
+Orri honek eskuragarri dauden autentifikazio-metodoak deskribatuko ditu.
+Erabiltzaile-dokumentaziorako, ikusi erabiltzaile-dokumentazioa
+OpenID Connect Warning Eginbide hau esperimentala da oraindik. Eginbide hau osagarriaren >= 9.0.0 bertsioarekin dago erabilgarri.
+OpenID Connect protokoloarekin bateragarria den kanpoko hornitzaile bat konfigura dezakezu.
+Horrela, adibidez, zure webgunea erabil dezakezu saio-hasiera bakarrerako (SSO).
+CMS software ezagunek (Wordpress, …) OpenID Connect inplementatzen duten pluginak eskaintzen dituzte.
+Eginbide hau gaitzeko, lehenik bezero bat sortu behar duzu zure hornitzailearen aldean (ikusi OpenID Connect gaitzeko dagokion dokumentazioa). Ondoren, joan osagarriaren ezarpenetara, eta gaitu “Erabili OpenID Connect hornitzaile bat”.
+Oharra: hornitzailearen aldean baimendutako birbideratze-URLak mugatu nahi badituzu (segurtasun-praktika onena), osagarriak baimendu beharreko URLa erakutsiko dizu. Kopiatu zure OpenID Connect aplikazioaren konfigurazioan, besterik ez.
+Orain ezarpen batzuk bete beharko dituzu.
+Konexio-botoiaren etiketa Etiketa hau erabiltzaileei erakutsiko zaie, OIDC hornitzaile honekin autentifikatzeko botoiaren etiketa gisa.
+Hau da hurrengo pantaila-argazkiko botoiaren etiketa:
+Oraingoz, ezin da etiketa hau lokalizatu.
+Aurkikuntza-URLa Zure OpenID Connect hornitzaileak aurkikuntza-URLa inplementatu behar du. Ezarri hemen aurkikuntza-URLa, https://example.com/.well-known/openid-configuration bezalako zerbait izan beharko lukeena.
+Oharra: zure hornitzaileak /.well-known/openid-configuration bide estandarra erabiltzen badu, ken dezakezu. Adibidez, https://accounts.google.com erabiliz gero funtzionatuko du.
+Bezeroaren IDa Zure aplikazioaren bezero-IDa.
+Bezeroaren sekretua Zure aplikazioaren bezero-sekretua.
+Google, Facebook, … Horrez gain, OpenID Connect hornitzaile “estandar” bat edo gehiago ere konfigura ditzakezu (Google, Facebook, …).
+Hornitzaile hauetarako, aurkikuntza-URLa eta botoiaren etiketa aurrez ezarrita daude. OAuth2 aplikazio bat sortu besterik ez duzu egin behar hornitzailearen aldean, eta bezero-IDa eta bezero-sekretua konfiguratu.
+Erabilgarri ez dagoen hornitzaile estandarren bat bururatzen bazaizu, inplementatzeko eska dezakezu arazo-txosten berri bat irekiz.
+Arazoak konpontzea Botoia ez bazaie azken erabiltzaileei agertzen, baliteke konfigurazio-arazoren bat egotea. Diagnostiko-tresna erabil dezakezu informazio gehiago lortzeko.
+Oharra: zure PeerTube kontuan konektatuta bazaude, botoia ez da inoiz agertuko. Beraz, erabili nabigatzailearen leiho pribatu bat probatzeko.
+Botoia agertzen bada baina ez badabil, begiratu zure PeerTube erregistroak. Baliteke urruneko zerbitzuak esparru edo atributu-izen estandarrak ez erabiltzea.
+Gehiago etortzeko Etorkizunean beste autentifikazio-metodo batzuk inplementatuko dira.`,description:"PeerTube Livechat osagarriaren ezarpenak - Kanpoko autentifikazioa",tags:[],title:"Kanpoko autentifikazioa",uri:"/peertube-plugin-livechat/eu/documentation/admin/external_auth/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Instalazio-gida",content:`Osagarrian sartutako Prosody AppImageak x86_64 eta arm64 PUZetan soilik funtzionatuko du. Ez da bateragarria beste PUZ arkitektura batzuekin.
+Osagarria erabiltzeko, Prosody eskuz instalatu beharko duzu zure zerbitzarian (ikusi behean).
+Oharra: osagarriak Prosody >= 0.12.0 behar du. Bertsio zaharrago bat erabiltzen baduzu, txat-federazioa hautsita egon daiteke, eta ezusteko portaera batzuk izan ditzake.
+Hori egin ondoren, Use system Prosody markatu behar duzu osagarriaren ezarpenetan.
+Docker gabeko PeerTube instalazioan Instalazio estandarrean, zure Linux banaketarako prosody pakete ofiziala instalatu besterik ez duzu egin behar.
+Adibidez, Debian/Ubuntun:
+sudo apt install prosodyOndoren, Prosody instalatzean automatikoki abiarazten den zerbitzua desgai dezakezu (osagarriak Prosody prozesu bat abiaraziko du; ez da beharrezkoa zerbitzua exekutatzea). Adibidez, Debian/Ubuntun (eta Systemd-n oinarritutako beste Linux banaketa batzuetan):
+sudo systemctl disable prosody && sudo systemctl stop prosodyKontuz: ez desgaitu Prosody zure zerbitzariko beste zerbitzu baterako erabiltzen bada, Jitsirako adibidez.
+Docker Prosody PeerTuberen edukiontzi berean duen PeerTube irudi bat sortu beharko duzu. Badakit hori ez dela Dockerrekin egiteko modu estandarra, baina kontuan izan aldi baterako konponbidea dela.
+Horrelako irudi bat sortu eta erabiltzeko, ikusi Dockerren dokumentazioa. Irudia sortzeko Docker fitxategiak hau izan beharko luke:
+FROM chocobozzz/peertube:production-bullseye RUN apt -y update && apt install -y prosody && apt -y cleanYunohost metronome (Yunohostek eskaintzen duen XMPP zerbitzaria) desgaitu eta prosody instalatu behar duzu.
+Hori dagoeneko egiten du Yunohosten PeerTube aplikazioak, osagarriak v6.0.0 bertsioaren aurretik behar baitzuen.
+Baina baliteke etorkizun hurbilean kentzea (metodo honen eragozpenak saihesteko). Yunohost taldearekin eztabaidatu behar dut, eragozpenak gutxitzeko eta bateragarritasuna ahalik eta handiena izateko zer egin dezakegun erabakitzeko.`,description:"Oraingoz, osagarriak x86_64 eta arm64 PUZ arkitekturetan soilik funtzionatzen du zuzenean. Hona hemen beste PUZ arkitektura batzuetarako argibide batzuk.",tags:[],title:"Arazo ezagunak: PUZ bateragarritasuna",uri:"/peertube-plugin-livechat/eu/documentation/installation/cpu_compatibility/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat > Txatbota",content:`Botak automatikoki moderatuko dituen hitz batzuk konfigura ditzakezu (hitz horiek dituzten mezuak berehala ezabatuko dira). Aukerako arrazoi bat ere gehi dezakezu, ezabatutako mezuen lekuan erakutsiko dena. Dokumentazioaren orrian hainbat adibide daude.
+“Debekatutako hitzak edo esapideak” lerro bat baino gehiago bete ditzakezu. Erabiltzaile batek konfiguratutako irizpideekin bat datorren mezu bat bidaltzen duenean, mezua automatikoki ezabatuko da.
+Debekatutako hitzak edo esapideak Hemen hainbat hitz, hitz-talde edo “adierazpen erregular” konfigura ditzakezu.
+Erabiltzaile batek mezu bat bidaltzen duen bakoitzean, hitz hauek probatuko dira. Mezuak horietako bat badu, mezua ezabatu egingo da.
+Adibidez, eremu hau irain-hitzen zerrenda batekin bete dezakezu.
+Adibide batzuk izateko, ikusi debekatutako hitzen iradokizun hauek.
+Hitz-zerrenda erabilgarriak badituzu, ongi etorria zara iradokizun-orri honetan laguntzera. Livechat iturburu-kodearen support/forbidden_words karpetan daude. Ikusi ekarpen-gida informazio gehiagorako.
+Tip Hitz hauek ez dute maiuskula/minuskula bereizten.
+Tip Moderazio-atzerapen labur bat (segundo 1, adibidez) moderazio-botarekin konbina dezakezu, irain-hitzak dituzten mezuak moderatzaile ez den inork ikusi aurretik ezabatzeko.
+Warning Eginbide hau esperimentala da oraindik. Baliteke arazoak egotea latinoak ez diren alfabetoekin. Arazo-txosten bat ireki dezakezu zure arazoen berri emateko.
+Hartu adierazpen erregular gisa Warning Eginbide hau instantziako administratzaileek desgai dezakete.
+Aukera hau markatuz gero, “Debekatutako hitzak edo esapideak” eremuko lerro bakoitza adierazpen erregular gisa hartuko da.
+Moderatu moderatzaileen mezuak ere Lehenespenez, eginbide honek ez die eragingo moderatzaileen mezuei. Aukera hau markatuz gero, moderatzaileen mezuak ere ezabatuko dira.
+Arrazoia Ezabatutako mezuen ondoan erakutsi beharreko arrazoia
+Iruzkinak Arau honi buruzko iruzkin batzuk gehi ditzakezu hemen, nola eta zergatik sortu zenuen gogoratzeko. Iruzkin hauek orientagarriak dira soilik, eta ez dute eraginik botaren portaeran.`,description:"Botak automatikoki modera ditzake debekatutako hitzak dituzten mezuak.",tags:[],title:"Debekatutako hitzak",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/forbidden_words/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa",content:` Info Bertsio nagusi batera eguneratu aurretik, irakurri bertsio-oharrak eta aldaketa hausleen zerrenda: CHANGELOG.
+Tip Osagarria instalatzeko edo eguneratzeko, erabili PeerTuberen web bidezko administrazio-interfazea, besterik ez.
+Hona hemen beste argibide zehatzago batzuk:
+Arazoak konpontzeaOhiko akats batzuk eta haien konponbideak.
+Arazo ezagunak: PUZ bateragarritasunaOraingoz, osagarriak x86_64 eta arm64 PUZ arkitekturetan soilik funtzionatzen du zuzenean. Hona hemen beste PUZ arkitektura batzuetarako argibide batzuk.
+6.0.0 baino zaharragoa den bertsio batetik eguneratzeaOhar garrantzitsuak bertsio zaharrago batetik eguneratzean.`,description:"peertube-plugin-livechat osagarriaren instalazio-gida",tags:[],title:"Instalazio-gida",uri:"/peertube-plugin-livechat/eu/documentation/installation/index.html"},{breadcrumb:"Peertube livechat > Lagundu",content:`Osagarri honen itzulpenean lagun dezakezu. Itzulpenak Weblate softwarearekin kudeatzen dira, Framasoften Weblate instantzia erabiliz.
+Warning Ez aldatu inoiz zuzenean languages karpetako fitxategiak; gatazkak sor ditzake.
+Nola egin Sortu kontu bat: https://weblate.framasoft.org/accounts/register/ Baliozkotu zure helbide elektronikoa eta jarraitu bidalitako esteka Sortu zure pasahitza eta konfiguratu zure kontua Joan osagarriaren proiektu-orrira: https://weblate.framasoft.org/projects/peertube-livechat/peertube-plugin-livechat/ Aukeratu itzuli nahi duzun hizkuntza Itzuli falta diren esaldiak, edo zuzendu oker iruditzen zaizkizunak. Warning Baliteke kate «oso tekniko» batzuk egotea. Haien esanahiaz edo zure itzulpenaz % 100 ziur ez bazaude, hobe da ez itzultzea; horrela, ingelesez agertuko dira.
+ConverseJSren itzulpenak Osagarri honek ConverseJS erabiltzen du txataren front-endarako. ConverseJSk bere itzulpenak ditu, bere Weblate instantzian. Kode-biltegian zuzenean ere itzul dezakezu. Informazio gehiagorako, ikusi ConverseJSren itzulpenen dokumentazioa.
+Gehitu hizkuntza berri bat Hizkuntzaren bat falta dela uste baduzu, egiaztatu lehenik PeerTuben kudeatzen den. Hala bada, arazo-txosten bat ireki dezakezu eskatzeko.
+Kate berriak gehitu / itzulpenak kodean erabili Eginbide berrietan ari bazara eta kate berriak behar badituzu, zuzenean Weblaten sor ditzakezu. Ingelesezko bertsioa derrigorrezkoa da. Hasi harekin.
+Kate bakoitza gako bati lotuta dago (adibidez, use_chat). Aukeratu gako esplizitu bat ingelesez, letra xehez.
+Kate berriak Weblateko batzea itxaron gabe probatu behar badituzu, languages/*.yml fitxategiak alda ditzakezu, baina saihestu aldaketa horien commita egitea (gatazka-arriskuak murrizteko).
+Erabili itzulpenak front-end kodean Front-endean kate bat erabili aurretik, konstante berri bat deklaratu behar duzu client/@types/global.d.ts fitxategian. Konstantearen izenak:
+“LOC_” aurrizkiarekin hasi behar du katearen gakoa erabili behar du, letra larriz haren mota deklaratu besterik ez duzu egin behar, ez haren balioa Adibidez, “use_chat” erabiltzeko, hau deklaratu behar duzu:
+declare const LOC_USE_CHAT: stringbuild-client.js scriptak client/@types/global.d.ts irakurriko du, horrelako konstanteak bilatu, eta haien balioak hizkuntza-fitxategietatik kargatuko ditu.
+Orain, peertubeHelpers.translate(LOC_USE_CHAT) dei dezakezu zure kodean, besterik gabe.
+Erabili itzulpenak back-end kodean Teorian, backend kodean lokalizazioa behar duzun zati bakarrak ezarpenen deklarazioa eta datu estandarizatuak dira (ActivityPub, RSS, …). Hemen, ingelesezko kateak lortu behar ditugu itzulpen-gakotik.
+Oharra: ez zenuke inoiz behar beste hizkuntza bateko itzulpenik backend kodetik. Lokalizazioa front-endean egin behar da.
+lib/loc.ts modulu bat dago, loc() funtzio bat eskaintzen duena. Pasatu gakoa ingelesezko katea lortzeko: loc('diagnostic')'.
+Dokumentazioaren itzulpena Dokumentazioaren itzulpena dagokion Weblate osagaiaren bidez egiten da.
+“Hugo kode labur” berezi bat dago aplikazioaren kate bat erakusteko. Demagun “open_chat_new_window” botoiaren izena erakutsi nahi duzula; hau erabil dezakezu dokumentazioaren markdown fitxategian:
+{{% livechat_label open_chat_new_window %}}Orri oso bat itzul ez dadin ere eragotz dezakezu, Yaml Front Matter atalean livechatnotranslation: true gehituz:
+--- title: "Third party" description: "Displaying the livechat with 3rd party software." weight: 20 chapter: false livechatnotranslation: true ---Ez itzuli inoiz katerik livechat.en.pot fitxategian; ez litzateke kontuan hartuko. Horren ordez, editatu zuzenean markdown fitxategiak.
+Kate batek esteka bat badu, itzulitako hizkuntzako esteka zuzenarekin ordez dezakezu. Adibidez, dokumentazio honetarako esteka batean, hizkuntza-kodea gehi dezakezu URLan.
+Kate batzuk kode-blokeak dira. Ez itzuli kodea. Baina iruzkinak edo parametroak itzul ditzakezu, egokia bada.
+Ziur ez bazaude, ez itzuli, eta galdetu zer egin.
+Dokumentazioaren itzulpenak kudeatzeko erabiltzen dudan tresnak portaera arraroak izan ditzake. Lehendik dauden beste esaldi batzuen antzeko esaldiak gehitzen ditudanean, batzuetan lehendik dauden itzulpenak kopiatzen ditu. Beraz, “egiaztatzeko” markatutako itzulpenak dituzunean, ziurtatu ingelesezkoarekin zerikusirik ez duen katerik kopiatu ez duela baliozkotu aurretik.
+Kate baten testuinguruaz ziur ez bazaude, katearen kokapena begira dezakezu Weblateko eskuineko panelean, eta dagokion dokumentazio-orria ireki. Adibidez, support/documentation/content/en/documentation/user/streamers.md fitxategian dagoen kate baterako, dagokion URLa https://livingston.frama.io/peertube-plugin-livechat/documentation/user/streamers/ da.
+Gomendio orokorrak Erabili hizkera inklusiboa, eta errespetatu jokabide-kodea.`,description:"Itzuli osagarria",tags:[],title:"Itzuli",uri:"/peertube-plugin-livechat/eu/contributing/translate/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:` Warning This page describes experimental features. These features are available with the plugin version >= 7.2.0.
+Sarrera Peertube is part of the Fediverse. So Peertube video can be watched from other Peertube instances, and from various other softwares:
 from a Mastodon (or other fediverse application) instance, from a mobile app (Fedilab, Tusky, …), from desktop fediverse app, … This livechat plugin is using well known standards, so it is possible to join chat rooms even when not viewing the video on Peertube.
 There are basically 2 ways to join the chat room associated to a video:
 opening a web page (with an url like https://yourinstance.tld/plugins/livechat/router/webchat/room/8df24108-6e70-4fc8-b1cc-f2db7fcdd535), using a XMPP client (and joining a room like xmpp://8df24108-6e70-4fc8-b1cc-f2db7fcdd535@room.yourinstance.tld?join) Warning Joining the chat using a XMPP client is not always possible. It requires some DNS and server configuration. It will only be possible if instance’s admins have correctly setup the external XMPP clients connection feature.
@@ -325,199 +350,193 @@ By default, here is an example of what you will get:
 <podcast:liveItem status="live" start="2023-07-06T18:00:00.000Z"> <title>The video title</title> <guid isPermaLink="false">e32b4890-983b-4ce5-8b46-f2d6bc1d8819_2023-07-06T18:00:00.000Z</guid> <link>https://yourinstance.tld/videos/watch/8df24108-6e70-4fc8-b1cc-f2db7fcdd535</link> <podcast:socialInteract uri="https://yourinstance.tld/videos/watch/8df24108-6e70-4fc8-b1cc-f2db7fcdd535" protocol="activitypub" accountUrl="https://yourinstance.tld/a/youraccount" /> <enclosure url="https://yourinstance.tld/path/to/video/master.m3u8" type="application/x-mpegURL" /> <podcast:alternateEnclosure type="application/x-mpegURL" lang="en" title="HLS" default="true"> <podcast:source uri="https://yourinstance.tld/path/to/video/master.m3u8" /> </podcast:alternateEnclosure> <itunes:image href="https://yourinstance.tld/lazy-static/previews/8df24108-6e70-4fc8-b1cc-f2db7fcdd535.jpg" /> <podcast:chat server="yourinstance.tld" protocol="xmpp" embedUrl="https://yourinstance.tld/plugins/livechat/router/webchat/room/8df24108-6e70-4fc8-b1cc-f2db7fcdd535" /> </podcast:liveItem>In case the instance has activated the external XMPP clients connection feature:
 <podcast:liveItem status="live" start="2023-07-06T18:00:00.000Z"> <title>The video title</title> <guid isPermaLink="false">e32b4890-983b-4ce5-8b46-f2d6bc1d8819_2023-07-06T18:00:00.000Z</guid> <link>https://yourinstance.tld/videos/watch/8df24108-6e70-4fc8-b1cc-f2db7fcdd535</link> <podcast:socialInteract uri="https://yourinstance.tld/videos/watch/8df24108-6e70-4fc8-b1cc-f2db7fcdd535" protocol="activitypub" accountUrl="https://yourinstance.tld/a/youraccount" /> <enclosure url="https://yourinstance.tld/path/to/video/master.m3u8" type="application/x-mpegURL" /> <podcast:alternateEnclosure type="application/x-mpegURL" lang="en" title="HLS" default="true"> <podcast:source uri="https://yourinstance.tld/path/to/video/master.m3u8" /> </podcast:alternateEnclosure> <itunes:image href="https://yourinstance.tld/lazy-static/previews/8df24108-6e70-4fc8-b1cc-f2db7fcdd535.jpg" /> <podcast:chat server="yourinstance.tld" protocol="xmpp" space="8df24108-6e70-4fc8-b1cc-f2db7fcdd535@room.yourinstance.tld" embedUrl="https://yourinstance.tld/plugins/livechat/router/webchat/room/8df24108-6e70-4fc8-b1cc-f2db7fcdd535" /> </podcast:liveItem>Algorithm If you want to display the chat in a web page or in an iframe, here is what you should do:
 get the Podcast RSS feed for the channel, if there is no <podcast:liveItem> element under the <channel>, stop. find the <podcast:liveItem> you are looking for <podcast:socialInteract> can be used to cross-reference the items with ActivityPub if there is no <podcast:chat> element under the <podcast:liveItem>, stop. loop through the <podcast:chat> values (if <podcast:chat> is not an array, just iterate on this single value) there should only be one, but you should expect to handle several just in case search for the first entry protocol === xmpp and an embedUrl attribute if found, open this embedUrl If you want to open the chat room using the XMPP protocol:
-get the Podcast RSS feed for the channel, if there is no <podcast:liveItem> element under the <channel>, stop. find the <podcast:liveItem> you are looking for <podcast:socialInteract> can be used to cross-reference the items with ActivityPub loop through the <podcast:chat> values (if <podcast:chat> is not an array, just iterate on this single value) there should only be one, but you should expect to handle several just in case search for the first entry protocol === xmpp and a space attribute space should be an XMPP JID for a MUC if found, open this XMPP JID with your client after converting it to a join URI, or connect to the XMPP room at that address `,description:"Displaying the livechat with 3rd party software.",tags:[],title:"Third party",uri:"/peertube-plugin-livechat/eu/technical/thirdparty/index.html"},{breadcrumb:"Peertube livechat > Contributing",content:`You can contribute to this plugin translation. Translations are handled using the Weblate software, using Framasoft Weblate instance.
-Warning Never modify directly files in the languages folder, this could lead to conflicts.
-How to Create an account: https://weblate.framasoft.org/accounts/register/ Validate your email and follow the link sent Create your password and setup your account Go to the plugin project page: https://weblate.framasoft.org/projects/peertube-livechat/peertube-plugin-livechat/ Choose the locale you want to translate Just translate missing sentences, or correct the ones that seems incorrect to you. Warning There might be some «very technical» strings. If you are not 100% sure of the meaning, or of your translation, you better not translate it, so it will display in english.
-ConverseJS translations This plugin relies on ConverseJS for the chat front-end. ConverseJS has its own translations, on its own weblate instance. You can also translate directly in the code repository. For more information, check ConverseJS translations documentation.
-Adding a new locale If you think there is a missing locale, please check first if it is handled in Peertube. If so, you can open an issue to ask for it.
-Adding new strings / use translations in the code If you are working on new features, and need new strings, you can create them directly in Weblate. The english version is mandatory. Start with it.
-Each string is linked to a key (for example use_chat). Choose an explicit key in english, lower case.
-If you have to test new strings without waiting for a Weblate merge, you can modify languages/*.yml files, but avoid to commit these changes (to minimize conflict risks).
-Use translations in front-end code Before using a string in front-end, you need to declare a new constant in client/@types/global.d.ts. The constant name must:
-start with the prefix “LOC_” use the string key, upper cased you just have to declare its type, not its value For example, to use “use_chat”, you have to declare:
-declare const LOC_USE_CHAT: stringThe build-client.js script will read the client/@types/global.d.ts, search for such constants, and load their values from the languages files.
-Now, you can simply call peertubeHelpers.translate(LOC_USE_CHAT) in your code.
-Use translations in back-end code In theory, the only parts of the backend code where you need localization is the settings declaration and standardized data (ActivityPub, RSS, …). Here we need to get english strings from the translation key.
-Note: you should never need another language translation from backend code. Localization must be done on front-end.
-There is a lib/loc.ts module providing a loc() function. Just pass it the key to have the english string: loc('diagnostic')'.
-Documentation translation The documentation translation is done using the corresponding Weblate component.
-There is a specific “Hugo shortcodes” you can use to display an application string. Saying you want to display the name of the button “open_chat_new_window”, you can use this in the documentation markdown file:
-{{% livechat_label open_chat_new_window %}}You can also prevent a whole page from being translating by adding livechatnotranslation: true in the Yaml Font Matter section:
---- title: "Third party" description: "Displaying the livechat with 3rd party software." weight: 20 chapter: false livechatnotranslation: true ---Never translate a string in the livechat.en.pot file, it would be ignored. Instead, edit directly the markdown files.
-If a string contains a link, you can change it for the correct link in the translated language. For example, for a link to this documentation, you can add the language code in the url.
-Some strings are block of code. Don’t translate code. But you can translate comments, or parameters if relevant.
-If you are not sure, just don’t translate, and ask what to do.
-The tool I use to handle translations for the documentation can have strange behaviours. When I add sentences that looks like other existing sentences, it sometimes copies existing translations. So, when you have translations marked as “to check”, please make sure it doesn’t copy a string that has nothing to do with the english one before validating.
-If you are now sure about the context of a string, you can check the string location in the weblate’s right pane, and open the corresponding documentation page. For example, for a string located in the file support/documentation/content/en/documentation/user/streamers.md, the corresponding url is https://livingston.frama.io/peertube-plugin-livechat/documentation/user/streamers/.
-Generic recommandations Please be inclusive in your wordings, and please respect the code of coduct.`,description:"Translate the plugin",tags:[],title:"Translate",uri:"/peertube-plugin-livechat/eu/contributing/translate/index.html"},{breadcrumb:"Peertube livechat > Documentation",content:` SettingsPlugin Peertube Livechat settings
-External AuthenticationPlugin Peertube Livechat settings - External Authentication
-Prosody mod_firewallAdvanced firewall rules for the Prosody server
-Advanced usageSome advanced features
-XMPP clientsAllow connections using XMPP clients
-Using MatterbridgeUsing Matterbridge to bridge with other chats`,description:"Plugin Peertube Livechat administration",tags:[],title:"Admin documentation",uri:"/peertube-plugin-livechat/eu/documentation/admin/index.html"},{breadcrumb:"Peertube livechat > Contributing",content:"You don’t need to know how to code to start contributing to this plugin! Other contributions are very valuable too, among which: you can test the software and report bugs, you can give feedback, features that you are interested in, user interface, design, …",description:"Give your feedback",tags:[],title:"Give your feedback",uri:"/peertube-plugin-livechat/eu/contributing/feedback/index.html"},{breadcrumb:"Peertube livechat > Documentation > Admin documentation",content:` Info This feature comes with the livechat plugin version 11.0.0. You can enable mod_firewall on your Prosody server.
-Doing so, Peertube admins will be able to define advanced firewall rules.
-Warning These rules could be used to run arbitrary code on the server. If you are a hosting provider, and you don’t want to allow Peertube admins to write such rules, you can disable the online editing by creating a disable_mod_firewall_editing file in the plugin directory (plugins/data/peertube-plugin-livechat/disable_mod_firewall_editing). This is opt-out, as Peertube admins can already run arbitrary code just by installing any plugin. You can still use mod_firewall by editing files directly on the server.
-Edit rules First, you must enable the feature in the plugin settings.
-Just bellow the settings, you will find a “Configure mod_firewall” button. This button will open a configuration page.
-Here you can add several configuration files.
-You can enable/disable each files.
-Files will be loaded in the alphabetical order. You can use a number as prefix to easily choose the order.
-Info You can also edit these firewall rules directly on the server, in the plugins/data/peertube-plugin-livechat/prosody/mod_firewall_config/ directory. File names must only contains alphanumerical characters, underscores and hyphens. The extension must be .pfw, or .pfw.disabled if you want to disable a file. Please be sure that the peertube system user has write access to these files, else the web editing interface will fail. Once you have edited these files, you must reload prosody. This can be done by saving the plugin settings, or saving the mod_firewall configuration in the web interface, or by restarting Peertube.
-When you save the configuration, the server will automatically reload it, and your rules will apply immediatly. You can check that there is no parsing error in the Prosody error log. To do so, you can read the plugins/data/peertube-plugin-livechat/prosody/prosody.err file, or use the diagnostic tool that will show last Prosody errors.
-Examples Don’t hesitate to share your rules. To do so, you can for example edit this page.`,description:"Advanced firewall rules for the Prosody server",tags:[],title:"Prosody mod_firewall",uri:"/peertube-plugin-livechat/eu/documentation/admin/mod_firewall/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers > Chat bot",content:`You can configure several timers that will send messages at regular interval. These messages will be sent by the bot every X minutes. You can for example make the bot sent some sponsoring information every 5 minutes.
-Tip If there is no user in the chatroom, the bot won’t send any message.
-Timer You can configure several timers that will send messages at regular interval. These messages will be sent by the bot every X minutes. You can for example make the bot sent some sponsoring information every 5 minutes.
-One message per line. If multiple messages, it will pick one randomly every X minutes.
-Send every X minutes The bot will post the message every X minutes.`,description:"The bot can send periodically some messages.",tags:[],title:"Timers",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/quotes/index.html"},{breadcrumb:"Peertube livechat > Documentation > Admin documentation > Advanced usage",content:`This chat module is based on the XMPP protocol, also known as Jabber. It is therefore possible to connect to the chats using XMPP client software. This can for example be useful to facilitate moderation operations.
-For the user documentation associated with these features, please refer to the user documentation page.
-Info Enabling these features requires configuration changes on the server, and on the DNS records. It is not possible to configure this only from the Peertube interface, and it requires some basic system some basic system admin skills.
-Login to your Peertube account Warning This feature is not yet available, and will come in a future version of the plugin.
-Connection using an external XMPP account To enable this feature, you will need to set up your server and DNS records, so that XMPP clients can find and access the Prosody server that this plugin uses internally.
-Plugin settings Start by going to the livechat plugin settings of your instance, then enable the setting “Enable connection to room using external XMPP accounts”. By checking this setting, new settings appear below.
-First of all, the “Prosody server to server port” field. This one defaults to 5269, which is the standard port for this service. You can however change to another port, if this is already in use on your server.
-Next, the field “Server to server network interfaces” field allows you to specify which network interfaces the server should listen on. The default value “*, ::” indicates to listen on all IP addresses. You can change these values, if you wish to listen on only certain IP addresses. The syntax is explained next to the setting.
-For the “Certificate folder” setting, you can leave it empty. In this case, the plugin will automatically generate self-signed certificates. Some XMPP servers may refuse to connect, depending on their configuration. In this case, you can indicate here a path on the server, in which you must place certificates to be used by the module. It is up to you to generate and renew them. See bellow for more information.
-Firewall You must open the configured port (5269 by default) on your firewall.
-If you are using Docker for your Peertube, you need to modify the docker-compose.yml file to open port 5269 of the peertube container, so that the outer world can connect to it.
-DNS You need to add DNS records allowing remote servers to find “room.your_instance.tld” and “external.your_instance.tld” components.
-The easiest way to do this is to add SRV records for the “room” and “external” subdomain:
-record name: _xmpp-server._tcp.room.your_instance.tld. (replace «your_instance.tld» by your instance uri)
+get the Podcast RSS feed for the channel, if there is no <podcast:liveItem> element under the <channel>, stop. find the <podcast:liveItem> you are looking for <podcast:socialInteract> can be used to cross-reference the items with ActivityPub loop through the <podcast:chat> values (if <podcast:chat> is not an array, just iterate on this single value) there should only be one, but you should expect to handle several just in case search for the first entry protocol === xmpp and a space attribute space should be an XMPP JID for a MUC if found, open this XMPP JID with your client after converting it to a join URI, or connect to the XMPP room at that address `,description:"Displaying the livechat with 3rd party software.",tags:[],title:"Third party",uri:"/peertube-plugin-livechat/eu/technical/thirdparty/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa",content:` EzarpenakPeerTube Livechat osagarriaren ezarpenak
+Kanpoko autentifikazioaPeerTube Livechat osagarriaren ezarpenak - Kanpoko autentifikazioa
+Prosody mod_firewallProsody zerbitzariaren suebaki-arau aurreratuak
+Erabilera aurreratuaEginbide aurreratu batzuk
+XMPP bezeroakBaimendu konexioak XMPP bezeroak erabiliz
+Matterbridge erabiltzeaMatterbridge erabiltzea beste txat batzuekin zubia egiteko`,description:"PeerTube Livechat osagarriaren administrazioa",tags:[],title:"Administrazio-dokumentazioa",uri:"/peertube-plugin-livechat/eu/documentation/admin/index.html"},{breadcrumb:"Peertube livechat > Lagundu",content:"Ez duzu programatzen jakin behar osagarri honetan laguntzen hasteko! Beste ekarpen batzuk ere oso baliotsuak dira, besteak beste: softwarea probatu eta akatsen berri eman dezakezu, zure iritzia eman, interesatzen zaizkizun eginbideak, erabiltzaile-interfazea, diseinua, …",description:"Eman zure iritzia",tags:[],title:"Eman zure iritzia",uri:"/peertube-plugin-livechat/eu/contributing/feedback/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Administrazio-dokumentazioa",content:` Info Eginbide hau livechat osagarriaren 11.0.0 bertsioarekin dator. mod_firewall gai dezakezu zure Prosody zerbitzarian.
+Horrela, PeerTubeko administratzaileek suebaki-arau aurreratuak definitu ahal izango dituzte.
+Warning Arau hauek zerbitzarian kode arbitrarioa exekutatzeko erabil litezke. Ostatu-hornitzailea bazara eta ez baduzu nahi PeerTubeko administratzaileek horrelako arauak idaztea, lineako edizioa desgai dezakezu disable_mod_firewall_editing fitxategi bat sortuz osagarriaren direktorioan (plugins/data/peertube-plugin-livechat/disable_mod_firewall_editing). Aukera hau esplizituki desgaitu behar da, PeerTubeko administratzaileek dagoeneko kode arbitrarioa exekuta baitezakete edozein osagarri instalatuz. Hala ere, mod_firewall erabil dezakezu fitxategiak zuzenean zerbitzarian editatuz.
+Editatu arauak Lehenik, eginbidea gaitu behar duzu osagarriaren ezarpenetan.
+Ezarpenen azpian, “Konfiguratu mod_firewall” botoi bat aurkituko duzu. Botoi honek konfigurazio-orri bat irekiko du.
+Hemen hainbat konfigurazio-fitxategi gehi ditzakezu.
+Fitxategi bakoitza gai/desgai dezakezu.
+Fitxategiak ordena alfabetikoan kargatuko dira. Zenbaki bat erabil dezakezu aurrizki gisa ordena erraz aukeratzeko.
+Info Suebaki-arau hauek zuzenean zerbitzarian ere edita ditzakezu, plugins/data/peertube-plugin-livechat/prosody/mod_firewall_config/ direktorioan. Fitxategi-izenek karaktere alfanumerikoak, azpimarrak eta marratxoak soilik izan ditzakete. Luzapenak .pfw izan behar du, edo .pfw.disabled fitxategi bat desgaitu nahi baduzu. Ziurtatu peertube sistema-erabiltzaileak fitxategi hauetan idazteko sarbidea duela; bestela, web bidezko edizio-interfazeak huts egingo du. Fitxategi hauek editatu ondoren, prosody birkargatu behar duzu. Hori egin daiteke osagarriaren ezarpenak gordez, mod_firewall konfigurazioa web-interfazean gordez, edo PeerTube berrabiaraziz.
+Konfigurazioa gordetzean, zerbitzariak automatikoki birkargatuko du, eta zure arauak berehala aplikatuko dira. Prosodyren errore-erregistroan analisi-errorerik ez dagoela egiazta dezakezu. Horretarako, plugins/data/peertube-plugin-livechat/prosody/prosody.err fitxategia irakur dezakezu, edo Prosodyren azken erroreak erakutsiko dituen diagnostiko-tresna erabili.
+Adibideak Ez izan zalantzarik zure arauak partekatzeko. Horretarako, adibidez, orri hau edita dezakezu.`,description:"Prosody zerbitzariaren suebaki-arau aurreratuak",tags:[],title:"Prosody mod_firewall",uri:"/peertube-plugin-livechat/eu/documentation/admin/mod_firewall/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat > Txatbota",content:`Aldian-aldian mezuak bidaliko dituzten hainbat tenporizadore konfigura ditzakezu. Mezu hauek botak bidaliko ditu X minuturo. Adibidez, botak babesleei buruzko informazioa bidal dezake 5 minuturo.
+Tip Txat-gelan erabiltzailerik ez badago, botak ez du mezurik bidaliko.
+Tenporizadorea Aldian-aldian mezuak bidaliko dituzten hainbat tenporizadore konfigura ditzakezu. Mezu hauek botak bidaliko ditu X minuturo. Adibidez, botak babesleei buruzko informazioa bidal dezake 5 minuturo.
+Mezu bat lerro bakoitzeko. Hainbat mezu badaude, bat ausaz aukeratuko du X minuturo.
+Bidali X minuturo Botak mezua X minuturo argitaratuko du.`,description:"Botak aldian-aldian mezu batzuk bidal ditzake.",tags:[],title:"Tenporizadoreak",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/quotes/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Administrazio-dokumentazioa > Erabilera aurreratua",content:`Txat-modulu hau XMPP protokoloan oinarrituta dago, Jabber izenez ere ezaguna. Beraz, txatetara konekta daiteke XMPP bezero-softwarea erabiliz. Hori erabilgarria izan daiteke, adibidez, moderazio-eragiketak errazteko.
+Eginbide hauei lotutako erabiltzaile-dokumentaziorako, ikusi erabiltzaile-dokumentazioaren orria.
+Info Eginbide hauek gaitzeko, konfigurazio-aldaketak egin behar dira zerbitzarian eta DNS erregistroetan. Ezin da PeerTuberen interfazetik soilik konfiguratu, eta sistema-administrazioko oinarrizko trebetasun batzuk behar dira.
+Hasi saioa zure PeerTube kontuan Warning Eginbide hau ez dago oraindik erabilgarri, eta osagarriaren etorkizuneko bertsio batean etorriko da.
+Kanpoko XMPP kontu bat erabiliz konektatzea Eginbide hau gaitzeko, zure zerbitzaria eta DNS erregistroak konfiguratu beharko dituzu, XMPP bezeroek osagarri honek barnean erabiltzen duen Prosody zerbitzaria aurkitu eta atzitu ahal izan dezaten.
+Osagarriaren ezarpenak Hasteko, joan zure instantziako livechat osagarriaren ezarpenetara, eta gaitu “Gaitu geletara kanpoko XMPP kontuekin konektatzea” ezarpena. Ezarpen hau markatuz gero, ezarpen berriak agertuko dira behean.
+Lehenik, “Prosodyren zerbitzaritik zerbitzarirako ataka” eremua. Lehenespenez 5269 da, zerbitzu honetarako ataka estandarra. Hala ere, beste ataka batera alda dezakezu, zure zerbitzarian dagoeneko erabiltzen ari bada.
+Ondoren, “Zerbitzaritik zerbitzarirako sare-interfazeak” eremuak zerbitzariak zein sare-interfazetan entzun behar duen zehazteko aukera ematen du. “*, ::” balio lehenetsiak IP helbide guztietan entzun behar dela adierazten du. Balio horiek alda ditzakezu, IP helbide jakin batzuetan soilik entzun nahi baduzu. Sintaxia ezarpenaren ondoan azaltzen da.
+“Ziurtagirien karpeta” ezarpena hutsik utz dezakezu. Kasu horretan, osagarriak auto-sinatutako ziurtagiriak sortuko ditu automatikoki. XMPP zerbitzari batzuek konektatzeari uko egin diezaiokete, beren konfigurazioaren arabera. Kasu horretan, zerbitzariko bide bat adieraz dezakezu hemen, eta bertan jarri beharko dituzu moduluak erabiliko dituen ziurtagiriak. Zure ardura da haiek sortzea eta berritzea. Ikusi behean informazio gehiagorako.
+Suebakia Konfiguratutako ataka (lehenespenez 5269) ireki behar duzu zure suebakian.
+Zure PeerTuberako Docker erabiltzen baduzu, docker-compose.yml fitxategia aldatu behar duzu peertube edukiontziaren 5269 ataka irekitzeko, kanpotik hartara konektatu ahal izateko.
+DNS DNS erregistroak gehitu behar dituzu, urruneko zerbitzariek “room.your_instance.tld” eta “external.your_instance.tld” osagaiak aurki ditzaten.
+Hori egiteko modurik errazena “room” eta “external” azpidomeinuetarako SRV erregistroak gehitzea da:
+erregistroaren izena: _xmpp-server._tcp.room.your_instance.tld. (ordeztu «your_instance.tld» zure instantziaren URIarekin)
 TTL: 3600
-class: IN
+klasea: IN
 SRV: 0
-priority: 0
-weight: 5
-port: 5269 (adapt if your changed the default port)
-target: your_instance.tld. (replace by your instance uri)
-record name: _xmpp-server._tcp.external.your_instance.tld. (replace «your_instance.tld» by your instance uri)
+lehentasuna: 0
+pisua: 5
+ataka: 5269 (egokitu ataka lehenetsia aldatu baduzu)
+helburua: your_instance.tld. (ordeztu zure instantziaren URIarekin)
+erregistroaren izena: _xmpp-server._tcp.external.your_instance.tld. (ordeztu «your_instance.tld» zure instantziaren URIarekin)
 TTL: 3600
-class: IN
+klasea: IN
 SRV: 0
-priority: 0
-weight: 5
-port: 5269 (adapt if your changed the default port)
-target: your_instance.tld. (replace by your instance uri)
-Be careful to keep the dot after “your_instance.tld”.
-Using the dig command to check your records, you should get a result similar to this:
-$ dig +short _xmpp-server._tcp.room.videos.john-livingston.fr. SRV 0 5 5269 videos.john-livingston.fr. $ dig +short _xmpp-server._tcp.external.videos.john-livingston.fr. SRV 0 5 5269 videos.john-livingston.fr.If you are not using the standard 5269 port, you must also add a SRV record for _xmpp-server._tcp.your_instance.tld. (same as above, just without the room. prefix). Of course, you can also add this record if you use the standard port. It will also work.
-Using trusted certificates The self-signed certificates that this plugin uses by default can be rejected by some XMPP servers, for security reasons.
-It is possible to use certificates validated by a certification authority. However, this requires advanced system administration knowledge. Indeed, due to the multitude of possible use cases, it is impossible to document all situations here. This documentation will therefore only explain the goal to be reached, and give an example which will only be suitable for a “basic” situation (manual installation of Peertube, using letsencrypt). If you are in another situation (Docker installation, certificates signed by another authority, etc…), you will have to adapt this approach by yourself.
-Basic principle It is up to you to generate valid certificates for domains your_instance.tld and room.your_instance.tld. You can use any method supported by Prosody.
-You must then place these certificates in a folder that will be accessible to the peertube user, and specify this folder in the plugin setting “Certificate folder”.
-Tip If you want to use the ProsodyCtl utility to import certificates, this utility is available (once Peertube is started) using the following command (adapting the path to your Peertube data folder, and replacing “xxx” with the arguments you wish to pass to prosodyctl): sudo -u peertube /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/prosodyAppImage/squashfs-root/AppRun prosodyctl --config /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/prosody/prosody.cfg.lua xxx
-The plugin will check once a day to see if any files have been modified in this folder, and reload Prosody if necessary.
-Method for the simple case We assume here that your Peertube installation is “classic” (no use of Docker), and that the certificates are generated by letsencrypt, using the certbot tool.
-First of all, we’ll have to create a certificate for the subdomain room.your_instance.tld : this is the uri of the MUC (XMPP chat rooms) component. Even if the connections are made on your_instance.tld, we will need a valid certificate for this subdomain.
-So start by setting up a DNS entry for room.your_instance.tld, which points to your server. You can use a CNAME entry (or an A entry and a AAAA entry).
-Next, we’ll use nginx (already installed for your Peertube) to generate the certbot certificate. We will create a new site. In the file /etc/nginx/site-available/room.peertube, add:
-server { listen 80; listen [::]:80; server_name room.your_instance.tld; location /.well-known/acme-challenge/ { default_type "text/plain"; root /var/www/certbot; } location / { return 301 https://your_instance.tld; } }Then enable the site:
-ln -s /etc/nginx/sites-available/room.peertube /etc/nginx/sites-enabled/ systemc reload nginxThen we prepare the folder in which we will later import the certificates. We assume here that you already have the plugin active. We will create the following folder (if it doesn’t already exist), with the user peertube to make sure there are no permissions issues:
-sudo -u peertube mkdir /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/prosody/certsNow you have to configure this folder in the plugin settings, for the parameter “Certificate folders”. It’s important to do this now, otherwise the certificate import script will put the certificates in the wrong folder.
-We will configure certbot to import the generated certificates into the Prosody folder. We can use the ProsodyCtl utility packaged in the plugin.
-Note: for it to be available, the plugin must have been started at least once.
-We will create a file /etc/letsencrypt/renewal-hooks/deploy/prosody.sh containing:
-#!/usr/bin/env sh /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/prosodyAppImage/squashfs-root/AppRun prosodyctl \\ --root \\ --config /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/prosody/prosody.cfg.lua \\ cert import \\ room.your_instance.tld your_instance.tld /etc/letsencrypt/liveThen we ask to generate the certificate:
-certbot -d room.videos.john-livingston.frIf certbot offers you several methods to generate the certificate, choose “nginx”.
-Normally you should now find the certificates in the configured folder.
-Note: the first time you do this, you will have to reload Prosody. The easiest way to do this is to restart Peertube.
-Method for the Docker case This method works with the officially supported Docker guide from PeerTube.
-First, ensure you create a DNS entry for room.your_instance.tld, which points to your server. You can use a CNAME entry (or an A entry and a AAAA entry). This is necessary for Let’s Encrypt to validate the domain for certificate generation.
-Enter the directory where your docker-compose.yml file exists.
-Open a shell in the certbot container:
-docker exec -it certbot /bin/shRun certbot:
-certbotYou will be presented with a series of prompts. Enter 2 for the authentication type:
-How would you like to authenticate with the ACME CA? Select the appropriate number [1-2] then [enter] (press 'c' to cancel): 2Enter the domain name room.your_instance.tld:
-Please enter the domain name(s) you would like on your certificate (comma and/or space separated) (Enter 'c' to cancel): room.your_instance.tldEnter the directory where the PeerTube webserver serves requests for Let’s Encrypt, /var/www/certbot:
-Input the webroot for <room.your_instance.tld>: (Enter 'c' to cancel): /var/www/certbotYou should see output like the following:
-Successfully received certificate. Certificate is saved at: /etc/letsencrypt/live/room.your_instance.tld/fullchain.pem Key is saved at: /etc/letsencrypt/live/room.your_instance.tld/privkey.pemRun the below command inside the certbot container to give read access to the new certs and private keys to the peertube group. Note: This will also make the files readable to the group with id 999 on the host system. Check the groups on your system to assess this as a risk before running this command.
-chown -R root:999 /etc/letsencrypt/live; \\ chmod 750 /etc/letsencrypt/live; \\ chown -R root:999 /etc/letsencrypt/archive; \\ chmod 750 /etc/letsencrypt/archive; \\ find /etc/letsencrypt/ -name 'privkey*' -exec chmod 0640 {} \\;Exit the certbot container:
-exitModify your docker-compose.yml file, changing the entrypoint line under the certbot service to the following. This is the same as the above, but to be automatically executed after every certificate renewal.
-entrypoint: /bin/sh -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot; chown -R root:999 /etc/letsencrypt/live; chmod 750 /etc/letsencrypt/live; chown -R root:999 /etc/letsencrypt/archive; chmod 750 /etc/letsencrypt/archive; find /etc/letsencrypt/ -name 'privkey*' -exec chmod 0640 {} +; sleep 12h & wait $\${!}; done;"Continuing to modify docker-compose.yml, add the certbot certificate volume into the peertube container. It should look something like this:
-volumes: - ./docker-volume/certbot/conf:/etc/letsencryptRestart your services:
-docker-compose down; docker-comopse up -dIn the livechat plugin settings from your PeerTube administration settings, set the certificate directory to the following:
-/etc/letsencrypt/liveSave the plugin settings and verify Prosody can see the certificates:
-docker-compose exec -u peertube \\ peertube \\ /data/plugins/data/peertube-plugin-livechat/prosodyAppImage/squashfs-root/AppRun \\ prosodyctl \\ --config /data/plugins/data/peertube-plugin-livechat/prosody/prosody.cfg.lua \\ check certsTroubleshooting If you can’t make it work, you can use the diagnostic tool (there is a button on top of the plugin settings page), and take a close look on the «Prosody check» section.`,description:"Allow connections using XMPP clients",tags:[],title:"XMPP clients",uri:"/peertube-plugin-livechat/eu/documentation/admin/advanced/xmpp_clients/index.html"},{breadcrumb:"Peertube livechat > Documentation > Admin documentation",content:` XMPP clientsAllow connections using XMPP clients
-Using MatterbridgeUsing Matterbridge to bridge with other chats`,description:"Some advanced features",tags:[],title:"Advanced usage",uri:"/peertube-plugin-livechat/eu/documentation/admin/advanced/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers > Chat bot",content:`You can configure the bot to respond to commands. A command is a message starting with a “!”, like for example “!help” that calls the “help” command.
-You can setup several commands.
-Command The command, without the starting “!”. For example “help”, “sponsor”, …
-Message The message to send.`,description:"The bot can respond to several commands.",tags:[],title:"Commands",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/commands/index.html"},{breadcrumb:"Peertube livechat > Contributing",content:`Always talk about features you want to develop by creating/finding and commenting the issue tackling your problem before you start working on it, and inform the community that you begin coding by claiming the issue.
-Pull Request must be done on the main branch.
-Note Until march 2023, contribution were made on the develop branch. This procedure is now deprecated.
-Prerequisite for building this plugin It is highly recommended to be familiar with following concepts:
-Git NodeJS NPM Typescript To build the plugin, you must have following packages:
-git npm (>=8.x) nodejs (>=14.x) build-essential coreutils wget reuse Please note that this plugin needs an AppImage for the Prosody XMPP server. This AppImage is provided by the Prosody AppImage sideproject. The build-prosody.sh script download binaries attached to this remote repository, and checks that their sha256 hashsum are correct.
-Develop Clone the repository, buid the plugin, and create your feature branch:
-# Clone the repository. Dont forget the --recursive to clone submodules. git clone https://github.com/JohnXLivingston/peertube-plugin-livechat.git --recursive cd peertube-plugin-livechat # Install NPM dependencies and build the module for the first time: npm install # Build the plugin after a modification: npm run build # If you have a fork from the repository, add it as remote (example): git remote add me git@github.com:MY_GITHUB_ACCOUNT/peertube-plugin-livechat.git # Create a local branch for you developments, and checkout it (example): git checkout my_development # Note: if an issue is associated, use fix_1234 as your branch name (where 1234 is the issue's number) # To propose your modifications, push your branch to your repository (example): git push --set-upstream me my_development # Then go to your github repository with your web browser to propose the Pull Request (see additional instructions below)Once you are ready to show your code to ask for feedback, submit a draft Pull Request. Once you are ready for a code review before merge, submit a Pull Request. In any case, please link your PR to the issues it solves by using the GitHub syntax: “fixes #issue_number”.
-The front-end code is in the client folder, the back-end code in server. There are some shared code in shared folder.
-For general instructions (developping plugins, building, installation, …), please refer to the Peertube documentation.
-You can build the plugin with extra debug features simply by using:
-NODE_ENV=dev npm run buildThis plugin is REUSE compliant: it uses SPDX headers to identify licensing information of its source code. More information on the REUSE website. You can use the reuse command line tool to help you update headers. The npm run lint command will use the reuse command to check compliance. Don’t forget to add your copyright information in SPDX headers when you modify some code.
-ESBuild vs Typescript This plugin uses ESBuild for frontend code generation, as the official peertube-plugin-quickstart plugin. ESBuild can handle Typescript, but does not check types (see ESBuild documentation). That’s why we first compile Typescript with the -noEmit option, just to check types (check:client:ts in package.json file). Then, if everything is okay, we run ESBuild to generate the compiled javascript.
-Debug Mode There is a debug mode for this plugin, that shorten some delay. For example, some log files will rotate every two minutes, instead of once per day. This permit to test more easily certain actions, for which it could normally take hours or days to wait.
-To enable this mode, you juste have to create the /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/debug_mode file (replacing /var/www/peertube/storage/ by the correct path on your installation).
-The simple existence of this file is sufficient to trigger the debug mode. To make sure it’s taken into account, you can restart your Peertube instance.
-This file can contain some JSON to enable more advanced options. To have a list of existing parameters, check server/lib/debug.ts. Restart Peertube after each content modification.
-Warning Don’t enable this mode on a production server, neither on a public server. This could cause security issues.
-Restart Prosody When debug mode is enabled, you can restart Prosody using this API call: http://your_instance.tld/plugins/livechat/router/api/restart_prosody. This call don’t need any authentificaiton. It can be done from a command line, for example using curl http://your_instance.tld/plugins/livechat/router/api/restart_prosody.
-Prosody debugger It is possible to connect the Prosody AppImage to a remote debugger using MobDebug.
-To do so, you have to setup MobDebug in a folder that can be accessed by the peertube user. Then, add this in the debub_mode file:
-{ "debug_prosody": { "debugger_path": "/the_path_to_mobdebug/src", "host": "localhost", "port": "8172" } }host and port are optional. debugger_path must point to the folder where the MobDebug .lua file is.
-Restart Peertube.
-Start your debugger server.
-For Prosody to connect to the debugger, call the API http://your_instance.tld/plugins/livechat/router/api/restart_prosody?debugger=true. This call does not need any authentication. It can be done from a command line, for example with curl http://your_instance.tld/plugins/livechat/router/api/restart_prosody?debugger=true. You can even configure your debug server to launch this request automatically.
-Prosody will then restart, connecting to the debugger.
-Quick dev environment using Docker There is a tutorial, in french, on the Peertube forum that explains how to quickly build a dev env using Docker.
-A repo was made out of it, check out pt-plugin-dev.
-Note: for an unknown reason, Prosody can’t resolve containers DNS address when using the lua-unbound library. There is a dirty hack in the plugin: just create a /data/plugins/data/peertube-plugin-livechat/no_lua_unbound file in your docker-volumes, then restart containers.
-Quickly rebuild and install the plugin When you do modification, you don’t have to always rebuild the full project, and reinstall the plugin on your dev environment. You can build only the modified part (for example, if you only modified client files: npm run build:client). Check the package.json files for available build scripts.
-When the plugin is already installed on your dev instance, and you haven’t changed any dependency, you can quickly install your work by following these steps:
-re-build necessary parts of the plugin (client, styles, …), overwrite the data/plugins/node_modules/peertube-plugin-livechat/dist/ content of your dev instance by the content of the plugin’s dist folder, change recursively plugins/node_modules/peertube-plugin-livechat/dist/ files owner to your peertube user, restart your instance. Performance tests The livechat-perf-test repository contains some tools to make performance tests. It can be used to evaluate code improvements, or find bottlenecks.`,description:"Develop",tags:[],title:"Develop",uri:"/peertube-plugin-livechat/eu/contributing/develop/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation",content:`OBS is a popular Free And Open Source streaming software, with advanced capacities for your live streams. In the current page, you will find some advices to handle your live chats using OBS.
-OBS Overlay You can easily include the chat in your video stream.
-You can use the “Partekatu txataren esteka” feature to generate an URL to your chat. This button should be near the chat if you are the video owner (unless it was desactivated by your server admins).
-Check the “Irakurtzeko soilik” checkbox in the modal.
-Then use this link as a “web browser source” in OBS.
-You can use the “Atzealde gardena (zuzenekoekin integratzeko, OBSrekin kasu)” option to have a transparent background in OBS. If you want to customize the background transparency, you can add this CSS in your OBS browser source’s settings:
-:root { --livechat-transparent: rgba(255 255 255 / 90%) !important; } In the previous CSS snippet, you can of course change the color or the transparency, by adapting the color values.
-Note: you can entirely customize chat colors. This is undocumented yet, but you can try this: in the modal, check «use curent theme colors», then you can try to manually change color values in the URL. You must use valid CSS color values, and they must be properly URL encoded.
-OBS Dock Info This feature comes with the livechat plugin version 10.1.0. Warning This feature can be disabled by the instance’s adminitrators.
-You can use OBS “Custom browser docks” to integrate the chat in your OBS while you are streaming. The livechat plugin offers a way to create long term token that can identify you automatically to join the chat, so you don’t have to enter your password in OBS.
-To do so, just use the “Partekatu txataren esteka” feature, and open the “Dock” tab. From there, you can create a new token using the “+” button.
-Then, copy the url, and use the “Docks / Custom browser docks” menu from your OBS to add a dock with this URL.
-Once you have done, you will have a new dock connected to the chat with your account.
-Tip Tokens are valid to join any chat room. You don’t have to generate separate tokens for each of your rooms. You can also customize the nickame that will be used by changing the n parameter in the url.
-Don’t share these links to anyone, as it would allow them to connect as yourself.
-If a token is compromised, or no more needed, you can revoke them.
-Info These tokens can be used for other purposes, as connecting to your account with XMPP bots or clients. This feature is not documented yet, and not officially supported. So use with care.
-Mixing multiple chats in your live stream You can use the social_stream browser extension to mix multiple chat source (from Peertube, Twitch, Youtube, Facebook, …) and include their contents in your live stream. The compatibility with this plugin was added in recent versions.`,description:"Documentation to stream the chat content using OBS.",tags:[],title:"OBS",uri:"/peertube-plugin-livechat/eu/documentation/user/obs/index.html"},{breadcrumb:"Peertube livechat > Contributing",content:`General information Always inform the community before working (by creating a new issue, or commenting an existing one). This is to avoid that two persons are working on the same thing, and prevent conflicts.
-Documentation work has to be merged in the main branch.
-The documentation source code is in the support/documentation/content folder.
-The documentation is generated using Hugo. You have to install it on your computer if you want to preview your work.
-The minimum required version for Hugo is 0.121.0. It was tested using version 0.132.2.
-The used theme is hugo-theme-relearn. You should read its documentation before starting editing the documentation.
-When a new plugin version is released, or when documentation is updated, plugin maintainers will merge the main branch to the documentation branch. This will trigger github and gitlab pipelines, and update published documentation.
-Translations The principal language is english (en code).
-The support/documentation/content/en folder contains only english documentation files.
-Documentation is translated using Weblate (see the translation documentation). To do so, we use the po4a tool, as we will se later in this page.
-Add a new language In the support/documentation/config.toml file, please copy and modify the [Languages.fr] section.
-If the translations are not complete, it does not matter, english will be used for missing strings.
-Preview To preview your modifications, just run:
-hugo serve -s support/documentation/ Then open your browser on the address http://localhost:1313/peertube-plugin-livechat/. This page will automatically refresh on each modification.
-Update localization files and generate documentation translations For now, you only have the english version. To update documentation strings, and generate translations, you have to run the doc-translate.sh script.
-To do so, make sure you have po4a (version >= 0.69) installed on your computer.
-Warning Some linux distro (like Debian Bullseye for example) have too old version of po4a. Please make sure to install a compatible version. If you are using Debian Bullseye for example, you can download the Bookworm po4a.deb file from https://packages.debian.org, and install it manually.
-To handle translations, just do:
-npm run doc:translate You can then preview the result using hugo serve -s support/documentation/, and using the language selector.
-Write documentation Just edit the english files in support/documentation/content/en.
-Then, before commiting, always run npm run doc:translate, so that changes in english files can be propagated to the support/documentation/po/livechat.en.pot file.
-You can use the livechat_label short code to use application strings. See here: Documentation translation.
-It is possible to prevent a file from beeing translating, using livechatnotranslation: true in the Yaml Font Matter section. See here: Documentation translation.
-Please use the livechatnotranslation option for technical documentation. We don’t want technical documentation to be translated, to avoid issues because of a wrong translation.
-To facilitate translators work, avoid making too long paragraphs.
-For now, it is not possible to use Markdown tables: the translation tools will break them.
-Warning There may be links to this documentation elsewhere on the web. Try not to change the urls of the documentation pages. Or at the very least, put links to the new location on the previous url.
-When a new feature is released, you can use the livechat_version_notice short code to display an infobox with the version with which the features is available. This short code takes the version number as parameter. Here is an example:
-Info This feature comes with the livechat plugin version 12.0.0. What if I can’t use hugo and/or po4a? Just edit english markdown files, and specify that you can’t build translations when you make your Pull Request.
-Publication Publishing the documentation is automatic, as soon as the changes are merged into the documentation branch.`,description:"Document the plugin, or translate the documentation.",tags:[],title:"Documentation",uri:"/peertube-plugin-livechat/eu/contributing/document/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`The livechat plugin stores some data on the server, in the /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/ folder. This page describes these data.
+lehentasuna: 0
+pisua: 5
+ataka: 5269 (egokitu ataka lehenetsia aldatu baduzu)
+helburua: your_instance.tld. (ordeztu zure instantziaren URIarekin)
+Kontuz “your_instance.tld” ondorengo puntua mantentzeko.
+dig komandoa erabiliz zure erregistroak egiaztatzean, honen antzeko emaitza lortu beharko zenuke:
+$ dig +short _xmpp-server._tcp.room.videos.john-livingston.fr. SRV 0 5 5269 videos.john-livingston.fr. $ dig +short _xmpp-server._tcp.external.videos.john-livingston.fr. SRV 0 5 5269 videos.john-livingston.fr.5269 ataka estandarra erabiltzen ez baduzu, SRV erregistro bat ere gehitu behar duzu _xmpp-server._tcp.your_instance.tld. helbiderako (goikoaren berdina, room. aurrizkirik gabe). Jakina, erregistro hau gehi dezakezu ataka estandarra erabiltzen baduzu ere. Horrela ere funtzionatuko du.
+Ziurtagiri fidagarriak erabiltzea Osagarri honek lehenespenez erabiltzen dituen auto-sinatutako ziurtagiriak baztertu egin ditzakete XMPP zerbitzari batzuek, segurtasun-arrazoiengatik.
+Ziurtagiri-agintaritza batek baliozkotutako ziurtagiriak erabil daitezke. Hala ere, horrek sistema-administrazioko ezagutza aurreratuak eskatzen ditu. Izan ere, erabilera-kasu posible asko daudenez, ezinezkoa da egoera guztiak hemen dokumentatzea. Beraz, dokumentazio honek lortu beharreko helburua baino ez du azalduko, eta egoera “oinarrizko” baterako soilik egokia izango den adibide bat emango du (PeerTuberen eskuzko instalazioa, letsencrypt erabiliz). Beste egoera batean bazaude (Docker instalazioa, beste agintaritza batek sinatutako ziurtagiriak, etab.), zuk zeuk egokitu beharko duzu planteamendu hau.
+Oinarrizko printzipioa Zure ardura da your_instance.tld eta room.your_instance.tld domeinuetarako baliozko ziurtagiriak sortzea. Prosodyk onartzen duen edozein metodo erabil dezakezu.
+Ondoren, ziurtagiri horiek peertube erabiltzaileak atzi dezakeen karpeta batean jarri behar dituzu, eta karpeta hori zehaztu osagarriaren “Ziurtagirien karpeta” ezarpenean.
+Tip ProsodyCtl tresna erabili nahi baduzu ziurtagiriak inportatzeko, tresna hori erabilgarri dago (PeerTube abiarazi ondoren) komando hau erabiliz (zure PeerTube datu-karpetaren bidea egokituz, eta “xxx” prosodyctl-i pasatu nahi dizkiozun argumentuekin ordeztuz): sudo -u peertube /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/prosodyAppImage/squashfs-root/AppRun prosodyctl --config /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/prosody/prosody.cfg.lua xxx
+Osagarriak egunean behin egiaztatuko du karpeta honetako fitxategiren bat aldatu den, eta Prosody birkargatuko du beharrezkoa bada.
+Kasu errazerako metodoa Hemen suposatzen dugu zure PeerTube instalazioa “klasikoa” dela (Docker erabili gabe), eta ziurtagiriak letsencrypt-ek sortzen dituela, certbot tresna erabiliz.
+Lehenik eta behin, room.your_instance.tld azpidomeinurako ziurtagiri bat sortu beharko dugu: hau da MUC (XMPP txat-gelak) osagaiaren URIa. Konexioak your_instance.tld helbidean egiten badira ere, azpidomeinu honetarako baliozko ziurtagiri bat beharko dugu.
+Beraz, hasi room.your_instance.tld helbiderako DNS sarrera bat konfiguratuz, zure zerbitzarira seinalatzen duena. CNAME sarrera bat erabil dezakezu (edo A sarrera bat eta AAAA sarrera bat).
+Ondoren, nginx erabiliko dugu (zure PeerTuberako dagoeneko instalatuta dagoena) certbot ziurtagiria sortzeko. Gune berri bat sortuko dugu. /etc/nginx/site-available/room.peertube fitxategian, gehitu hau:
+server { listen 80; listen [::]:80; server_name room.your_instance.tld; location /.well-known/acme-challenge/ { default_type "text/plain"; root /var/www/certbot; } location / { return 301 https://your_instance.tld; } }Ondoren, gaitu gunea:
+ln -s /etc/nginx/sites-available/room.peertube /etc/nginx/sites-enabled/ systemc reload nginxOndoren, geroago ziurtagiriak inportatuko ditugun karpeta prestatuko dugu. Hemen suposatzen dugu osagarria dagoeneko aktibo duzula. Karpeta hau sortuko dugu (lehendik ez badago), peertube erabiltzailearekin, baimen-arazorik ez dagoela ziurtatzeko:
+sudo -u peertube mkdir /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/prosody/certsOrain karpeta hau konfiguratu behar duzu osagarriaren ezarpenetan, “Ziurtagirien karpeta” parametrorako. Garrantzitsua da orain egitea; bestela, ziurtagiriak inportatzeko scriptak ziurtagiriak karpeta okerrean jarriko ditu.
+Certbot konfiguratuko dugu sortutako ziurtagiriak Prosody karpetara inporta ditzan. Osagarrian paketatutako ProsodyCtl tresna erabil dezakegu.
+Oharra: erabilgarri egon dadin, osagarria gutxienez behin abiarazi behar da.
+/etc/letsencrypt/renewal-hooks/deploy/prosody.sh fitxategi bat sortuko dugu, eduki honekin:
+#!/usr/bin/env sh /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/prosodyAppImage/squashfs-root/AppRun prosodyctl \\ --root \\ --config /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/prosody/prosody.cfg.lua \\ cert import \\ room.your_instance.tld your_instance.tld /etc/letsencrypt/liveOndoren, ziurtagiria sortzeko eskatuko dugu:
+certbot -d room.videos.john-livingston.frCertbotek ziurtagiria sortzeko hainbat metodo eskaintzen badizkizu, aukeratu “nginx”.
+Normalean, orain ziurtagiriak konfiguratutako karpetan aurkitu beharko zenituzke.
+Oharra: hau lehen aldiz egiten duzunean, Prosody birkargatu beharko duzu. Modurik errazena PeerTube berrabiaraztea da.
+Docker kasurako metodoa Metodo honek PeerTuberen ofizialki onartutako Docker gidarekin funtzionatzen du.
+Lehenik, ziurtatu room.your_instance.tld helbiderako DNS sarrera bat sortzen duzula, zure zerbitzarira seinalatzen duena. CNAME sarrera bat erabil dezakezu (edo A sarrera bat eta AAAA sarrera bat). Beharrezkoa da Let’s Encrypt-ek domeinua baliozkotu dezan ziurtagiria sortzeko.
+Sartu zure docker-compose.yml fitxategia dagoen direktorioan.
+Ireki shell bat certbot edukiontzian:
+docker exec -it certbot /bin/shExekutatu certbot:
+certbotGaldera batzuk egingo zaizkizu. Sartu 2 autentifikazio motarako:
+How would you like to authenticate with the ACME CA? Select the appropriate number [1-2] then [enter] (press 'c' to cancel): 2Sartu room.your_instance.tld domeinu-izena:
+Please enter the domain name(s) you would like on your certificate (comma and/or space separated) (Enter 'c' to cancel): room.your_instance.tldSartu PeerTube web-zerbitzariak Let’s Encrypt-en eskaerak zerbitzatzen dituen direktorioa, /var/www/certbot:
+Input the webroot for <room.your_instance.tld>: (Enter 'c' to cancel): /var/www/certbotHonen antzeko irteera bat ikusi beharko zenuke:
+Successfully received certificate. Certificate is saved at: /etc/letsencrypt/live/room.your_instance.tld/fullchain.pem Key is saved at: /etc/letsencrypt/live/room.your_instance.tld/privkey.pemExekutatu beheko komandoa certbot edukiontziaren barruan, ziurtagiri berrietarako eta gako pribatuetarako irakurtzeko sarbidea emateko peertube taldeari. Oharra: horrek fitxategiak irakurgarri ere egingo ditu ostalari-sistemako 999 IDa duen taldearentzat. Begiratu zure sistemako taldeak, arriskutsua den ebaluatzeko, komando hau exekutatu aurretik.
+chown -R root:999 /etc/letsencrypt/live; \\ chmod 750 /etc/letsencrypt/live; \\ chown -R root:999 /etc/letsencrypt/archive; \\ chmod 750 /etc/letsencrypt/archive; \\ find /etc/letsencrypt/ -name 'privkey*' -exec chmod 0640 {} \\;Irten certbot edukiontzitik:
+exitAldatu zure docker-compose.yml fitxategia, certbot zerbitzuaren azpiko entrypoint lerroa honela aldatuz. Goikoaren berdina da, baina ziurtagiria berritzen den bakoitzean automatikoki exekutatzeko.
+entrypoint: /bin/sh -c "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot; chown -R root:999 /etc/letsencrypt/live; chmod 750 /etc/letsencrypt/live; chown -R root:999 /etc/letsencrypt/archive; chmod 750 /etc/letsencrypt/archive; find /etc/letsencrypt/ -name 'privkey*' -exec chmod 0640 {} +; sleep 12h & wait $\${!}; done;"docker-compose.yml aldatzen jarraituz, gehitu certbot ziurtagirien bolumena peertube edukiontzian. Honen antzekoa izan beharko luke:
+volumes: - ./docker-volume/certbot/conf:/etc/letsencryptBerrabiarazi zure zerbitzuak:
+docker-compose down; docker-comopse up -dZure PeerTube administrazio-ezarpenetako livechat osagarriaren ezarpenetan, ezarri ziurtagirien direktorioa honela:
+/etc/letsencrypt/liveGorde osagarriaren ezarpenak eta egiaztatu Prosodyk ziurtagiriak ikusten dituela:
+docker-compose exec -u peertube \\ peertube \\ /data/plugins/data/peertube-plugin-livechat/prosodyAppImage/squashfs-root/AppRun \\ prosodyctl \\ --config /data/plugins/data/peertube-plugin-livechat/prosody/prosody.cfg.lua \\ check certsArazoak konpontzea Ezin baduzu funtzionarazi, diagnostiko-tresna erabil dezakezu (botoi bat dago osagarriaren ezarpen-orriaren goialdean), eta arretaz begiratu «Prosody check» atala.`,description:"Baimendu konexioak XMPP bezeroak erabiliz",tags:[],title:"XMPP bezeroak",uri:"/peertube-plugin-livechat/eu/documentation/admin/advanced/xmpp_clients/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Administrazio-dokumentazioa",content:` XMPP bezeroakBaimendu konexioak XMPP bezeroak erabiliz
+Matterbridge erabiltzeaMatterbridge erabiltzea beste txat batzuekin zubia egiteko`,description:"Eginbide aurreratu batzuk",tags:[],title:"Erabilera aurreratua",uri:"/peertube-plugin-livechat/eu/documentation/admin/advanced/index.html"},{breadcrumb:"Peertube livechat > Lagundu",content:`Garatu nahi dituzun eginbideei buruz hitz egin beti, zure arazoa jorratzen duen arazo-txostena sortuz edo bilatuz eta iruzkinduz, lanean hasi aurretik; eta jakinarazi komunitateari kodetzen hasten zarela, arazo-txostena zuretzat hartuz.
+Pull Requestak main adarrean egin behar dira.
+Note 2023ko martxora arte, ekarpenak develop adarrean egiten ziren. Prozedura hori zaharkituta dago orain.
+Osagarri hau eraikitzeko aurrebaldintzak Oso gomendagarria da kontzeptu hauek ezagutzea:
+Git NodeJS NPM Typescript Osagarria eraikitzeko, pakete hauek izan behar dituzu:
+git npm (>=8.x) nodejs (>=14.x) build-essential coreutils wget reuse Kontuan hartu osagarri honek AppImage bat behar duela Prosody XMPP zerbitzarirako. AppImage hori Prosody AppImage albo-proiektuak eskaintzen du. build-prosody.sh scriptak urruneko biltegi horri erantsitako bitarrak deskargatzen ditu, eta haien sha256 hash-batura zuzena dela egiaztatzen du.
+Garatu Klonatu biltegia, eraiki osagarria eta sortu zure eginbide-adarra:
+# Klonatu biltegia. Ez ahaztu --recursive azpimoduluak klonatzeko. git clone https://github.com/JohnXLivingston/peertube-plugin-livechat.git --recursive cd peertube-plugin-livechat # Instalatu NPM mendekotasunak eta eraiki modulua lehen aldiz: npm install # Eraiki osagarria aldaketa baten ondoren: npm run build # Biltegiaren fork bat baduzu, gehitu urruneko gisa (adibidea): git remote add me git@github.com:MY_GITHUB_ACCOUNT/peertube-plugin-livechat.git # Sortu adar lokal bat zure garapenetarako, eta aldatu hartara (adibidea): git checkout my_development # Oharra: arazo-txosten bat lotuta badago, erabili fix_1234 adarraren izen gisa (1234 arazo-txostenaren zenbakia izanik) # Zure aldaketak proposatzeko, bidali zure adarra zure biltegira (adibidea): git push --set-upstream me my_development # Ondoren, joan zure GitHub biltegira web-nabigatzailearekin Pull Requesta proposatzeko (ikusi argibide gehigarriak behean)Zure kodea erakusteko eta iritziak eskatzeko prest zaudenean, bidali zirriborro gisako Pull Request bat. Batu aurretik kode-berrikuspen baterako prest zaudenean, bidali Pull Request bat. Edonola ere, lotu zure PRa konpontzen dituen arazo-txostenekin GitHuben sintaxia erabiliz: “fixes #arazo_zenbakia”.
+Front-end kodea client karpetan dago, eta back-end kodea server karpetan. Partekatutako kode batzuk shared karpetan daude.
+Argibide orokorretarako (osagarriak garatzea, eraikitzea, instalatzea, …), ikusi PeerTuberen dokumentazioa.
+Osagarria arazketa-eginbide gehigarriekin eraiki dezakezu, hau erabiliz besterik gabe:
+NODE_ENV=dev npm run buildOsagarri hau REUSE arauekin bat dator: SPDX goiburuak erabiltzen ditu iturburu-kodearen lizentzia-informazioa identifikatzeko. Informazio gehiago REUSE webgunean. reuse komando-lerroko tresna erabil dezakezu goiburuak eguneratzen laguntzeko. npm run lint komandoak reuse komandoa erabiliko du betetzen dela egiaztatzeko. Ez ahaztu zure copyright informazioa SPDX goiburuetan gehitzea kodea aldatzen duzunean.
+ESBuild vs Typescript Osagarri honek ESBuild erabiltzen du frontend kodea sortzeko, peertube-plugin-quickstart osagarri ofizialak bezala. ESBuildek Typescript kudea dezake, baina ez ditu motak egiaztatzen (ikusi ESBuilden dokumentazioa). Horregatik, lehenik Typescript konpilatzen dugu -noEmit aukerarekin, motak egiaztatzeko soilik (check:client:ts package.json fitxategian). Ondoren, dena ondo badago, ESBuild exekutatzen dugu javascript konpilatua sortzeko.
+Arazketa modua Osagarri honek arazketa modu bat du, atzerapen batzuk laburtzen dituena. Adibidez, erregistro-fitxategi batzuk bi minuturo txandakatuko dira, egunean behin ordez. Horri esker, errazago probatu daitezke normalean orduak edo egunak itxaron beharko liratekeen ekintza batzuk.
+Modu hau gaitzeko, /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/debug_mode fitxategia sortu besterik ez duzu egin behar (/var/www/peertube/storage/ zure instalazioko bide zuzenarekin ordeztuz).
+Fitxategi hori egote hutsa nahikoa da arazketa modua abiarazteko. Kontuan hartzen dela ziurtatzeko, zure PeerTube instantzia berrabiarazi dezakezu.
+Fitxategi honek JSON eduki bat izan dezake aukera aurreratuagoak gaitzeko. Dauden parametroen zerrenda ikusteko, begiratu server/lib/debug.ts. Berrabiarazi PeerTube edukia aldatzen duzun bakoitzean.
+Warning Ez gaitu modu hau ekoizpen-zerbitzari batean, ezta zerbitzari publiko batean ere. Segurtasun-arazoak sor ditzake.
+Berrabiarazi Prosody Arazketa modua gaituta dagoenean, Prosody berrabiarazi dezakezu API dei hau erabiliz: http://your_instance.tld/plugins/livechat/router/api/restart_prosody. Dei honek ez du autentifikaziorik behar. Komando-lerrotik egin daiteke, adibidez curl http://your_instance.tld/plugins/livechat/router/api/restart_prosody erabiliz.
+Prosody araztailea Prosody AppImagea urruneko araztaile batera konekta daiteke MobDebug erabiliz.
+Horretarako, MobDebug konfiguratu behar duzu peertube erabiltzaileak atzi dezakeen karpeta batean. Ondoren, gehitu hau debub_mode fitxategian:
+{ "debug_prosody": { "debugger_path": "/the_path_to_mobdebug/src", "host": "localhost", "port": "8172" } }host eta port aukerakoak dira. debugger_path aukerak MobDebug .lua fitxategia dagoen karpetara seinalatu behar du.
+Berrabiarazi PeerTube.
+Abiarazi zure araztaile-zerbitzaria.
+Prosody araztailera konekta dadin, deitu http://your_instance.tld/plugins/livechat/router/api/restart_prosody?debugger=true APIari. Dei honek ez du autentifikaziorik behar. Komando-lerrotik egin daiteke, adibidez curl http://your_instance.tld/plugins/livechat/router/api/restart_prosody?debugger=true erabiliz. Zure arazketa-zerbitzaria ere konfigura dezakezu eskaera hau automatikoki abiarazteko.
+Ondoren, Prosody berrabiaraziko da, araztailera konektatuz.
+Garapen-ingurune azkarra Docker erabiliz Tutorial bat dago, frantsesez, PeerTuberen foroan, Docker erabiliz garapen-ingurune bat azkar nola sortu azaltzen duena.
+Hortik biltegi bat sortu zen; ikusi pt-plugin-dev.
+Oharra: arrazoi ezezagun batengatik, Prosodyk ezin ditu edukiontzien DNS helbideak ebatzi lua-unbound liburutegia erabiltzean. Osagarrian konponbide zikin bat dago: sortu /data/plugins/data/peertube-plugin-livechat/no_lua_unbound fitxategi bat zure docker-volumes karpetan, eta berrabiarazi edukiontziak.
+Eraiki eta instalatu osagarria azkar Aldaketak egiten dituzunean, ez duzu beti proiektu osoa berriz eraiki eta osagarria zure garapen-ingurunean berriz instalatu behar. Aldatutako zatia soilik eraiki dezakezu (adibidez, bezero-fitxategiak soilik aldatu badituzu: npm run build:client). Begiratu package.json fitxategiak eskuragarri dauden eraikitze-scriptak ikusteko.
+Osagarria zure garapen-instantzian instalatuta dagoenean eta mendekotasunik aldatu ez baduzu, zure lana azkar instala dezakezu urrats hauek jarraituz:
+berriz eraiki osagarriaren beharrezko zatiak (bezeroa, estiloak, …), gainidatzi zure garapen-instantziako data/plugins/node_modules/peertube-plugin-livechat/dist/ edukia osagarriaren dist karpetaren edukiarekin, aldatu errekurtsiboki plugins/node_modules/peertube-plugin-livechat/dist/ fitxategien jabea zure peertube erabiltzailera, berrabiarazi zure instantzia. Errendimendu-probak livechat-perf-test biltegiak errendimendu-probak egiteko tresna batzuk ditu. Kodearen hobekuntzak ebaluatzeko edo botila-lepoak aurkitzeko erabil daiteke.`,description:"Garatu",tags:[],title:"Garatu",uri:"/peertube-plugin-livechat/eu/contributing/develop/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat > Txatbota",content:`Bota komandoei erantzuteko konfigura dezakezu. Komando bat “!” batekin hasten den mezu bat da; adibidez, “!help” mezuak “help” komandoa deitzen du.
+Hainbat komando konfigura ditzakezu.
+Komandoa Komandoa, hasierako “!” gabe. Adibidez, “help”, “sponsor”, …
+Mezua Bidali beharreko mezua.`,description:"Botak hainbat komandori erantzun diezaieke.",tags:[],title:"Komandoak",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/commands/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa",content:`OBS igorpen-software libre eta kode irekiko ezaguna da, zure zuzeneko igorpenetarako gaitasun aurreratuak dituena. Orri honetan, zure zuzeneko txatak OBS erabiliz kudeatzeko aholku batzuk aurkituko dituzu.
+OBS gainjartzea Txata erraz sar dezakezu zure bideo-igorpenean.
+“Partekatu txataren esteka” eginbidea erabil dezakezu zure txaterako URL bat sortzeko. Botoi hau txataren ondoan egon beharko litzateke bideoaren jabea bazara (zure zerbitzariko administratzaileek desaktibatu ez badute behintzat).
+Markatu “Irakurtzeko soilik” kontrol-laukia leiho modalean.
+Ondoren, erabili esteka hau “web-nabigatzaile iturburu” gisa OBSn.
+“Atzealde gardena (zuzenekoekin integratzeko, OBSrekin kasu)” aukera erabil dezakezu OBSn atzeko plano gardena izateko. Atzeko planoaren gardentasuna pertsonalizatu nahi baduzu, CSS hau gehi dezakezu zure OBS nabigatzaile-iturburuaren ezarpenetan:
+:root { --livechat-transparent: rgba(255 255 255 / 90%) !important; } Aurreko CSS zatian, jakina, kolorea edo gardentasuna alda ditzakezu, kolore-balioak egokituz.
+Oharra: txataren koloreak guztiz pertsonaliza ditzakezu. Hau ez dago oraindik dokumentatuta, baina hau proba dezakezu: leiho modalean, markatu «erabili uneko gaiaren koloreak», eta ondoren saiatu URLko kolore-balioak eskuz aldatzen. CSS kolore-balio baliozkoak erabili behar dituzu, eta behar bezala URL kodetuta egon behar dute.
+OBS panela Info Eginbide hau livechat osagarriaren 10.1.0 bertsioarekin dator. Warning Eginbide hau instantziako administratzaileek desgai dezakete.
+OBSren “Nabigatzaile-panel pertsonalizatuak” erabil ditzakezu txata zure OBSn integratzeko igortzen ari zaren bitartean. Livechat osagarriak txatera sartzeko automatikoki identifikatzen zaituen iraupen luzeko token bat sortzeko modua eskaintzen du; beraz, ez duzu zure pasahitza OBSn sartu beharrik.
+Horretarako, erabili “Partekatu txataren esteka” eginbidea, eta ireki “Panela” fitxa. Hortik, token berri bat sor dezakezu “+” botoia erabiliz.
+Ondoren, kopiatu URLa, eta erabili zure OBSko “Docks / Custom browser docks” menua URL honekin panel bat gehitzeko.
+Hori egin ondoren, zure kontuarekin txatera konektatutako panel berri bat izango duzu.
+Tip Tokenak edozein txat-gelatara sartzeko balio dute. Ez duzu token bereizirik sortu behar zure gela bakoitzerako. Erabiliko den ezizena ere pertsonaliza dezakezu URLko n parametroa aldatuz.
+Ez partekatu esteka hauek inorekin, zu zarela konektatzeko aukera emango bailieke.
+Token bat arriskuan badago, edo jada behar ez bada, baliogabetu dezakezu.
+Info Token hauek beste helburu batzuetarako erabil daitezke, zure kontura XMPP bot edo bezeroekin konektatzeko, adibidez. Eginbide hau ez dago oraindik dokumentatuta, ezta ofizialki onartuta ere. Beraz, erabili kontuz.
+Hainbat txat nahastea zure zuzeneko igorpenean social_stream nabigatzaile-luzapena erabil dezakezu hainbat txat-iturburu (PeerTube, Twitch, Youtube, Facebook, …) nahasteko eta haien edukia zure zuzeneko igorpenean sartzeko. Osagarri honekiko bateragarritasuna azken bertsioetan gehitu zen.`,description:"Txataren edukia OBS erabiliz igortzeko dokumentazioa.",tags:[],title:"OBS",uri:"/peertube-plugin-livechat/eu/documentation/user/obs/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Instalazio-gida",content:`OHAR GARRANTZITSUA v6.0.0 bertsiotik, osagarri honek ez du Prosody instalaziorik behar.
+Bertsio honen aurretik osagarri hau erabiltzen bazenuen eta Prosody eskuz instalatu bazenuen, Prosody desinstala dezakezu arriskurik gabe.
+Prosody barnean zuen PeerTube docker irudi pertsonalizatua erabiltzen bazenuen, PeerTuberen irudi ofizialera itzul zaitezke.`,description:"Ohar garrantzitsuak bertsio zaharrago batetik eguneratzean.",tags:[],title:"6.0.0 baino zaharragoa den bertsio batetik eguneratzea",uri:"/peertube-plugin-livechat/eu/documentation/installation/upgrade_before_6.0.0/index.html"},{breadcrumb:"Peertube livechat > Lagundu",content:`Informazio orokorra Jakinarazi beti komunitateari lanean hasi aurretik (arazo-txosten berri bat sortuz, edo lehendik dagoen bat iruzkinduz). Horrela, bi pertsona gauza berean aritzea eta gatazkak saihesten dira.
+Dokumentazio-lana main adarrean batu behar da.
+Dokumentazioaren iturburu-kodea support/documentation/content karpetan dago.
+Dokumentazioa Hugo erabiliz sortzen da. Zure ordenagailuan instalatu behar duzu zure lana aurreikusi nahi baduzu.
+Hugoren gutxieneko bertsioa 0.121.0 da. 0.132.2 bertsioarekin probatu da.
+Erabilitako gaia hugo-theme-relearn da. Haren dokumentazioa irakurri beharko zenuke dokumentazioa editatzen hasi aurretik.
+Osagarriaren bertsio berri bat argitaratzen denean, edo dokumentazioa eguneratzen denean, osagarriaren mantentzaileek main adarra documentation adarrean batuko dute. Horrek GitHub eta GitLab kanalizazioak abiaraziko ditu, eta argitaratutako dokumentazioa eguneratuko du.
+Itzulpenak Hizkuntza nagusia ingelesa da (en kodea).
+support/documentation/content/en karpetak ingelesezko dokumentazio-fitxategiak baino ez ditu.
+Dokumentazioa Weblate erabiliz itzultzen da (ikusi itzulpenaren dokumentazioa). Horretarako, po4a tresna erabiltzen dugu, orri honetan aurrerago ikusiko dugun bezala.
+Gehitu hizkuntza berri bat support/documentation/config.toml fitxategian, kopiatu eta aldatu [Languages.fr] atala.
+Itzulpenak osatu gabe badaude, ez du axola: falta diren kateetarako ingelesa erabiliko da.
+Aurrebista Zure aldaketen aurrebista ikusteko, exekutatu hau besterik gabe:
+hugo serve -s support/documentation/ Ondoren, ireki zure nabigatzailea helbide honetan: http://localhost:1313/peertube-plugin-livechat/. Orri hau automatikoki freskatuko da aldaketa bakoitzean.
+Eguneratu lokalizazio-fitxategiak eta sortu dokumentazioaren itzulpenak Oraingoz, ingelesezko bertsioa baino ez duzu. Dokumentazioaren kateak eguneratzeko eta itzulpenak sortzeko, doc-translate.sh scripta exekutatu behar duzu.
+Horretarako, ziurtatu po4a (>= 0.69 bertsioa) instalatuta duzula zure ordenagailuan.
+Warning Linux banaketa batzuek (Debian Bullseye, adibidez) po4a-ren bertsio zaharregia dute. Ziurtatu bertsio bateragarri bat instalatzen duzula. Debian Bullseye erabiltzen baduzu, adibidez, Bookworm-en po4a.deb fitxategia deskarga dezakezu https://packages.debian.org helbidetik, eta eskuz instalatu.
+Itzulpenak kudeatzeko, egin hau besterik gabe:
+npm run doc:translate Ondoren, emaitzaren aurrebista ikus dezakezu hugo serve -s support/documentation/ erabiliz, eta hizkuntza-hautatzailea erabiliz.
+Idatzi dokumentazioa Editatu support/documentation/content/en karpetako ingelesezko fitxategiak, besterik ez.
+Ondoren, commit egin aurretik, exekutatu beti npm run doc:translate, ingelesezko fitxategietako aldaketak support/documentation/po/livechat.en.pot fitxategira zabal daitezen.
+livechat_label kode laburra erabil dezakezu aplikazioaren kateak erabiltzeko. Ikusi hemen: Dokumentazioaren itzulpena.
+Fitxategi bat itzul ez dadin eragotz daiteke, Yaml Front Matter atalean livechatnotranslation: true erabiliz. Ikusi hemen: Dokumentazioaren itzulpena.
+Erabili livechatnotranslation aukera dokumentazio teknikorako. Ez dugu nahi dokumentazio teknikoa itzultzea, itzulpen oker batek eragin ditzakeen arazoak saihesteko.
+Itzultzaileen lana errazteko, saihestu paragrafo luzeegiak egitea.
+Oraingoz, ezin da Markdown taularik erabili: itzulpen-tresnek hautsi egingo lituzkete.
+Warning Baliteke webeko beste leku batzuetan dokumentazio honetarako estekak egotea. Saiatu dokumentazio-orrien URLak ez aldatzen. Edo, gutxienez, jarri kokapen berrirako estekak aurreko URLan.
+Eginbide berri bat argitaratzen denean, livechat_version_notice kode laburra erabil dezakezu eginbidea zein bertsiotatik dagoen erabilgarri adierazten duen informazio-koadro bat erakusteko. Kode labur honek bertsio-zenbakia hartzen du parametro gisa. Hona hemen adibide bat:
+Info Eginbide hau livechat osagarriaren 12.0.0 bertsioarekin dator. Eta hugo eta/edo po4a erabili ezin baditut? Editatu ingelesezko markdown fitxategiak, besterik ez, eta zehaztu itzulpenak ezin dituzula eraiki zure Pull Requesta egitean.
+Argitalpena Dokumentazioa automatikoki argitaratzen da, aldaketak documentation adarrean batu bezain laster.`,description:"Dokumentatu osagarria, edo itzuli dokumentazioa.",tags:[],title:"Dokumentazioa",uri:"/peertube-plugin-livechat/eu/contributing/document/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Administrazio-dokumentazioa > Erabilera aurreratua",content:`Hurrengoa Matterbridge osagarriarekin erabiltzeko tutorial batean oinarrituta dago: Matterbridge + Peertube
+Baldintzak PeerTube plugin livechat 3.2.0 bertsioa edo berriagoa. Matterbridge 1.22.4 bertsioa edo berriagoa. Errazena PeerTube instantzia eta Matterbridge zerbitzari berean exekutatzea da.
+Barneko konexioak soilik (oinarrizkoa) Gaitu bezerotik zerbitzarirako konexioak gaitu beharko duzu livechat osagarriaren ezarpenetan.
+Horrek localhost-eko XMPP bezeroei Prosody XMPP zerbitzarira konektatzeko aukera emango die.
+Baliteke lerro batzuk gehitu behar izatea zure /etc/hosts fitxategian:
+127.0.0.1 anon.example.org room.example.org Ordeztu example.org zure instantziaren benetako domeinu-izenarekin. Ondoren, beheko Matterbridge konfigurazioarekin jarrai dezakezu.
+Baimendu kanpoko konexioak (aurreratua) Lehenespenez, barneko Prosody XMPP zerbitzariak localhost-en (127.0.0.1) soilik entzuten du.
+Livechat >= 10.1.0 bertsioetan, Client to server network interfaces izeneko aukera berri bat gehitu zen hori aldatu ahal izateko.
+Entzun beharreko IPen zerrenda bat gehitzeko aukera ematen du, komaz bereizita (zuriuneak kenduko dira).
+* ere erabil dezakezu IPv4 interfaze guztiak entzuteko, eta :: IPv6 guztietarako. Horrela, kanpotik atzi daiteke bezerotik zerbitzarirako interfazea.
+Ondoren, C2S ataka ireki behar duzu zure suebakian (lehenespenez 52822, baina begiratu osagarriaren ezarpenak uneko balioa jakiteko), Internetetik atzitu ahal izateko. C2S konexioak zure Matterbridge zerbitzurako soilik erabili nahi badituzu, ataka honetarako sarbidea zure Matterbridge zerbitzariaren IPra mugatu beharko zenuke.
+DNS erregistroak (A eta AAAA) ere gehitu behar dituzu anon.example.org eta room.example.org helbideetarako (ordeztu example.org zure benetako domeinu-izenarekin).
+5222 (XMPP ataka estandarra) ez den beste ataka bat erabiltzen baduzu, xmpp-client SRV erregistroa ere ataka zuzenera ezarri behar duzu.
+Matterbridge konfiguratzea 1.22.4 bertsioan, Matterbridgek XMPP konexio anonimoetarako euskarria gehitu zuen, barneko Prosodyra konektatzeko beharrezkoa dena.
+Beraz, TOML konfigurazio-fitxategian jarri hau:
+[xmpp.mypeertube] Anonymous=true Server="anon.example.org:52822" Muc="room.example.org" Nick="Matterbridge" RemoteNickFormat="[{PROTOCOL}] <{NICK}> " NoTLS=true Ordeztu example.org zure instantziaren benetako domeinu-izenarekin. Ordeztu 52822 benetako atakarekin, aldatu baduzu. mypeertube beste izen batekin ordez daiteke. peertube Nick gisa erabiliz gero, PeerTube ikonoa jarriko da gainjarritako mezuetan; gainjartzearen konfigurazioa aldatuz ere egin daiteke. NoTLS=true ezarpenak auto-sinatutako ziurtagiriak dituen zerbitzari batera konektatzeko aukera ematen du. Orain kontu hau pasabideei gehi diezaiekezu, eta livechat kanal jakinak zubitu.
+Info Dokumentazio honek kontu anonimo bat erabiltzen du zubia txatera konektatzeko. Baina livechat v10.1.0 bertsiotik, iraupen luzeko autentifikazio-tokenak sortzeko modu berri bat dago, zure kontua erabiliz konektatzeko aukera ematen duena. OBS paneletarako erabiltzen da. Eginbide hau beste helburu batzuetarako erabiltzea ez dago dokumentatuta, ezta ofizialki onartuta ere oraingoz. Hala ere erabili nahi baduzu, token bat eska dezakezu /plugins/livechat/router/api/auth/tokens amaiera-puntua deituz. Beharrezko goiburuak eta eskaeraren gorputza lortzeko, begiratu zer gertatzen den OBS paneletarako token berri bat sortzen duzunean.`,description:"Matterbridge erabiltzea beste txat batzuekin zubia egiteko",tags:[],title:"Matterbridge erabiltzea",uri:"/peertube-plugin-livechat/eu/documentation/admin/advanced/matterbridge/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`The livechat plugin stores some data on the server, in the /var/www/peertube/storage/plugins/data/peertube-plugin-livechat/ folder. This page describes these data.
 prosody The prosody folder is used by the Prosody XMPP server to store its data and logs.
 prosodyAppImage This plugin uses the Prosoxy XMPP server in background. This server code is embedded as an AppImage.
 When the plugin starts, it deflate this AppImage in the prosodyAppImage folder.
@@ -545,30 +564,12 @@ Note: this includes the bot username and password. Don’t let it leak.
 bot/muc_domain/rooms The bot/muc_domain/rooms folder contains room configuration files. See the xmppjs-chat-bot package help for more information.
 emojis/channel The emojis/channel folder contains custom emojis definitions for channels.
 For example, the channel 1 will contain:
-emojis/channel/1/definition.json: the JSON file containing the emojis definitions emojis/channel/1/files/42.png: N image files (png, jpg, …), using numbers as filenames. tokens The tokens folder contains long term token to connect to the chat. See the LivechatProsodyAuth class for more information.`,description:"Data files and folders used on the server",tags:[],title:"Plugin storage",uri:"/peertube-plugin-livechat/eu/technical/data/index.html"},{breadcrumb:"Peertube livechat > Documentation > Installation guide",content:`IMPORTANT NOTE Since version v6.0.0, this plugin does not need any Prosody installation.
-If you were using this plugin before this version, and if you had installed Prosody manually, you can safely uninstall Prosody.
-If you were using the custom Peertube docker image that is embedding Prosody, you can switch back to the official Peertube image.`,description:"Important notes when upgrading for an older version.",tags:[],title:"Upgrade from version older than 6.0.0",uri:"/peertube-plugin-livechat/eu/documentation/installation/upgrade_before_6.0.0/index.html"},{breadcrumb:"Peertube livechat > Documentation > Admin documentation > Advanced usage",content:`The following is based on a tutorial to use Matterbridge with the plugin: Matterbridge + Peertube
-Requirements PeerTube plugin livechat version 3.2.0 or later. Matterbridge version 1.22.4 or later. The easiest is if the PeerTube instance and Matterbridge run on the same server.
-Internal connections only (basic) You will need to enable Enable client to server connections in the livechat plugin settings.
-This will allow localhost XMPP clients to connect to the Prosody XMPP server.
-You may need to add some line to your /etc/hosts:
-127.0.0.1 anon.example.org room.example.org Replace example.org by your actual instance domain name. Afterwards you can continue with the Matterbridge configuration below.
-Allow external connections (advanced) By default, the internal Prosody XMPP server only listens on localhost (127.0.0.1).
-On livechat versions >= 10.1.0 a new option call Client to server network interfaces was added to allow changing this.
-It allows to add a list of IPs to listen on, coma separated (spaces will be stripped).
-You can also use * to listen on all IPv4 interfaces, and :: for all IPv6. Doing so allows external access to the client to server interface.
-Then you need to open the C2S port (by default 52822, but check the plugin settings to get the current value) in your firewall so that it can be reached from the internet. If you don’t want to use C2S connections for anything else than your Matterbridge service, you should restrict access to this port to your Matterbridge server IP.
-You also need to add DNS records (A and AAAA) for anon.example.org and room.example.org (replace example.org by your actual domain name).
-In case you are using a port other than 5222 (XMPP standard port) you also need to set the xmpp-client SRV record to the correct port.
-Configurating Matterbridge In the version 1.22.4, Matterbridge added support for XMPP anonymous connections needed to connect to the built-in prosody.
-So in the TOML config file put:
-[xmpp.mypeertube] Anonymous=true Server="anon.example.org:52822" Muc="room.example.org" Nick="Matterbridge" RemoteNickFormat="[{PROTOCOL}] <{NICK}> " NoTLS=true Replace example.org by your actual instance domain name. Replace 52822 by the actual port if you changed it. mypeertube can be replaced by another name. Using peertube as the Nick will provide put PeerTube icon for overlay messages, can be also done with overlay config modification. The setting NoTLS=true allows connecting to a server with self-signed certificates. Now you can add this account to gateways and bridge specific live-chat channels.
-Info This documentation use an anonymous account to connect the bridge to the chat. But since the livechat v10.1.0, there is a new way to generate long term authentication token, that allows to connect using your account. This is used for OBS docks. Using this feature for other purposes is not documented and not officially supported yet. If you want to use it anyway, you can request a token by calling then /plugins/livechat/router/api/auth/tokens endpoint. To get needed headers and request body, just check what happens when you generate a new token for OBS docks.`,description:"Using Matterbridge to bridge with other chats",tags:[],title:"Using Matterbridge",uri:"/peertube-plugin-livechat/eu/documentation/admin/advanced/matterbridge/index.html"},{breadcrumb:"Peertube livechat",content:`Interested in contributing? Awesome!
-Code of ConductContributor Covenant Code of Conduct
-TranslateTranslate the plugin
-Give your feedbackGive your feedback
-DevelopDevelop
-DocumentationDocument the plugin, or translate the documentation.`,description:"Contributing",tags:[],title:"Contributing",uri:"/peertube-plugin-livechat/eu/contributing/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`The livechat plugin includes a “slow mode” feature, to rate limit the number of messages that a user can send to a given MUC room. At time of writing, there were no XEP to describe such feature. Please find below a XEP draft, that will be submitted for review.
+emojis/channel/1/definition.json: the JSON file containing the emojis definitions emojis/channel/1/files/42.png: N image files (png, jpg, …), using numbers as filenames. tokens The tokens folder contains long term token to connect to the chat. See the LivechatProsodyAuth class for more information.`,description:"Data files and folders used on the server",tags:[],title:"Plugin storage",uri:"/peertube-plugin-livechat/eu/technical/data/index.html"},{breadcrumb:"Peertube livechat",content:`Laguntzeko interesa duzu? Bikain!
+Jokabide-kodeaContributor Covenant jokabide-kodea
+ItzuliItzuli osagarria
+Eman zure iritziaEman zure iritzia
+GaratuGaratu
+DokumentazioaDokumentatu osagarria, edo itzuli dokumentazioa.`,description:"Lagundu",tags:[],title:"Lagundu",uri:"/peertube-plugin-livechat/eu/contributing/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`The livechat plugin includes a “slow mode” feature, to rate limit the number of messages that a user can send to a given MUC room. At time of writing, there were no XEP to describe such feature. Please find below a XEP draft, that will be submitted for review.
 Warning Work In Progress, this page is not done yet. For an updated version of this document, you can check the draft XEP XMP file.
 XEP: MUC Slow Mode Abstract: This specification describes a way to rate limit messages a single user can send to a MUC room, from the room configuration to the server and client handling of such a feature.
 Author: John Livingston
@@ -614,14 +615,14 @@ Website: https://www.john-livingston.fr
 Appendix C: Legal Notices TO BE DONE
 Appendix D: Relation to XMPP The Extensible Messaging and Presence Protocol (XMPP) is defined in the XMPP Core (RFC 6120) and XMPP IM (RFC 6121) specifications contributed by the XMPP Standards Foundation to the Internet Standards Process, which is managed by the Internet Engineering Task Force in accordance with RFC 2026. Any protocol defined in this document has been developed outside the Internet Standards Process and is to be understood as an extension to XMPP rather than as an evolution, development, or modification of XMPP itself.
 Appendix E: Discussion Venue TO BE DONE
-Appendix F: Requirements Conformance The following requirements keywords as used in this document are to be interpreted as described in RFC 2119: “MUST”, “SHALL”, “REQUIRED”; “MUST NOT”, “SHALL NOT”; “SHOULD”, “RECOMMENDED”; “SHOULD NOT”, “NOT RECOMMENDED”; “MAY”, “OPTIONAL”.`,description:"MUC Slow mode XEP",tags:[],title:"MUC Slow mode",uri:"/peertube-plugin-livechat/eu/technical/slow_mode/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation",content:`This chat plugin relies on the XMPP protocol (also known as Jabber). It is therefore possible to connect to the chats using XMPP client software. This can be useful for example to facilitate moderation operations.
-Info The features described on this page must be enabled and configured by your Peertube instance’s administrators. You may therefore not have access to them.
-Login to your Peertube account Warning This feature is not yet available, and will come in a future version of the plugin.
-Connection using an external XMPP account If this feature is enabled on your instance, you can connect to Peertube chats using any XMPP account.
-To get the address of the room you want to join, you can use the “share chat” button that is located above the chat:
-Info By default, the share button is only visible to the owner of the video, and the admins/moderators of the instance. However, admins can decide to display this button for everyone.
-Then, choose “Konektatu XMPP erabiliz”:
-Then you just have to click on “open” or copy/paste the address of the chat room into your XMPP client (using the “join a room” feature).`,description:"Connect to chat using a XMPP client",tags:[],title:"XMPP Clients",uri:"/peertube-plugin-livechat/eu/documentation/user/xmpp_clients/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`The poll system relies on two thinks:
+Appendix F: Requirements Conformance The following requirements keywords as used in this document are to be interpreted as described in RFC 2119: “MUST”, “SHALL”, “REQUIRED”; “MUST NOT”, “SHALL NOT”; “SHOULD”, “RECOMMENDED”; “SHOULD NOT”, “NOT RECOMMENDED”; “MAY”, “OPTIONAL”.`,description:"MUC Slow mode XEP",tags:[],title:"MUC Slow mode",uri:"/peertube-plugin-livechat/eu/technical/slow_mode/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa",content:`Txat-osagarri hau XMPP protokoloan oinarritzen da (Jabber izenez ere ezaguna). Beraz, txatetara konekta daiteke XMPP bezero-softwarea erabiliz. Hori erabilgarria izan daiteke, adibidez, moderazio-eragiketak errazteko.
+Info Orri honetan deskribatutako eginbideak zure PeerTube instantziako administratzaileek gaitu eta konfiguratu behar dituzte. Beraz, baliteke haietarako sarbiderik ez izatea.
+Hasi saioa zure PeerTube kontuan Warning Eginbide hau ez dago oraindik erabilgarri, eta osagarriaren etorkizuneko bertsio batean etorriko da.
+Kanpoko XMPP kontu bat erabiliz konektatzea Eginbide hau zure instantzian gaituta badago, PeerTube txatetara konekta zaitezke edozein XMPP kontu erabiliz.
+Sartu nahi duzun gelaren helbidea lortzeko, txataren gainean dagoen “partekatu txata” botoia erabil dezakezu:
+Info Lehenespenez, partekatzeko botoia bideoaren jabeak eta instantziako administratzaile/moderatzaileek soilik ikusten dute. Hala ere, administratzaileek botoi hau guztiei erakustea erabaki dezakete.
+Ondoren, aukeratu “Konektatu XMPP erabiliz”:
+Ondoren, “ireki” aukeran klik egin besterik ez duzu egin behar, edo txat-gelaren helbidea kopiatu eta itsatsi zure XMPP bezeroan (“gela batera sartu” eginbidea erabiliz).`,description:"Konektatu txatera XMPP bezero bat erabiliz",tags:[],title:"XMPP bezeroak",uri:"/peertube-plugin-livechat/eu/documentation/user/xmpp_clients/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`The poll system relies on two thinks:
 mod_muc_polls Prosody module on the backend polls Converse plugin on the frontend Backend mod_muc_polls is a Prosody modules that implements polls in MUC. This module could be used on any Prosody server, and has no code specific to the livechat plugin.
 The way this module works could be standardized one day, by writing a XEP.
 Poll creation This module adds the http://jabber.org/protocol/muc#x-poll disco features on muc-disco#info.
@@ -654,7 +655,7 @@ It uses standards XMPP forms to get the poll creation form and submit it.
 It uses the parseMUCMessage hook to check if messages have x-poll data.
 If so, and if message are not archived, it creates or updates the poll banner.
 When clicking on a choice in the banner, it just sends a message in the chat ("!1" for example).
-As the backend does no localization, it also translate on the fly the english sentences coming from the backend (in the form definition, in poll start/end message, and in bounce/error messages).`,description:"Polls technical documentation",tags:[],title:"Polls",uri:"/peertube-plugin-livechat/eu/technical/polls/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`You can set terms & conditions on the instance level (called “global terms”), or at the streamers’ channels level (called “muc terms”, as it is related to muc rooms).
+As the backend does no localization, it also translate on the fly the english sentences coming from the backend (in the form definition, in poll start/end message, and in bounce/error messages).`,description:"Polls technical documentation",tags:[],title:"Inkestak",uri:"/peertube-plugin-livechat/eu/technical/polls/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`You can set terms & conditions on the instance level (called “global terms”), or at the streamers’ channels level (called “muc terms”, as it is related to muc rooms).
 Backend The mod_muc_peertubelivechat_terms prosody modules handles the terms configuration.
 It has a configuration option for the global terms. It also adds muc terms in the room data.
 When a new occupant session is opened, this modules sends them messages containing the global and muc terms (if set).
@@ -671,9 +672,9 @@ Frontend For standard XMPP clients, terms will be shown as delayed messages.
 For the livechat frontend, there is a livechat-converse-terms Converse plugin that will intercept these messages, and prevent them to be shown in the chat history.
 It will also create infobox at the top of the chat to display the terms content. If muc terms are updated, the new terms will be shown.
 Users can hide the terms. To remember that a user has already hidden the terms, we store the content in localStorage. We will only show terms again if the content in this localStorage changes. We do so for both global terms and muc terms, in two separate localStorage keys. The keys in localstorage does not depends on the room JID or the origin peertube instance. This means that message will be shown again:
-if terms are modified if the user switch to another channel if the user switch to a video from a different peertube instance `,description:"Terms&Conditions implementation",tags:[],title:"Terms&Conditions",uri:"/peertube-plugin-livechat/eu/technical/terms/index.html"},{breadcrumb:"Peertube livechat",content:`If you have new feature requests, bugs, or difficulties to setup the plugin, you can use the Github issue tracker. If possible, try using english or french.
-To have a glimpse to the roadmap for upcoming features, please refer to:
-this github project. the milestones on github. If you are a webdesigner or a ConverseJS/Prosody/XMPP expert, and want to help improve this plugin, you are welcome.`,description:"Bug tracking / New features requests",tags:[],title:"Bug tracking & new features",uri:"/peertube-plugin-livechat/eu/issues/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`The livechat plugin includes a Task Application. The present document describes how this is implemented.
+if terms are modified if the user switch to another channel if the user switch to a video from a different peertube instance `,description:"Terms&Conditions implementation",tags:[],title:"Terms&Conditions",uri:"/peertube-plugin-livechat/eu/technical/terms/index.html"},{breadcrumb:"Peertube livechat",content:`Eginbide berrien eskaerak, akatsak, edo osagarria konfiguratzeko zailtasunak badituzu, GitHubeko arazo-jarraipena erabil dezakezu. Ahal bada, saiatu ingelesez edo frantsesez idazten.
+Datozen eginbideen bide-orriari begirada bat emateko, ikusi:
+GitHub proiektu hau. GitHubeko mugarriak. Web-diseinatzailea edo ConverseJS/Prosody/XMPP aditua bazara, eta osagarri hau hobetzen lagundu nahi baduzu, ongi etorria zara.`,description:"Akatsen jarraipena / Eginbide berrien eskaerak",tags:[],title:"Akatsen jarraipena eta eginbide berriak",uri:"/peertube-plugin-livechat/eu/issues/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`The livechat plugin includes a Task Application. The present document describes how this is implemented.
 Basics This features relies on XEP-0060: Publish-Subscribe. This XEP provide a way to store and retrieve items, and to receive push notifications when an item is created/deleted/modified.
 There is a Prosody Module, mod_pubsub_peertubelivechat, to implement some specific use of the pubsub mechanism.
 This module is also used for Moderator Notes.
@@ -687,8 +688,8 @@ Here is the worflow to create/modify/delete items:
 the frontend send a publish request. backend checks rights. backend sends notifications to all subscribers, including the current users. On the front-end PubSubManager receives the notification, and dispatch it to the relevant component. Unsubscribing When users leaves a MUC room, they are automatically unsubscribed from the “livechat-tasks” node related to this room.
 When users lose the owner/admin affiliation, they are removed from the “livechat-tasks” node subscriptions.
 Items Here we describes the content of node items.
-Task lists Item tag: tasklist XML Namespace: urn:peertube-plugin-livechat:tasklist item childs: name: the text content is the task list name Example: here is an example of IQ stanza to create a task-list item.
-<iq from="user@example.com" id="45cf7543-67bf-4d03-bb5d-a55038a0512a:sendIQ" to="035fcc4b-072f-4827-b296-6998b04e3456@room.example.com" type="set" xmlns="jabber:client" > <pubsub xmlns="http://jabber.org/protocol/pubsub"> <publish node="livechat-tasks"> <item> <tasklist xmlns="urn:peertube-plugin-livechat:tasklist"> <name>Task List Name</name> </tasklist> </item> </publish> </pubsub> </iq>Tasks Item tag: task XML Namespace: urn:peertube-plugin-livechat:task item attributes: done: if present and equal to “true”, means that the task is done list: the list id order: the order of the task in the task list item childs: name: the text content is the task name description: the text content is the task description Example: here is an example of IQ stanza to create a task-list item.
+Zeregin-zerrendak Item tag: tasklist XML Namespace: urn:peertube-plugin-livechat:tasklist item childs: name: the text content is the task list name Example: here is an example of IQ stanza to create a task-list item.
+<iq from="user@example.com" id="45cf7543-67bf-4d03-bb5d-a55038a0512a:sendIQ" to="035fcc4b-072f-4827-b296-6998b04e3456@room.example.com" type="set" xmlns="jabber:client" > <pubsub xmlns="http://jabber.org/protocol/pubsub"> <publish node="livechat-tasks"> <item> <tasklist xmlns="urn:peertube-plugin-livechat:tasklist"> <name>Task List Name</name> </tasklist> </item> </publish> </pubsub> </iq>Zereginak Item tag: task XML Namespace: urn:peertube-plugin-livechat:task item attributes: done: if present and equal to “true”, means that the task is done list: the list id order: the order of the task in the task list item childs: name: the text content is the task name description: the text content is the task description Example: here is an example of IQ stanza to create a task-list item.
 <iq from="user@example.com" id="9fd9a162-1b6c-4b38-a2a1-2485b34f0d8d:sendIQ" to="035fcc4b-072f-4827-b296-6998b04e3456@room.example.com" type="set" xmlns="jabber:client" > <pubsub xmlns="http://jabber.org/protocol/pubsub"> <publish node="livechat-tasks"> <item> <task list="8302c024-c16e-4fbd-aca7-c94cdb2025de" order="0" done="true" xmlns="urn:peertube-plugin-livechat:task" > <name>The task name</name> <description>here is the description</description> </task> </item> </publish> </pubsub> </iq>Note: in the above example, we added done="true" just for the example. Don’t add the attribute if you want not the task to be marked as done (or if you want to undone the task).`,description:"Task Application technical overview",tags:[],title:"Tasks overview",uri:"/peertube-plugin-livechat/eu/technical/tasks/index.html"},{breadcrumb:"Peertube livechat > Technical documentation",content:`The livechat plugin includes a Moderation Notes Application. The present document describes how this is implemented.
 Basics This features relies on XEP-0060: Publish-Subscribe. This XEP provide a way to store and retrieve items, and to receive push notifications when an item is created/deleted/modified.
 There is a Prosody Module, mod_pubsub_peertubelivechat, to implement some specific use of the pubsub mechanism.
@@ -705,244 +706,244 @@ Item tag: note-about XML Namespace: none item attributes: jid: the JID of the oc
 Third partyDisplaying the livechat with 3rd party software.
 Plugin storageData files and folders used on the server
 MUC Slow modeMUC Slow mode XEP
-PollsPolls technical documentation
+InkestakPolls technical documentation
 Terms&ConditionsTerms&Conditions implementation
 Tasks overviewTask Application technical overview
-Moderator notes overviewModerator Notes Application technical overview`,description:"Technical documentation",tags:[],title:"Technical documentation",uri:"/peertube-plugin-livechat/eu/technical/index.html"},{breadcrumb:"Peertube livechat",content:`If you have any question, or if you want to talk about this plugin, you can join this XMPP room with any Jabber client: plugin-livechat-support@room.im.yiny.org.
-If you want to support the project financially, you can contact me by mail at git.[at].john-livingston.fr, or check my Liberapay profile.`,description:"Contact the author",tags:[],title:"Contact me",uri:"/peertube-plugin-livechat/eu/contact/index.html"},{breadcrumb:"Peertube livechat",content:`package.json, COPYRIGHT and LICENSE files contain the license information for this software and its dependencies.
-The plugin is maintained by John Livingston.
-Thanks to David Revoy for his work on Peertube’s mascot, Sepia. The character design is under CC-By licence, and the SVG files used to create some logo and avatars in this plugin are GPLv3.0. PNG files are under CC-By licences, and comes from the Sepia avatar generator, the cat avatar generator, the bird avatar generator, the fenec/mobilizon avatar generator and the abstract avatar generator.
-Thanks to Framasoft for making Peertube possible, for the financial support, and for hosting the project translations on their Weblate instance.
-Thanks to ritimo for the financial support.
-Thanks to Code Lutin and Rétribution Copie Publique for the financial support.
-Thanks to NlNet and the NGI0 Entrust fund for the financial support.
-Thanks to Octopuce for the financial support.
-And thanks to all individual contributors who have made a donation via my liberapay page.`,description:"Plugin Credits",tags:[],title:"Credits",uri:"/peertube-plugin-livechat/eu/credits/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:`Enabling the chat for you live streams Warning Instance administrators can choose to disable or enable chat in specific cases. Information in this section are only true in the default case.
-When you create or modify a Peertube live, there is a “plugin settings” tab:
-In the “plugin settings” tab, there is a “Erabili txata” checkbox. Just check or uncheck it to enable or disable the chat associated to your video.
-Tip There can be other settings in this tab, depending on plugins installed on your Peertube instance.
-Per channel chat On the instance level, Peertube’s administrators can choose if chat rooms are unique per video, or if there will be an unique chat room per channel. Please contact your instance’s administrators for more information on how they configure the livechat plugin.
-Share the chat On top of the chat, there is a “Partekatu txataren esteka” button.
-This button opens a popup, where you can obtain an url to join the chat. This url can be shared.
-The “Embed” tab provide some links to embed the chat in websites, or in your live stream.
-You can customize some options:
-Irakurtzeko soilik: you will only be able to read the chat, not write. This is useful to include the chat content in your live stream (see the OBS documentation). Erabili uneko itxuraren koloreak: if checked, your current theme colors will be added to the url, so that any user that opens the link will have the same color set. Sortu iframe bat txata webgune batean txertatzeko: instead of an url, you will obtain an HTML snippet that you can add to your website to embed the chat. For more information on the “Dock” tab, check the OBS documentation.
-In the “Web” tab, the provided url opens the chat in the Peertube interface. You can share this link to other users to invite them to join the chat.
-The “Partekatu txataren esteka” popup can also contain a “Konektatu XMPP erabiliz” tab. This will only be available if your instance’s administators have enabled an correctly configured this option. Using this option, you can provide a link to join the chat using any XMPP client software. Using such softwares can for example facilitate moderation actions.
-Moderation Please refer to the moderation documentation.
-Include the chat in your video stream Please refer to the OBS documentation.
-Chat persistence By default, the chat is persistent. This means that the room content will be kept for a while. User joining will see messages posted before their arrival.
-You can change the persistence behaviour. Open the chat dropdown menu, and click on “Configure”.
-There are several options that can be changed.
-You can for example set the default and maximum number of messages to return to 0, so that new incomers won’t see any previously sent message.
-You can also uncheck “enable archiving”: if unchecked, messages will be pruned if the server restarts.
-By unchecking “Persistent”, the room will be cleared if there is no more participant.
-Delete the chat content If you want to delete the chat content, open the chat dropdown menu, then click on “Destroy”. A popup will open, asking a confirmation.
-The chat will be automatically recreated each time someone tries to join it as long as the video exists, and has the “Erabili txata” feature activated.`,description:"Some basics about how to setup and use the chat for your live stream",tags:[],title:"Some basics",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/basics/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 8.0.0, and can be disabled by your instance’s admins.
-In the Peertube left menu, there is a “Chatrooms” entry:
-This “Chatrooms” link takes you to a list of your channels. By clicking on a channel, you will then be able to setup some options for your channels:
-Here you can configure:
-Channel’s chat terms & conditions Mute anonymous users default value The slow mode The chat bot Custom emojis More features to come… `,description:"Peertube channel chatrooms configuration",tags:[],title:"Channel configuration",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/channel/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation",content:` Some basicsSome basics about how to setup and use the chat for your live stream
-Channel configurationPeertube channel chatrooms configuration
-AnnouncementsRoom owners and administrators can send special announcements in the chat.
-ModerationPlugin peertube-plugin-livechat advanced moderation features
-Terms & conditionsConfigure channel's chat terms & conditions
-Slow modePlugin peertube-plugin-livechat slow mode
-Moderation delayPlugin peertube-plugin-livechat moderation delay
-Custom emojisPlugin peertube-plugin-livechat custom emojis
-Emojis only modePlugin peertube-plugin-livechat emojis only mode
-PollsYou can create polls to ask viewers their opinion
-Tasks / To-do listsYou can handle tasks and task lists with your moderation team.
-Moderation notesPlugin peertube-plugin-livechat moderation notes
-Chat botChat bot setup
-Special charactersThe bot can automatically moderate messages containing too many special characters.
-No duplicate messageThe bot can automatically moderate duplicate messages.
-Forbidden wordsThe bot can automatically moderate messages containing forbidden words.
-TimersThe bot can send periodically some messages.
-CommandsThe bot can respond to several commands.`,description:"How to setup the chat for your live stream",tags:[],title:"For streamers",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 12.0.0. Room owners and administrators can send special announcements in the chat.
-These messages will be more visible than standard messages.
-To send announcements, owners and administrators will have a “Message type” selector on the top of the message field:
-There are several message types:
-Standard: to send a standard message. Highlight: these messages will simply be highlighted in a blue box. Announcement: these messages will be in a green box, and a bold “Announcement” title will be added. Warning: these messages will be in a rend box, and a bold “Announcement” title will be added. Info User that are not owner or administrator of the chatroom can’t send such messages.
-Warning Note: Standards XMPP clients will display announcements as standard messages.`,description:"Room owners and administrators can send special announcements in the chat.",tags:[],title:"Announcements",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/announcements/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Warning This section is still incomplete.
-Warning This page describes the behaviour of livechat versions >= 10.0.0. There were some changes in the way we manage access rights for Peertube administrators and moderators.
-The chat bot You can use a chat bot, that will help you for moderation. Check the chat bot documentation for more information.
-Accessing moderation tools You can access room settings and moderation tools using the chat dropdown menu at the top of the chat.
-Tip The video owner will be owner of the chat room. This means they can configure the room, delete it, promote other users as admins, …
-Tip Starting with livechat v10.0.0, Peertube instance’s admins and moderators have no special rights on rooms by default. However, they have a special button available on top of the chat: “Become moderator”. Clicking this button will give them owner access on the room.
-You can use ConverseJS moderation commands to moderate the room. When you open the chat room in full screen, there will also be a menu with dedicated commands on the top right.
-Mute anonymous users Info This feature comes with the livechat plugin version 10.2.0. You can prevent anonymous users to send messages. In such case, only registered users will be able to talk in the chat.
-To enable or disable this feature, use the chat dropdown menu, open the “configure” menu. In the form, you will find a “Mute anonymous users” checkbox.
-Anonymous users won’t have the message field, and will see following prompt: “Only registered users can send messages.”
-When this feature is enabled, anonymous users will be assigned the “visitor” role. You can change their role to “participant” if you want to allow some of them to talk.
-If you change the room configuration, all anonymous users will be muted or unmuted.
-You can choose to enable or disable this feature for new chatrooms on the channel configuration page.
-Roles and affiliations There are several roles that can be assignated to users in chat rooms: owner, moderators, member, …
-Warning This section is still incomplete.
-You can promote users as moderators, if you need some help.
-Anonymize moderation actions Info This feature comes with the livechat plugin version 11.0.0. It is possible to anonymize moderation actions, to avoid disclosing who is banning/kicking/… occupants.
-To enable or disable this feature, use the chat dropdown menu, open the “configure” menu. In the form, you will find a “Anonymize moderation actions” checkbox.
-You can choose to enable or disable this feature for new chatrooms on the channel configuration page.
-Participant message history search Info This feature comes with the livechat plugin version 11.0.0. As a room admin or owner, you can search all messages sent by a given participant.
-To do so, you have several ways:
-using the “Search all messages” action in the dropdown menu besides participants in the sidebar using the “Search all messages” action in the dropdown menu besides chat messages Tip To have more space and better readability, open the chat in full-page mode.
-In the search results, there are several informations that are shown at the right of the participant nickname:
-if the current nickname is different than the nickname when the participant has sent the message, the original nickname will be shown you will see the JID (Jabber ID) of the participant you will also see the occupant-id of the participant The search result will also include all messages related to participants who had the same nickname. You can differenciate them by comparing JID and occupant-id.
-Delete room content You can delete old rooms: join the room, and use the menu on the top to destroy the room.
-Instance moderation As Peertube instance moderator or administrator, you will probably need to check that your users are not behaving badly.
-You can list all existing chatrooms: in the plugin settings screen, there is a button «List rooms».
-From there, you can also promote yourself as room moderator by using the “Become moderator” button on the right.`,description:"Plugin peertube-plugin-livechat advanced moderation features",tags:[],title:"Moderation",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/moderation/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 10.2.0. Configuration You can add terms & conditions to your channel. These terms will be shown to all users joining the chat.
-To configure the terms & conditions, go to the channel configuration page:
-URL in the message will be clickable. You can also do some styling: Message Styling.
-Viewers When joining the chat, viewers will see the terms:
-Info Peertube instance’s admin can also set global terms & conditions. If so, these terms will be shown above your channel’s terms.
-Info Anonymous users will only see the terms & conditions once they have chosen their nickname (in other words: once they are able to talk).
-You can change the terms content at any time, it will be instantly updated for all viewers.
-Users can hide the terms & conditions. When doing so, terms won’t be shown again, unless you change the content.
-Info If your Peertube instance allows joining chat with XMPP clients, users using such clients will see the terms as chat messages, coming from a “Peertube” account. When you update terms, they will receive a new message with the update terms content.`,description:"Configure channel's chat terms & conditions",tags:[],title:"Terms & conditions",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/terms/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 8.3.0. Introduction As a streamer, you can choose to rate limit your viewers messages in the chat.
-This can be really usefull to:
-avoid message flooding avoid unreadable chat if there are many viewers talking You can set a number of seconds that users will have to wait after sending a message, before sending another.
-This limitation does not apply to moderators.
-Slow mode option On the channel configuration page, you can set the slow mode option:
-This value will apply as a default value for all your channel’s chatrooms.
-Setting the value to 0 will disable the feature.
-Setting the value to a positive integer will set the period during which users will not be able to post additional messages.
-To modify the value for an already existing room, just open the room “configuration” menu (on top of the chat window), and change the slow mode value in the configuration form.
-For viewers If the slow mode is enabled, users will be informed by a message.
-When they send a message, the input field will be disabled for X seconds (where X is the slow mode duration).
-This limitation does not apply to moderators.`,description:"Plugin peertube-plugin-livechat slow mode",tags:[],title:"Slow mode",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/slow_mode/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 10.3.0. Introduction As a streamer, you can choose to delay messages in the chat, to let some time to moderators to delete messages before they can even be read by other participants.
-When this feature is enabled, moderators will see all messages without any delay. Chat participants won’t see that their own messages are delayed.
-Please note that messages sent by moderators will also be delayed, to avoid them to respond to messages that are not even visible by other participants.
-Moderation delay option On the channel configuration page, you can set the “Moderation delay” option:
-This value will apply as a default value for all your channel’s chatrooms.
-Setting the value to 0 will disable the feature.
-Setting the value to a positive integer will set the delay, in seconds, to apply to messages. Please avoid setting the value too high. Ideally it should not exceed a few seconds (4 or 5 seconds for example).
-To modify the value for an already existing room, just open the room “configuration” menu (on top of the chat window), and change the moderation delay value in the configuration form.
-Warning Currently, this feature has one known bug: users that join the chat will get all messages, even messages that are still pending for other participants. However, messages sent after they joined will be delayed correctly.
-Tip You can combine a short moderation delay (1 second for example) with the moderation bot to delete messages containing swear words before any non-moderator user will see them.
-In the chat As a moderator, you will see the remaining time (in seconds) before the message is broadcasted, just besides the message datetime.`,description:"Plugin peertube-plugin-livechat moderation delay",tags:[],title:"Moderation delay",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/moderation_delay/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 10.1.0. Channel emojis Streamers can add custom emojis to their channels.
-On the channel configuration page, open the “Channel emojis” tab:
-You can configure custom emojis for your channel. These emojis will be available in the emoji picker. Users can also use them by with their short name (for example by writing “:shortname:”).
-You can use emojis in the chat using “:shortname:”. The short name can start and/or end by a colon (:), and only contain alphanumerical characters, underscores and hyphens. It is strongly recommended to start them by a colon, so that users can use autocompletion (by typing “:” then press TAB).
-Import / Export On the channel configuration page, there are an “Import” and an “Export” button. The “Export” button generates a file than you can then import on another channel.
-You can also generate a file to import from any other source (for example you can import your Twitch custom emojis). The file must be a valid JSON file, using the following format:
-[ { "sn": ":short_name:", "url": "https://example.com/image.png" } ] The sn attribute is the short name code. The url attribute can be any image url than your browser can access, or a Data URL representing the file you want to import.`,description:"Plugin peertube-plugin-livechat custom emojis",tags:[],title:"Custom emojis",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/emojis/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 12.0.0. Emojis only mode You can enable an “Emojy only mode” in your chatrooms. When this mode is enabled, participants can only send emojis (standard, or channel custom emojis). Moderators are not affected by this limitation.
-This mode can be usefull for example:
-To avoid spam or offensive message when you are not here to moderate. When there are too many speaking participants, and you can’t no more moderate correctly. To enable or disable this feature, use the chat dropdown menu, open the “configure” menu. In the form, you will find a “Emojis only mode” checkbox.
-If you want to enable it for all your chatrooms at once, open the channel emojis configuration page, and use the “Enable the emoji only mode on all channel’s chatrooms” button.`,description:"Plugin peertube-plugin-livechat emojis only mode",tags:[],title:"Emojis only mode",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/emojis_only/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 10.2.0. Create a poll You can create a new poll by using the “Create a new poll” action in the chat top menu:
-Warning This poll feature should not be considered as a reliable voting system. It is easy to cheat. There is no mechanism to prevent anonymous users to vote multiple times by just reloading the chat. Votes are never fully anonymous, someone having access to the server could see who voted for what choice.
-Poll form Fill the form fields:
-“Question”: the question to ask to you viewers “Poll duration (in minutes)”: the duration for which viewers can vote “Anonymous results”: if checked, votes won’t be publicly visible in the chat “Choice N”: choices that will be presented to viewers You must at least fill the two first choices fields.
-Once you submit the form, the poll will instantly start.
-If there was a previous unfinished poll, it will end and its result will be shown.
-Access rights Every room’s admins can create a new poll.
-When you promote someone as room admin or owner, they gets instant access to the “Create a new poll” action.
-When you remove admin or owner rights to someone, they can’t create new poll. But any existing poll will continue until it ends.
-Every user that is not muted can vote. This means that you can prevent anonymous users to vote by using the “Mute anonymous users” feature.
-Poll workflow When the polls starts, a first message will be sent in the chat, from the account of the user creating the poll.
-A banner will also appear to show the poll, and will be updated regularly with the current votes.
-Viewers can then vote by clicking on their choice, or by sending message like “!1” in the chat.
-Votes counts will be updated regularly in the banner.
-Viewers can change their vote at any time, just by making a new choice. Their precedent choice will be replaced by the new one.
-Tip Anonymous viewers can only vote once they have choosen their nickname.
-If “Anonymous results” is checked, votes won’t be shown to other users. If unchecked, votes will be publicly visible as you will see message like “!1” in the chat.
-Info For viewers using XMPP clients or outdated livechat plugin versions, the banner will not be visible. But they will see the message in the chat and will be able to vote by sending messages with their choices.
-When the poll ends, a new message will be sent in the chat, with the results.
-Info The only way to get old polls results is to search for the poll end message in the chat. For now, polls results are not saved by any other means. So don’t forget to note polls results if you want to keep them.`,description:"You can create polls to ask viewers their opinion",tags:[],title:"Polls",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/polls/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 10.0.0. Introduction The livechat plugin includes a Task Application: a kind of “to-do list” feature where you can create task lists and add tasks to them. Every room’s admins have access to these tasks, so you can edit them collaboratively.
-You can for example use the Task Application to:
-prepare a list of themes you want to discuss during your livestream, so you can be sure you won’t forget anything highlight questions from your viewers, so you can come back to them later without forgetting to answer them … Using the Task Application Opening the Task Application To open the Task Application, there is a “Tasks” button in the top chat menu:
-Clicking this button will toggle the Task Application display:
-Tip To have more space and better readability, open the chat in full-page mode.
-Access rights Every room’s admins have access to the Task Application (read and write access).
-When you promote someone as room admin or owner, they gets instant access to the Task Application. When you remove admin or owner rights to someone, they instantly lose access to the Task Application.
-Task lists By default, there is one task list that has the same name as your livestream.
-You can use the form at the bottom to create a new task list. You can also edit existing task lists using the edit button, or delete any task list. Deleting a task list will also delete all its tasks.
-Task lists are sorted alphabetically.
-Tip All modification are instantly visible in all your browser tabs, and for all room’s admins.
-Tasks Create tasks You can create a task using the button on the right of task lists. This opens a form with two fields: a mandatory task name, and an optional description.
-Edit tasks Tasks can be edited by using the edit button on the right.
-Tasks can be marked complete (or uncomplete) by clicking directly on the checkbox in the list.
-Sorting tasks / change task list You can sort tasks, or move tasks from one list to another, simply using drag & drop.
-Create a task from a chat message You can create a task from a message in a chat, using the “Create a new task” button in the dropdown menu at the right of the message. This will open a dialog box where you can choose which task list you want to add the task into. The task name will be the user nickname, and the task description the message content.
-Using this feature, for example, you can ask your moderators to highlight all chat questions, so you can see them at a glance during your livestream, and check them as answered.`,description:"You can handle tasks and task lists with your moderation team.",tags:[],title:"Tasks / To-do lists",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/tasks/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 11.0.0. Introduction The livechat plugin includes a Moderator Notes Application: you can write some notes, that could be associated to chat participants. Every room’s admins have access to these notes, so they can edit them collaboratively.
-You can for example use this Application to:
-share some notes between moderators take notes about participants that were kicked or caused troubles … Using the Moderator Notes Application Opening the Moderator Notes Application To open the Moderator Notes Application, there is a “Moderation notes” button in the top chat menu:
-Clicking this button will toggle the Application display:
-Tip To have more space and better readability, open the chat in full-page mode.
-Access rights Every room’s admins have access to this Application (read and write access).
-When you promote someone as room admin or owner, they gets instant access to this Application. When you remove admin or owner rights to someone, they instantly lose access to this Application.
-Scope Notes are only available in the room in which you have created them.
-Chatrooms can be releated to video or channel. If you want to keep notes from one video to another, please consider using rooms associated to channels.
-Warning Currently the video vs channel rooms is an instance-wide settings. Only Peertube admins can change it, and it applies to all chatrooms. In the future, this choice will be added in your channel’s options.
-Notes Create/Edit Notes You can use the plus button on the top to create a new note. You can also edit existing notes using the edit button, or delate any note.
-Tip All modification are instantly visible in all your browser tabs, and for all room’s admins.
-You can create a note associated to a participant in several ways:
-using the “Create a new note” action in the dropdown menu besides participants in the sidebar using the “Create a new note” action in the dropdown menu besides chat messages When a note is associated to a participant, you will see their nickname and avatar on the top of the note.
-Notes filtering You can filter notes to find all notes related to a given participant in several ways:
-click on the “Search notes” button that is available on notes to find all notes related to the same participant click on the “Search notes” button in the dropdown menu besides participants in the sidebar click on the “Search notes” button in the dropdown menu besides chat messages You can remove the filter by clicking on the close button.
-When you filters notes on a participant, there are several informations that are shown at the right of the participant nickname:
-if the current nickname is different than the nickname when you created the note, the original nickname will be shown you will see the JID (Jabber ID) of the participant you will also see the occupant-id of the participant The search result will also include all notes related to participants who had the same nickname. So you can also take note for anonymous users (who don’t have any consistent JID or occupant-id). You can differenciate them by comparing JID and occupant-id.
-Sorting notes You can sort notes simply using drag & drop.`,description:"Plugin peertube-plugin-livechat moderation notes",tags:[],title:"Moderation notes",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/moderation_notes/index.html"},{breadcrumb:"Peertube livechat > Documentation > User documentation > For streamers",content:` Info This feature comes with the livechat plugin version 8.0.0, and can be disabled by your instance’s admins.
-You can enable a chat bot on your chatrooms. The bot configuration is made channel per channel, and will apply to all related videos’ chatrooms.
-To access this page, check the channel configuration documentation.
-Once there, you can enable the bot, and setup several options:
-Special charactersThe bot can automatically moderate messages containing too many special characters.
-No duplicate messageThe bot can automatically moderate duplicate messages.
-Forbidden wordsThe bot can automatically moderate messages containing forbidden words.
-TimersThe bot can send periodically some messages.
-CommandsThe bot can respond to several commands.
-The bot will reload instantly when you save the page.`,description:"Chat bot setup",tags:[],title:"Chat bot",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/index.html"},{breadcrumb:"Peertube livechat",content:"",description:"",tags:[],title:"Categories",uri:"/peertube-plugin-livechat/eu/categories/index.html"},{breadcrumb:"",content:` Tip You can use the language selector in the left menu to view this documentation in different languages. Some translations are missing or incomplete. In this case, you’ll see the English version of the text.
-Welcome the Peertube Livechat Plugin documentation.
-Peertube is a decentralized streaming platform, that can provide both live streaming and VOD (Video On Demand) features. The present plugin adds chatting capatibilities to your Peertube installation, allowing viewers to interract with streamers.
-To have a glimpse on this plugin capabilities, checkout the introduction. For more precise informations, please find bellow the summary of this documentation.
-Tip You can use the searchbox in the left menu to quickly find specific documentation parts.
-Info Before updating to a major release, please read the release notes and breaking changes list : CHANGELOG.
-IntroductionIntroduction
-DocumentationPlugin documentation
-User documentationPlugin peertube-plugin-livechat user documentation
-For viewersHow to chat for stream viewers
-OBSDocumentation to stream the chat content using OBS.
-XMPP ClientsConnect to chat using a XMPP client
-For streamersHow to setup the chat for your live stream
-Some basicsSome basics about how to setup and use the chat for your live stream
-Channel configurationPeertube channel chatrooms configuration
-AnnouncementsRoom owners and administrators can send special announcements in the chat.
-ModerationPlugin peertube-plugin-livechat advanced moderation features
-Terms & conditionsConfigure channel's chat terms & conditions
-Slow modePlugin peertube-plugin-livechat slow mode
-Moderation delayPlugin peertube-plugin-livechat moderation delay
-Custom emojisPlugin peertube-plugin-livechat custom emojis
-Emojis only modePlugin peertube-plugin-livechat emojis only mode
-PollsYou can create polls to ask viewers their opinion
-Tasks / To-do listsYou can handle tasks and task lists with your moderation team.
-Moderation notesPlugin peertube-plugin-livechat moderation notes
-Chat botChat bot setup
-Installation guidePlugin peertube-plugin-livechat installation guide
-TroubleshootingSome classic mistakes and workarounds.
-Known issues: CPU CompatibilityFor now, the plugin only works out of the box for x86_64 and arm64 CPU architecture. Here are some instructions for other CPU architectures.
-Upgrade from version older than 6.0.0Important notes when upgrading for an older version.
-Admin documentationPlugin Peertube Livechat administration
-SettingsPlugin Peertube Livechat settings
-External AuthenticationPlugin Peertube Livechat settings - External Authentication
-Prosody mod_firewallAdvanced firewall rules for the Prosody server
-Advanced usageSome advanced features
-XMPP clientsAllow connections using XMPP clients
-Using MatterbridgeUsing Matterbridge to bridge with other chats
-ContributingContributing
-Code of ConductContributor Covenant Code of Conduct
-TranslateTranslate the plugin
-Give your feedbackGive your feedback
-DevelopDevelop
-DocumentationDocument the plugin, or translate the documentation.
-Bug tracking & new featuresBug tracking / New features requests
+Moderator notes overviewModerator Notes Application technical overview`,description:"Technical documentation",tags:[],title:"Technical documentation",uri:"/peertube-plugin-livechat/eu/technical/index.html"},{breadcrumb:"Peertube livechat",content:`Galderarik baduzu, edo osagarri honi buruz hitz egin nahi baduzu, XMPP gela honetara sar zaitezke edozein Jabber bezerorekin: plugin-livechat-support@room.im.yiny.org.
+Proiektua ekonomikoki lagundu nahi baduzu, nirekin harremanetan jar zaitezke git.[at].john-livingston.fr helbidera idatziz, edo ikusi nire Liberapay profila.`,description:"Jarri harremanetan egilearekin",tags:[],title:"Jarri nirekin harremanetan",uri:"/peertube-plugin-livechat/eu/contact/index.html"},{breadcrumb:"Peertube livechat",content:`package.json, COPYRIGHT eta LICENSE fitxategiek software honen eta haren mendekotasunen lizentzia-informazioa dute.
+Osagarria John Livingston-ek mantentzen du.
+Eskerrik asko David Revoyri PeerTuberen maskotan, Sepian, egindako lanagatik. Pertsonaiaren diseinua CC-By lizentziapean dago, eta osagarri honetako logo eta abatar batzuk sortzeko erabilitako SVG fitxategiak GPLv3.0 lizentziapean. PNG fitxategiak CC-By lizentziapean daude, eta hauetatik datoz: Sepia abatar-sortzailea, katu-abatarren sortzailea, txori-abatarren sortzailea, fenek/mobilizon abatarren sortzailea eta abatar abstraktuen sortzailea.
+Eskerrik asko Framasofti PeerTube posible egiteagatik, laguntza ekonomikoagatik, eta proiektuaren itzulpenak beren Weblate instantzian ostatatzeagatik.
+Eskerrik asko ritimo-ri laguntza ekonomikoagatik.
+Eskerrik asko Code Lutin-i eta Rétribution Copie Publique-ri laguntza ekonomikoagatik.
+Eskerrik asko NlNet-i eta NGI0 Entrust funtsari laguntza ekonomikoagatik.
+Eskerrik asko Octopuce-ri laguntza ekonomikoagatik.
+Eta eskerrik asko nire Liberapay orriaren bidez dohaintza egin duten laguntzaile guztiei.`,description:"Osagarriaren kredituak",tags:[],title:"Kredituak",uri:"/peertube-plugin-livechat/eu/credits/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:`Txata gaitzea zure zuzeneko igorpenetarako Warning Instantziako administratzaileek txata kasu jakin batzuetan desgaitzea edo gaitzea aukera dezakete. Atal honetako informazioa kasu lehenetsian soilik da egia.
+PeerTube zuzeneko bat sortzen edo aldatzen duzunean, “osagarriaren ezarpenak” fitxa bat dago:
+“Osagarriaren ezarpenak” fitxan, “Erabili txata” kontrol-lauki bat dago. Markatu edo desmarkatu zure bideoari lotutako txata gaitzeko edo desgaitzeko.
+Tip Fitxa honetan beste ezarpen batzuk egon daitezke, zure PeerTube instantzian instalatutako osagarrien arabera.
+Kanaleko txata Instantzia mailan, PeerTubeko administratzaileek aukera dezakete txat-gelak bideo bakoitzeko bakarrak izatea, edo kanal bakoitzeko txat-gela bakarra egotea. Jarri harremanetan zure instantziako administratzaileekin livechat osagarria nola konfiguratzen duten jakiteko.
+Partekatu txata Txataren goialdean, “Partekatu txataren esteka” botoi bat dago.
+Botoi honek leiho bat irekitzen du, non txatera sartzeko URL bat lor dezakezun. URL hau parteka daiteke.
+“Txertatu” fitxak txata webguneetan edo zure zuzeneko igorpenean txertatzeko esteka batzuk eskaintzen ditu.
+Aukera batzuk pertsonaliza ditzakezu:
+Irakurtzeko soilik: txata irakurri baino ezin izango duzu egin, ez idatzi. Erabilgarria da txataren edukia zure zuzeneko igorpenean sartzeko (ikusi OBS dokumentazioa). Erabili uneko itxuraren koloreak: markatuta badago, zure uneko gaiaren koloreak URLari gehituko zaizkio, esteka irekitzen duen edozein erabiltzailek kolore-sorta bera izan dezan. Sortu iframe bat txata webgune batean txertatzeko: URL baten ordez, zure webgunean txata txertatzeko gehi dezakezun HTML zati bat lortuko duzu. “Panela” fitxari buruzko informazio gehiagorako, ikusi OBS dokumentazioa.
+“Web” fitxan, emandako URLak txata PeerTuberen interfazean irekitzen du. Esteka hau beste erabiltzaile batzuekin parteka dezakezu, txatera sartzera gonbidatzeko.
+“Partekatu txataren esteka” leihoak “Konektatu XMPP erabiliz” fitxa bat ere izan dezake. Zure instantziako administratzaileek aukera hau gaitu eta behar bezala konfiguratu badute soilik egongo da erabilgarri. Aukera hau erabiliz, txatera edozein XMPP bezero-software erabiliz sartzeko esteka bat eman dezakezu. Horrelako softwareak erabiltzeak, adibidez, moderazio-ekintzak erraz ditzake.
+Moderazioa Ikusi moderazioaren dokumentazioa.
+Sartu txata zure bideo-igorpenean Ikusi OBS dokumentazioa.
+Txataren iraunkortasuna Lehenespenez, txata iraunkorra da. Horrek esan nahi du gelaren edukia denbora batez gordeko dela. Sartzen diren erabiltzaileek iritsi aurretik argitaratutako mezuak ikusiko dituzte.
+Iraunkortasunaren portaera alda dezakezu. Ireki txataren goitibeherako menua, eta egin klik “Konfiguratu” aukeran.
+Alda daitezkeen hainbat aukera daude.
+Adibidez, itzuli beharreko mezu kopuru lehenetsia eta maximoa 0an ezar ditzakezu, iritsi berriek aurretik bidalitako mezurik ikus ez dezaten.
+“Gaitu artxibatzea” ere desmarka dezakezu: desmarkatuta badago, mezuak ezabatu egingo dira zerbitzaria berrabiarazten bada.
+“Iraunkorra” desmarkatuz gero, gela garbitu egingo da parte-hartzailerik geratzen ez denean.
+Ezabatu txataren edukia Txataren edukia ezabatu nahi baduzu, ireki txataren goitibeherako menua, eta egin klik “Suntsitu” aukeran. Leiho bat irekiko da, berrespena eskatuz.
+Txata automatikoki berriz sortuko da norbait bertara sartzen saiatzen den bakoitzean, bideoa existitzen den eta “Erabili txata” eginbidea aktibatuta duen bitartean.`,description:"Zure zuzeneko igorpenerako txata konfiguratu eta erabiltzeko oinarri batzuk",tags:[],title:"Oinarri batzuk",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/basics/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa",content:` Oinarri batzukZure zuzeneko igorpenerako txata konfiguratu eta erabiltzeko oinarri batzuk
+Kanalaren konfigurazioaPeerTube kanalen txat-gelen konfigurazioa
+IragarpenakGelen jabeek eta administratzaileek iragarpen bereziak bidal ditzakete txatean.
+Moderazioapeertube-plugin-livechat osagarriaren moderazio-eginbide aurreratuak
+BaldintzakKonfiguratu kanalaren txataren baldintzak
+Modu motelapeertube-plugin-livechat osagarriaren modu motela
+Moderazio-atzerapenapeertube-plugin-livechat osagarriaren moderazio-atzerapena
+Emoji pertsonalizatuakpeertube-plugin-livechat osagarriaren emoji pertsonalizatuak
+Emoji soilik moduapeertube-plugin-livechat osagarriaren emoji soilik modua
+InkestakInkestak sor ditzakezu ikusleei beren iritzia galdetzeko
+Zereginak / Egitekoen zerrendakZereginak eta zeregin-zerrendak kudea ditzakezu zure moderazio-taldearekin.
+Moderazio-oharrakpeertube-plugin-livechat osagarriaren moderazio-oharrak
+TxatbotaTxatbotaren konfigurazioa
+Karaktere bereziakBotak automatikoki modera ditzake karaktere berezi gehiegi dituzten mezuak.
+Mezu bikoiztuen debekuaBotak automatikoki modera ditzake mezu bikoiztuak.
+Debekatutako hitzakBotak automatikoki modera ditzake debekatutako hitzak dituzten mezuak.
+TenporizadoreakBotak aldian-aldian mezu batzuk bidal ditzake.
+KomandoakBotak hainbat komandori erantzun diezaieke.`,description:"Nola konfiguratu txata zure zuzeneko igorpenerako",tags:[],title:"Igorleentzat",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 8.0.0 bertsioarekin dator, eta zure instantziako administratzaileek desgai dezakete.
+PeerTuberen ezkerreko menuan, “Txat-gelak” sarrera bat dago:
+“Txat-gelak” esteka honek zure kanalen zerrenda batera eramaten zaitu. Kanal batean klik eginez, zure kanaletarako aukera batzuk konfiguratu ahal izango dituzu:
+Hemen hau konfigura dezakezu:
+Kanalaren txataren baldintzak Mututu erabiltzaile anonimoak balio lehenetsia Modu motela Txatbota Emoji pertsonalizatuak Eginbide gehiago etortzeko… `,description:"PeerTube kanalen txat-gelen konfigurazioa",tags:[],title:"Kanalaren konfigurazioa",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/channel/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 12.0.0 bertsioarekin dator. Gelen jabeek eta administratzaileek iragarpen bereziak bidal ditzakete txatean.
+Mezu hauek mezu estandarrak baino ikusgarriagoak izango dira.
+Iragarpenak bidaltzeko, jabeek eta administratzaileek “Mezu mota” hautatzaile bat izango dute mezu-eremuaren goialdean:
+Hainbat mezu mota daude:
+Estandarra: mezu estandar bat bidaltzeko. Nabarmendua: mezu hauek koadro urdin batean nabarmenduko dira, besterik gabe. Iragarpena: mezu hauek koadro berde batean egongo dira, eta “Iragarpena” izenburu lodi bat gehituko zaie. Abisua: mezu hauek koadro gorri batean egongo dira, eta “Iragarpena” izenburu lodi bat gehituko zaie. Info Txat-gelaren jabe edo administratzaile ez diren erabiltzaileek ezin dituzte horrelako mezuak bidali.
+Warning Oharra: XMPP bezero estandarrek iragarpenak mezu estandar gisa erakutsiko dituzte.`,description:"Gelen jabeek eta administratzaileek iragarpen bereziak bidal ditzakete txatean.",tags:[],title:"Iragarpenak",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/announcements/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Warning Atal hau osatu gabe dago oraindik.
+Warning Orri honek livechat >= 10.0.0 bertsioen portaera deskribatzen du. Aldaketa batzuk egon ziren PeerTubeko administratzaile eta moderatzaileen sarbide-eskubideak kudeatzeko moduan.
+Txatbota Txatbot bat erabil dezakezu, moderazioan lagunduko dizuna. Ikusi txatbotaren dokumentazioa informazio gehiagorako.
+Moderazio-tresnetara sartzea Gelaren ezarpenetara eta moderazio-tresnetara sar zaitezke txataren goialdeko goitibeherako menua erabiliz.
+Tip Bideoaren jabea txat-gelaren jabea izango da. Horrek esan nahi du gela konfigura dezakeela, ezabatu, beste erabiltzaile batzuk administratzaile bihurtu, …
+Tip Livechat v10.0.0 bertsiotik aurrera, PeerTube instantziako administratzaileek eta moderatzaileek ez dute eskubide berezirik geletan lehenespenez. Hala ere, botoi berezi bat dute txataren goialdean: “Bihurtu moderatzaile”. Botoi honetan klik eginez, gelaren jabe-sarbidea emango zaie.
+ConverseJSren moderazio-komandoak erabil ditzakezu gela moderatzeko. Txat-gela pantaila osoan irekitzen duzunean, goian eskuinean komando espezifikoak dituen menu bat ere egongo da.
+Mututu erabiltzaile anonimoak Info Eginbide hau livechat osagarriaren 10.2.0 bertsioarekin dator. Erabiltzaile anonimoei mezuak bidaltzea eragotz diezaiekezu. Kasu horretan, izena emandako erabiltzaileek soilik hitz egin ahal izango dute txatean.
+Eginbide hau gaitzeko edo desgaitzeko, erabili txataren goitibeherako menua, eta ireki “konfiguratu” menua. Inprimakian, “Mututu erabiltzaile anonimoak” kontrol-lauki bat aurkituko duzu.
+Erabiltzaile anonimoek ez dute mezu-eremurik izango, eta mezu hau ikusiko dute: “Izena emandako erabiltzaileek soilik bidal ditzakete mezuak.”
+Eginbide hau gaituta dagoenean, erabiltzaile anonimoei “bisitari” rola esleituko zaie. Haien rola “parte-hartzaile” bihur dezakezu, horietako batzuei hitz egiten utzi nahi badiezu.
+Gelaren konfigurazioa aldatzen baduzu, erabiltzaile anonimo guztiak mututu edo desmututu egingo dira.
+Txat-gela berrietarako eginbide hau gaitzea edo desgaitzea aukera dezakezu kanalaren konfigurazio-orrian.
+Rolak eta afiliazioak Txat-geletan erabiltzaileei hainbat rol esleitu dakizkieke: jabea, moderatzaileak, kidea, …
+Warning Atal hau osatu gabe dago oraindik.
+Erabiltzaileak moderatzaile bihur ditzakezu, laguntza behar baduzu.
+Anonimizatu moderazio-ekintzak Info Eginbide hau livechat osagarriaren 11.0.0 bertsioarekin dator. Moderazio-ekintzak anonimiza daitezke, nork debekatzen/kanporatzen/… dituen parte-hartzaileak ez ezagutarazteko.
+Eginbide hau gaitzeko edo desgaitzeko, erabili txataren goitibeherako menua, eta ireki “konfiguratu” menua. Inprimakian, “Anonimizatu moderazio-ekintzak” kontrol-lauki bat aurkituko duzu.
+Txat-gela berrietarako eginbide hau gaitzea edo desgaitzea aukera dezakezu kanalaren konfigurazio-orrian.
+Parte-hartzaile baten mezu-historiaren bilaketa Info Eginbide hau livechat osagarriaren 11.0.0 bertsioarekin dator. Gelaren administratzaile edo jabe gisa, parte-hartzaile jakin batek bidalitako mezu guztiak bila ditzakezu.
+Horretarako, hainbat modu dituzu:
+alboko barrako parte-hartzaileen ondoko goitibeherako menuko “Bilatu mezu guztiak” ekintza erabiliz txat-mezuen ondoko goitibeherako menuko “Bilatu mezu guztiak” ekintza erabiliz Tip Leku gehiago eta irakurgarritasun hobea izateko, ireki txata orri osoko moduan.
+Bilaketaren emaitzetan, hainbat informazio erakusten dira parte-hartzailearen ezizenaren eskuinean:
+uneko ezizena parte-hartzaileak mezua bidali zuenekoaren desberdina bada, jatorrizko ezizena erakutsiko da parte-hartzailearen JIDa (Jabber IDa) ikusiko duzu parte-hartzailearen occupant-id ere ikusiko duzu Bilaketaren emaitzak ezizen bera izan duten parte-hartzaileei lotutako mezu guztiak ere izango ditu. JIDa eta occupant-id alderatuz bereiz ditzakezu.
+Ezabatu gelaren edukia Gela zaharrak ezaba ditzakezu: sartu gelara, eta erabili goiko menua gela suntsitzeko.
+Instantziaren moderazioa PeerTube instantziako moderatzaile edo administratzaile gisa, ziurrenik egiaztatu beharko duzu zure erabiltzaileak gaizki portatzen ez direla.
+Dauden txat-gela guztiak zerrenda ditzakezu: osagarriaren ezarpenen pantailan, «Zerrendatu gelak» botoi bat dago.
+Hortik, zeure burua gelaren moderatzaile ere bihur dezakezu, eskuineko “Bihurtu moderatzaile” botoia erabiliz.`,description:"peertube-plugin-livechat osagarriaren moderazio-eginbide aurreratuak",tags:[],title:"Moderazioa",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/moderation/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 10.2.0 bertsioarekin dator. Konfigurazioa Baldintzak gehi ditzakezu zure kanalean. Baldintza hauek txatera sartzen diren erabiltzaile guztiei erakutsiko zaizkie.
+Baldintzak konfiguratzeko, joan kanalaren konfigurazio-orrira:
+Mezuko URLetan klik egin ahal izango da. Estilo batzuk ere eman ditzakezu: Mezuen estiloa.
+Ikusleak Txatera sartzean, ikusleek baldintzak ikusiko dituzte:
+Info PeerTube instantziako administratzaileek baldintza orokorrak ere ezar ditzakete. Hala bada, baldintza horiek zure kanalaren baldintzen gainean erakutsiko dira.
+Info Erabiltzaile anonimoek beren ezizena aukeratu ondoren soilik ikusiko dituzte baldintzak (hau da: hitz egiteko gai direnean).
+Baldintzen edukia edozein unetan alda dezakezu; berehala eguneratuko da ikusle guztientzat.
+Erabiltzaileek baldintzak ezkuta ditzakete. Hala eginez gero, baldintzak ez dira berriz erakutsiko, edukia aldatzen ez baduzu behintzat.
+Info Zure PeerTube instantziak XMPP bezeroekin txatera sartzea baimentzen badu, bezero horiek erabiltzen dituztenek baldintzak txat-mezu gisa ikusiko dituzte, “Peertube” kontu batetik etorrita. Baldintzak eguneratzen dituzunean, mezu berri bat jasoko dute baldintzen eduki eguneratuarekin.`,description:"Konfiguratu kanalaren txataren baldintzak",tags:[],title:"Baldintzak",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/terms/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 8.3.0 bertsioarekin dator. Sarrera Igorle gisa, zure ikusleen mezuen maiztasuna muga dezakezu txatean.
+Hau oso erabilgarria izan daiteke:
+mezu-uholdeak saihesteko ikusle asko hizketan ari badira, txata irakurtezina izatea saihesteko Erabiltzaileek mezu bat bidali ondoren beste bat bidali aurretik itxaron beharko duten segundo kopurua ezar dezakezu.
+Muga hau ez zaie moderatzaileei aplikatzen.
+Modu motelaren aukera Kanalaren konfigurazio-orrian, modu motelaren aukera ezar dezakezu:
+Balio hau balio lehenetsi gisa aplikatuko zaie zure kanaleko txat-gela guztiei.
+Balioa 0an ezartzeak eginbidea desgaituko du.
+Balioa zenbaki oso positibo batean ezartzeak erabiltzaileek mezu gehigarririk argitaratu ezin duten epea ezarriko du.
+Lehendik dagoen gela baten balioa aldatzeko, ireki gelaren “konfigurazioa” menua (txat-leihoaren goialdean), eta aldatu modu motelaren balioa konfigurazio-inprimakian.
+Ikusleentzat Modu motela gaituta badago, erabiltzaileei mezu baten bidez jakinaraziko zaie.
+Mezu bat bidaltzen dutenean, idazteko eremua desgaituta egongo da X segundoz (X modu motelaren iraupena izanik).
+Muga hau ez zaie moderatzaileei aplikatzen.`,description:"peertube-plugin-livechat osagarriaren modu motela",tags:[],title:"Modu motela",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/slow_mode/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 10.3.0 bertsioarekin dator. Sarrera Igorle gisa, txateko mezuak atzeratzea aukera dezakezu, moderatzaileei denbora emateko mezuak ezabatzeko beste parte-hartzaileek irakurri aurretik.
+Eginbide hau gaituta dagoenean, moderatzaileek mezu guztiak atzerapenik gabe ikusiko dituzte. Txateko parte-hartzaileek ez dute ikusiko beren mezuak atzeratuta daudenik.
+Kontuan hartu moderatzaileek bidalitako mezuak ere atzeratuko direla, beste parte-hartzaileek oraindik ikusten ez dituzten mezuei erantzun ez diezaieten.
+Moderazio-atzerapenaren aukera Kanalaren konfigurazio-orrian, “Moderazio-atzerapena” aukera ezar dezakezu:
+Balio hau balio lehenetsi gisa aplikatuko zaie zure kanaleko txat-gela guztiei.
+Balioa 0an ezartzeak eginbidea desgaituko du.
+Balioa zenbaki oso positibo batean ezartzeak mezuei aplikatu beharreko atzerapena ezarriko du, segundotan. Saihestu balio handiegia ezartzea. Egokiena da segundo gutxi batzuk ez gainditzea (4 edo 5 segundo, adibidez).
+Lehendik dagoen gela baten balioa aldatzeko, ireki gelaren “konfigurazioa” menua (txat-leihoaren goialdean), eta aldatu moderazio-atzerapenaren balioa konfigurazio-inprimakian.
+Warning Une honetan, eginbide honek akats ezagun bat du: txatera sartzen diren erabiltzaileek mezu guztiak jasoko dituzte, baita beste parte-hartzaileentzat oraindik zain dauden mezuak ere. Hala ere, sartu ondoren bidalitako mezuak behar bezala atzeratuko dira.
+Tip Moderazio-atzerapen labur bat (segundo 1, adibidez) moderazio-botarekin konbina dezakezu, irain-hitzak dituzten mezuak moderatzaile ez den inork ikusi aurretik ezabatzeko.
+Txatean Moderatzaile gisa, mezua zabaldu aurretik geratzen den denbora (segundotan) ikusiko duzu, mezuaren data eta orduaren ondoan.`,description:"peertube-plugin-livechat osagarriaren moderazio-atzerapena",tags:[],title:"Moderazio-atzerapena",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/moderation_delay/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 10.1.0 bertsioarekin dator. Kanalaren emojiak Igorleek emoji pertsonalizatuak gehi ditzakete beren kanaletan.
+Kanalaren konfigurazio-orrian, ireki “Kanalaren emojiak” fitxa:
+Emoji pertsonalizatuak konfigura ditzakezu zure kanalerako. Emoji hauek emoji-hautatzailean egongo dira erabilgarri. Erabiltzaileek beren izen laburrarekin ere erabil ditzakete (adibidez, “:izenlaburra:” idatziz).
+Emojiak txatean erabil ditzakezu “:izenlaburra:” idatziz. Izen laburra bi puntuz (:) has edo buka daiteke, eta karaktere alfanumerikoak, azpimarrak eta marratxoak soilik izan ditzake. Oso gomendagarria da bi punturekin hastea, erabiltzaileek osatze automatikoa erabil dezaten (":" idatzi eta TAB sakatuz).
+Inportatu / Esportatu Kanalaren konfigurazio-orrian, “Inportatu” eta “Esportatu” botoiak daude. “Esportatu” botoiak fitxategi bat sortzen du, gero beste kanal batean inporta dezakezuna.
+Beste edozein iturburutatik inportatzeko fitxategi bat ere sor dezakezu (adibidez, zure Twitch emoji pertsonalizatuak inporta ditzakezu). Fitxategiak baliozko JSON fitxategia izan behar du, formatu hau erabiliz:
+[ { "sn": ":short_name:", "url": "https://example.com/image.png" } ] sn atributua izen laburraren kodea da. url atributua zure nabigatzaileak atzi dezakeen edozein irudi-URL izan daiteke, edo inportatu nahi duzun fitxategia adierazten duen Data URL bat.`,description:"peertube-plugin-livechat osagarriaren emoji pertsonalizatuak",tags:[],title:"Emoji pertsonalizatuak",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/emojis/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 12.0.0 bertsioarekin dator. Emoji soilik modua “Emoji soilik modua” gai dezakezu zure txat-geletan. Modu hau gaituta dagoenean, parte-hartzaileek emojiak baino ezin dituzte bidali (estandarrak edo kanalaren emoji pertsonalizatuak). Moderatzaileei ez die eragiten muga honek.
+Modu hau erabilgarria izan daiteke, adibidez:
+Spama edo mezu iraingarriak saihesteko, moderatzeko bertan ez zaudenean. Hizketan ari diren parte-hartzaile gehiegi daudenean, eta ezin duzunean jada behar bezala moderatu. Eginbide hau gaitzeko edo desgaitzeko, erabili txataren goitibeherako menua, eta ireki “konfiguratu” menua. Inprimakian, “Emoji soilik modua” kontrol-lauki bat aurkituko duzu.
+Zure txat-gela guztietan batera gaitu nahi baduzu, ireki kanalaren emojien konfigurazio-orria, eta erabili “Gaitu emoji soilik modua kanalaren txat-gela guztietan” botoia.`,description:"peertube-plugin-livechat osagarriaren emoji soilik modua",tags:[],title:"Emoji soilik modua",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/emojis_only/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 10.2.0 bertsioarekin dator. Sortu inkesta bat Inkesta berri bat sor dezakezu txataren goiko menuko “Sortu inkesta berri bat” ekintza erabiliz:
+Warning Inkesta-eginbide hau ez litzateke bozketa-sistema fidagarritzat hartu behar. Erraza da tranpa egitea. Ez dago mekanismorik erabiltzaile anonimoek hainbat aldiz bozka dezaten eragozteko, txata birkargatze hutsarekin. Botoak ez dira inoiz guztiz anonimoak; zerbitzarirako sarbidea duen norbaitek ikus dezake nork zer aukeraren alde bozkatu duen.
+Inkesta-inprimakia Bete inprimakiaren eremuak:
+“Galdera”: zure ikusleei egin beharreko galdera “Inkestaren iraupena (minututan)”: ikusleek bozkatu dezaketen denbora “Emaitza anonimoak”: markatuta badago, botoak ez dira publikoki ikusiko txatean “N. aukera”: ikusleei aurkeztuko zaizkien aukerak Gutxienez lehen bi aukeren eremuak bete behar dituzu.
+Inprimakia bidali bezain laster, inkesta hasiko da.
+Aurretik amaitu gabeko inkesta bat bazegoen, amaitu egingo da eta haren emaitza erakutsiko da.
+Sarbide-eskubideak Gela bakoitzeko administratzaile guztiek sor dezakete inkesta berri bat.
+Norbait gelaren administratzaile edo jabe bihurtzen duzunean, berehala izango du “Sortu inkesta berri bat” ekintzarako sarbidea.
+Norbaiti administratzaile edo jabe eskubideak kentzen dizkiozunean, ezin izango du inkesta berririk sortu. Baina lehendik dagoen edozein inkestak amaitu arte jarraituko du.
+Mutututa ez dagoen erabiltzaile orok bozka dezake. Horrek esan nahi du erabiltzaile anonimoei bozkatzea eragotz diezaiekezula “Mututu erabiltzaile anonimoak” eginbidea erabiliz.
+Inkestaren fluxua Inkesta hastean, lehen mezu bat bidaliko da txatean, inkesta sortzen duen erabiltzailearen kontutik.
+Banner bat ere agertuko da inkesta erakusteko, eta aldian-aldian eguneratuko da uneko botoekin.
+Ondoren, ikusleek bozka dezakete beren aukeran klik eginez, edo “!1” bezalako mezu bat txatean bidaliz.
+Boto kopuruak aldian-aldian eguneratuko dira bannerrean.
+Ikusleek edozein unetan alda dezakete beren botoa, aukera berri bat eginez, besterik gabe. Aurreko aukera berriarekin ordeztuko da.
+Tip Ikusle anonimoek beren ezizena aukeratu ondoren soilik bozka dezakete.
+“Emaitza anonimoak” markatuta badago, botoak ez zaizkie beste erabiltzaileei erakutsiko. Desmarkatuta badago, botoak publikoki ikusiko dira, “!1” bezalako mezuak ikusiko baitituzu txatean.
+Info XMPP bezeroak edo livechat osagarriaren bertsio zaharkituak erabiltzen dituzten ikusleentzat, bannerra ez da ikusiko. Baina mezua txatean ikusiko dute, eta bozkatu ahal izango dute beren aukerak dituzten mezuak bidaliz.
+Inkesta amaitzean, mezu berri bat bidaliko da txatean, emaitzekin.
+Info Inkesta zaharren emaitzak lortzeko modu bakarra txatean inkestaren amaierako mezua bilatzea da. Oraingoz, inkesten emaitzak ez dira beste inolako modutan gordetzen. Beraz, ez ahaztu inkesten emaitzak idaztea gorde nahi badituzu.`,description:"Inkestak sor ditzakezu ikusleei beren iritzia galdetzeko",tags:[],title:"Inkestak",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/polls/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 10.0.0 bertsioarekin dator. Sarrera Livechat osagarriak Zereginen Aplikazio bat dakar: “egitekoen zerrenda” moduko eginbide bat, non zeregin-zerrendak sor ditzakezun eta haietan zereginak gehitu. Gela bakoitzeko administratzaile guztiek zeregin hauetarako sarbidea dute, elkarlanean editatu ahal izateko.
+Adibidez, Zereginen Aplikazioa erabil dezakezu:
+zure zuzeneko igorpenean landu nahi dituzun gaien zerrenda bat prestatzeko, ezer ahaztuko ez duzula ziurtatzeko zure ikusleen galderak nabarmentzeko, geroago haietara itzuli eta erantzutea ahaztu gabe … Zereginen Aplikazioa erabiltzea Zereginen Aplikazioa irekitzea Zereginen Aplikazioa irekitzeko, “Zereginak” botoi bat dago txataren goiko menuan:
+Botoi honetan klik eginez, Zereginen Aplikazioa erakutsi edo ezkutatuko da:
+Tip Leku gehiago eta irakurgarritasun hobea izateko, ireki txata orri osoko moduan.
+Sarbide-eskubideak Gela bakoitzeko administratzaile guztiek Zereginen Aplikaziorako sarbidea dute (irakurtzeko eta idazteko).
+Norbait gelaren administratzaile edo jabe bihurtzen duzunean, berehala izango du Zereginen Aplikaziorako sarbidea. Norbaiti administratzaile edo jabe eskubideak kentzen dizkiozunean, berehala galduko du Zereginen Aplikaziorako sarbidea.
+Zeregin-zerrendak Lehenespenez, zure zuzeneko igorpenaren izen bera duen zeregin-zerrenda bat dago.
+Behealdeko inprimakia erabil dezakezu zeregin-zerrenda berri bat sortzeko. Lehendik dauden zeregin-zerrendak ere edita ditzakezu editatzeko botoia erabiliz, edo edozein zeregin-zerrenda ezabatu. Zeregin-zerrenda bat ezabatzeak haren zeregin guztiak ere ezabatuko ditu.
+Zeregin-zerrendak alfabetikoki ordenatuta daude.
+Tip Aldaketa guztiak berehala ikusten dira zure nabigatzaileko fitxa guztietan, eta gelako administratzaile guztientzat.
+Zereginak Sortu zereginak Zeregin bat sor dezakezu zeregin-zerrenden eskuineko botoia erabiliz. Horrek bi eremu dituen inprimaki bat irekiko du: zereginaren izen derrigorrezkoa, eta aukerako deskribapen bat.
+Editatu zereginak Zereginak eskuineko editatzeko botoia erabiliz edita daitezke.
+Zereginak osatutzat (edo osatu gabetzat) marka daitezke zerrendako kontrol-laukian zuzenean klik eginez.
+Zereginak ordenatzea / zeregin-zerrenda aldatzea Zereginak ordena ditzakezu, edo zerrenda batetik bestera eraman, arrastatu eta jareginez, besterik gabe.
+Sortu zeregin bat txat-mezu batetik Txateko mezu batetik zeregin bat sor dezakezu, mezuaren eskuineko goitibeherako menuko “Sortu zeregin berri bat” botoia erabiliz. Horrek elkarrizketa-koadro bat irekiko du, zeregina zein zeregin-zerrendatan gehitu nahi duzun aukeratzeko. Zereginaren izena erabiltzailearen ezizena izango da, eta zereginaren deskribapena mezuaren edukia.
+Eginbide hau erabiliz, adibidez, zure moderatzaileei txateko galdera guztiak nabarmentzeko eska diezaiekezu, zure zuzeneko igorpenean begirada batez ikusteko eta erantzundakoak markatzeko.`,description:"Zereginak eta zeregin-zerrendak kudea ditzakezu zure moderazio-taldearekin.",tags:[],title:"Zereginak / Egitekoen zerrendak",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/tasks/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 11.0.0 bertsioarekin dator. Sarrera Livechat osagarriak Moderatzaileen Oharren Aplikazio bat dakar: ohar batzuk idatz ditzakezu, txateko parte-hartzaileei lotu daitezkeenak. Gela bakoitzeko administratzaile guztiek ohar hauetarako sarbidea dute, elkarlanean editatu ahal izateko.
+Adibidez, Aplikazio hau erabil dezakezu:
+moderatzaileen artean ohar batzuk partekatzeko kanporatu diren edo arazoak sortu dituzten parte-hartzaileei buruzko oharrak hartzeko … Moderatzaileen Oharren Aplikazioa erabiltzea Moderatzaileen Oharren Aplikazioa irekitzea Moderatzaileen Oharren Aplikazioa irekitzeko, “Moderazio-oharrak” botoi bat dago txataren goiko menuan:
+Botoi honetan klik eginez, Aplikazioa erakutsi edo ezkutatuko da:
+Tip Leku gehiago eta irakurgarritasun hobea izateko, ireki txata orri osoko moduan.
+Sarbide-eskubideak Gela bakoitzeko administratzaile guztiek Aplikazio honetarako sarbidea dute (irakurtzeko eta idazteko).
+Norbait gelaren administratzaile edo jabe bihurtzen duzunean, berehala izango du Aplikazio honetarako sarbidea. Norbaiti administratzaile edo jabe eskubideak kentzen dizkiozunean, berehala galduko du Aplikazio honetarako sarbidea.
+Esparrua Oharrak sortu dituzun gelan soilik daude erabilgarri.
+Txat-gelak bideo bati edo kanal bati lotuta egon daitezke. Bideo batetik bestera oharrak gorde nahi badituzu, kontuan hartu kanalei lotutako gelak erabiltzea.
+Warning Une honetan, bideoko edo kanaleko gelen aukera instantzia osoko ezarpena da. PeerTubeko administratzaileek soilik alda dezakete, eta txat-gela guztiei aplikatzen zaie. Etorkizunean, aukera hau zure kanalaren aukeretan gehituko da.
+Oharrak Sortu/editatu oharrak Goiko gehi botoia erabil dezakezu ohar berri bat sortzeko. Lehendik dauden oharrak ere edita ditzakezu editatzeko botoia erabiliz, edo edozein ohar ezabatu.
+Tip Aldaketa guztiak berehala ikusten dira zure nabigatzaileko fitxa guztietan, eta gelako administratzaile guztientzat.
+Parte-hartzaile bati lotutako ohar bat hainbat modutan sor dezakezu:
+alboko barrako parte-hartzaileen ondoko goitibeherako menuko “Sortu ohar berri bat” ekintza erabiliz txat-mezuen ondoko goitibeherako menuko “Sortu ohar berri bat” ekintza erabiliz Ohar bat parte-hartzaile bati lotuta dagoenean, haren ezizena eta abatarra ikusiko dituzu oharraren goialdean.
+Oharren iragazketa Oharrak iragaz ditzakezu parte-hartzaile jakin bati lotutako ohar guztiak aurkitzeko, hainbat modutan:
+egin klik oharretan dagoen “Bilatu oharrak” botoian, parte-hartzaile berari lotutako ohar guztiak aurkitzeko egin klik alboko barrako parte-hartzaileen ondoko goitibeherako menuko “Bilatu oharrak” botoian egin klik txat-mezuen ondoko goitibeherako menuko “Bilatu oharrak” botoian Iragazkia ken dezakezu ixteko botoian klik eginez.
+Parte-hartzaile baten arabera oharrak iragaztean, hainbat informazio erakusten dira parte-hartzailearen ezizenaren eskuinean:
+uneko ezizena oharra sortu zenuenekoaren desberdina bada, jatorrizko ezizena erakutsiko da parte-hartzailearen JIDa (Jabber IDa) ikusiko duzu parte-hartzailearen occupant-id ere ikusiko duzu Bilaketaren emaitzak ezizen bera izan duten parte-hartzaileei lotutako ohar guztiak ere izango ditu. Beraz, erabiltzaile anonimoei buruzko oharrak ere har ditzakezu (JID edo occupant-id koherenterik ez dutenak). JIDa eta occupant-id alderatuz bereiz ditzakezu.
+Oharrak ordenatzea Oharrak ordena ditzakezu arrastatu eta jareginez, besterik gabe.`,description:"peertube-plugin-livechat osagarriaren moderazio-oharrak",tags:[],title:"Moderazio-oharrak",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/moderation_notes/index.html"},{breadcrumb:"Peertube livechat > Dokumentazioa > Erabiltzaile-dokumentazioa > Igorleentzat",content:` Info Eginbide hau livechat osagarriaren 8.0.0 bertsioarekin dator, eta zure instantziako administratzaileek desgai dezakete.
+Txatbot bat gai dezakezu zure txat-geletan. Botaren konfigurazioa kanalez kanal egiten da, eta lotutako bideoen txat-gela guztiei aplikatuko zaie.
+Orri honetara sartzeko, ikusi kanalaren konfigurazioaren dokumentazioa.
+Bertan, bota gai dezakezu eta hainbat aukera konfiguratu:
+Karaktere bereziakBotak automatikoki modera ditzake karaktere berezi gehiegi dituzten mezuak.
+Mezu bikoiztuen debekuaBotak automatikoki modera ditzake mezu bikoiztuak.
+Debekatutako hitzakBotak automatikoki modera ditzake debekatutako hitzak dituzten mezuak.
+TenporizadoreakBotak aldian-aldian mezu batzuk bidal ditzake.
+KomandoakBotak hainbat komandori erantzun diezaieke.
+Bota berehala birkargatuko da orria gordetzen duzunean.`,description:"Txatbotaren konfigurazioa",tags:[],title:"Txatbota",uri:"/peertube-plugin-livechat/eu/documentation/user/streamers/bot/index.html"},{breadcrumb:"Peertube livechat",content:"",description:"",tags:[],title:"Categories",uri:"/peertube-plugin-livechat/eu/categories/index.html"},{breadcrumb:"",content:` Tip Ezkerreko menuko hizkuntza-hautatzailea erabil dezakezu dokumentazio hau hainbat hizkuntzatan ikusteko. Itzulpen batzuk falta dira edo osatu gabe daude. Kasu horretan, testuaren ingelesezko bertsioa ikusiko duzu.
+Ongi etorri PeerTube Livechat osagarriaren dokumentaziora.
+PeerTube bideo-plataforma deszentralizatu bat da, zuzeneko igorpenak eta VOD (eskariko bideoa) eginbideak eskain ditzakeena. Osagarri honek txat-gaitasunak gehitzen dizkio zure PeerTube instalazioari, ikusleei igorleekin elkarreragiteko aukera emanez.
+Osagarri honen gaitasunei begirada bat emateko, ikusi sarrera. Informazio zehatzagoa izateko, behean duzu dokumentazio honen aurkibidea.
+Tip Ezkerreko menuko bilaketa-koadroa erabil dezakezu dokumentazioaren atal zehatzak azkar aurkitzeko.
+Info Bertsio nagusi batera eguneratu aurretik, irakurri bertsio-oharrak eta aldaketa hausleen zerrenda: CHANGELOG.
+SarreraSarrera
+DokumentazioaOsagarriaren dokumentazioa
+Erabiltzaile-dokumentazioapeertube-plugin-livechat osagarriaren erabiltzaile-dokumentazioa
+IkusleentzatNola txateatu igorpenen ikusleek
+OBSTxataren edukia OBS erabiliz igortzeko dokumentazioa.
+XMPP bezeroakKonektatu txatera XMPP bezero bat erabiliz
+IgorleentzatNola konfiguratu txata zure zuzeneko igorpenerako
+Oinarri batzukZure zuzeneko igorpenerako txata konfiguratu eta erabiltzeko oinarri batzuk
+Kanalaren konfigurazioaPeerTube kanalen txat-gelen konfigurazioa
+IragarpenakGelen jabeek eta administratzaileek iragarpen bereziak bidal ditzakete txatean.
+Moderazioapeertube-plugin-livechat osagarriaren moderazio-eginbide aurreratuak
+BaldintzakKonfiguratu kanalaren txataren baldintzak
+Modu motelapeertube-plugin-livechat osagarriaren modu motela
+Moderazio-atzerapenapeertube-plugin-livechat osagarriaren moderazio-atzerapena
+Emoji pertsonalizatuakpeertube-plugin-livechat osagarriaren emoji pertsonalizatuak
+Emoji soilik moduapeertube-plugin-livechat osagarriaren emoji soilik modua
+InkestakInkestak sor ditzakezu ikusleei beren iritzia galdetzeko
+Zereginak / Egitekoen zerrendakZereginak eta zeregin-zerrendak kudea ditzakezu zure moderazio-taldearekin.
+Moderazio-oharrakpeertube-plugin-livechat osagarriaren moderazio-oharrak
+TxatbotaTxatbotaren konfigurazioa
+Instalazio-gidapeertube-plugin-livechat osagarriaren instalazio-gida
+Arazoak konpontzeaOhiko akats batzuk eta haien konponbideak.
+Arazo ezagunak: PUZ bateragarritasunaOraingoz, osagarriak x86_64 eta arm64 PUZ arkitekturetan soilik funtzionatzen du zuzenean. Hona hemen beste PUZ arkitektura batzuetarako argibide batzuk.
+6.0.0 baino zaharragoa den bertsio batetik eguneratzeaOhar garrantzitsuak bertsio zaharrago batetik eguneratzean.
+Administrazio-dokumentazioaPeerTube Livechat osagarriaren administrazioa
+EzarpenakPeerTube Livechat osagarriaren ezarpenak
+Kanpoko autentifikazioaPeerTube Livechat osagarriaren ezarpenak - Kanpoko autentifikazioa
+Prosody mod_firewallProsody zerbitzariaren suebaki-arau aurreratuak
+Erabilera aurreratuaEginbide aurreratu batzuk
+XMPP bezeroakBaimendu konexioak XMPP bezeroak erabiliz
+Matterbridge erabiltzeaMatterbridge erabiltzea beste txat batzuekin zubia egiteko
+LagunduLagundu
+Jokabide-kodeaContributor Covenant jokabide-kodea
+ItzuliItzuli osagarria
+Eman zure iritziaEman zure iritzia
+GaratuGaratu
+DokumentazioaDokumentatu osagarria, edo itzuli dokumentazioa.
+Akatsen jarraipena eta eginbide berriakAkatsen jarraipena / Eginbide berrien eskaerak
 Technical documentationTechnical documentation
 Source codeSource code organization
 Third partyDisplaying the livechat with 3rd party software.
 Plugin storageData files and folders used on the server
 MUC Slow modeMUC Slow mode XEP
-PollsPolls technical documentation
+InkestakPolls technical documentation
 Terms&ConditionsTerms&Conditions implementation
 Tasks overviewTask Application technical overview
 Moderator notes overviewModerator Notes Application technical overview
-Contact meContact the author
-CreditsPlugin Credits`,description:"Peertube plugin livechat documentation",tags:[],title:"Peertube livechat",uri:"/peertube-plugin-livechat/eu/index.html"},{breadcrumb:"Peertube livechat",content:"",description:"",tags:[],title:"Tags",uri:"/peertube-plugin-livechat/eu/tags/index.html"}]
+Jarri nirekin harremanetanJarri harremanetan egilearekin
+KredituakOsagarriaren kredituak`,description:"PeerTube livechat osagarriaren dokumentazioa",tags:[],title:"Peertube livechat",uri:"/peertube-plugin-livechat/eu/index.html"},{breadcrumb:"Peertube livechat",content:"",description:"",tags:[],title:"Tags",uri:"/peertube-plugin-livechat/eu/tags/index.html"}]
