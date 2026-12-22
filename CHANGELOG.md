@@ -4,6 +4,7 @@
 
 ### Minor changes and fixes
 
+* Fix #854: avatar handling with Peertube v9.0.0 + object storage - #855 (Thanks [Chocobozzz](https://github.com/Chocobozzz)).
 * Translation updates.
 
 ## 15.0.0
