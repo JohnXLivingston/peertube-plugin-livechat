@@ -368,7 +368,7 @@ async function getProsodyConfig (options: RegisterServerOptionsV5): Promise<Pros
   config.useDefaultPersistent()
 
   config.useManageRoomsApi(apikey)
-  config.usePeertubeVCards(basePeertubeUrl)
+  config.usePeertubeVCards(basePeertubeUrl, publicServerUrl)
   if (paths.avatars && paths.avatarsFiles) {
     config.useAnonymousRandomVCards(paths.avatars, paths.avatarsFiles)
   }

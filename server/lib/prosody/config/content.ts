@@ -506,10 +506,11 @@ class ProsodyConfigContent {
     this.muc.set('peertubelivechat_test_peertube_api_url', apiurl)
   }
 
-  usePeertubeVCards (peertubeUrl: string): void {
+  usePeertubeVCards (peertubeUrl: string, peertubePublicUrl: string): void {
     if (this.authenticated) {
       this.authenticated.add('modules_enabled', 'vcard_peertubelivechat')
       this.authenticated.set('peertubelivechat_vcard_peertube_url', peertubeUrl)
+      this.authenticated.set('peertubelivechat_vcard_peertube_public_url', peertubePublicUrl)
     }
   }
 

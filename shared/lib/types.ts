@@ -7,7 +7,9 @@
 
 interface ActorImage {
   width: number
-  path: string
+  // Since Peertube v9.0.0, path is null when the file is stored in object storage. Use `fileUrl` instead
+  path: string | null
+  fileUrl?: string
   url?: string
   createdAt: Date | string
   updatedAt: Date | string
