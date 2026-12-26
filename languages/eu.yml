@@ -621,3 +621,6 @@ videos_list_description: |
   Zuzenekoak ez diren bideoak izan daitezke. Bat lerro bakoitzeko. <br />
   Iruzkinak gehi ditzakezu: # karakterearen ondorengo guztia kenduko da, eta lerro hutsak ez dira kontuan hartuko.<br />
   Ez gehitu bideo pribaturik, UUIDak interfazera bidaliko baitira.
+restart_prosody_html: |
+  Txat-zerbitzariak (Prosody) funtzionatzen ez badu, berrabiarazten saia zaitezke honetan klik eginez:
+  <a class="peertube-plugin-livechat-restart-prosody">Berrabiarazi Prosody</a>.
