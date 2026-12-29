@@ -4,14 +4,14 @@
 
 ### Minor changes and fixes
 
-* Peertube v9.1 compatibility - #860 ((Thanks [Chocobozzz](https://github.com/Chocobozzz)).
+* Peertube v9.1 compatibility -  [#860](https://github.com/JohnXLivingston/peertube-plugin-livechat/pull/860) (Thanks [Chocobozzz](https://github.com/Chocobozzz)).
 * Translation updates.
 
 ## 15.0.1
 
 ### Minor changes and fixes
 
-* Fix #854: avatar handling with Peertube v9.0.0 + object storage - #855 (Thanks [Chocobozzz](https://github.com/Chocobozzz)).
+* Fix #854: avatar handling with Peertube v9.0.0 + object storage - [#855](https://github.com/JohnXLivingston/peertube-plugin-livechat/pull/855) (Thanks [Chocobozzz](https://github.com/Chocobozzz)).
 * Upgrading dependencies.
 * Translation updates.
 
@@ -19,7 +19,7 @@
 
 ### New features
 
-* Peertube v9.0.0 compatibility: Add horizontal scalability support - #824 (Thanks [Chocobozzz](https://github.com/Chocobozzz))
+* Peertube v9.0.0 compatibility: Add horizontal scalability support - [#824](https://github.com/JohnXLivingston/peertube-plugin-livechat/pull/824) (Thanks [Chocobozzz](https://github.com/Chocobozzz))
 * New "Restart chat server" button in the plugin settings.
 
 ### Minor changes and fixes
