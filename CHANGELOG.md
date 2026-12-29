@@ -1,5 +1,12 @@
 # Changelog
 
+## 15.0.2
+
+### Minor changes and fixes
+
+* Peertube v9.1 compatibility - #860 ((Thanks [Chocobozzz](https://github.com/Chocobozzz)).
+* Translation updates.
+
 ## 15.0.1
 
 ### Minor changes and fixes
