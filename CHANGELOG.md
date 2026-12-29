@@ -5,6 +5,7 @@
 ### Minor changes and fixes
 
 * Peertube v9.1 compatibility -  [#860](https://github.com/JohnXLivingston/peertube-plugin-livechat/pull/860) (Thanks [Chocobozzz](https://github.com/Chocobozzz)).
+* Upgrading dependencies.
 * Translation updates.
 
 ## 15.0.1
