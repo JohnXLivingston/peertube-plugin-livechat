@@ -6,6 +6,7 @@ import type { RegisterServerOptions } from '@peertube/peertube-types'
 import type { Router, Request, Response, NextFunction } from 'express'
 import { asyncMiddleware } from '../middlewares/async'
 import { Emojis } from '../emojis'
+import * as path from 'path'
 
 export async function initEmojisRouter (
   options: RegisterServerOptions,
@@ -34,7 +35,10 @@ export async function initEmojisRouter (
           return
         }
 
-        res.sendFile(emojis.channelCustomEmojisDefinitionPath(channelId))
+        const definitionPath = emojis.channelCustomEmojisDefinitionPath(channelId)
+        // Express 5 (Peertube >= 9.1) answers a 404 if a parent directory starts with a dot
+        // Using `root` disables this check for the storage directory
+        res.sendFile(path.basename(definitionPath), { root: path.dirname(definitionPath) })
       } catch (err) {
         logger.error(err)
         res.sendStatus(500)
@@ -70,9 +74,12 @@ export async function initEmojisRouter (
           return
         }
 
+        const filePath = emojis.channelCustomEmojisFilePath(channelId, fileName)
         res.sendFile(
-          emojis.channelCustomEmojisFilePath(channelId, fileName),
+          path.basename(filePath),
           {
+            // See the note about Express 5 above
+            root: path.dirname(filePath),
             immutable: true,
             maxAge: 1000 * 60 * 60 * 24 // 24h
           },

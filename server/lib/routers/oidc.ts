@@ -40,7 +40,7 @@ async function initOIDCRouter (options: RegisterServerOptions): Promise<Router> 
   const router = getRouter()
   const logger = peertubeHelpers.logger
 
-  router.get('/:type?/connect', asyncMiddleware(
+  router.get(['/connect', '/:type/connect'], asyncMiddleware(
     async (req: Request, res: Response, next: NextFunction) => {
       const singletonType = req.params.type ?? 'custom'
       logger.info('[oidc router] OIDC connect call (' + singletonType + ')')
@@ -108,8 +108,8 @@ async function initOIDCRouter (options: RegisterServerOptions): Promise<Router> 
       }
     }
   )
-  router.get('/:type?/cb', cbHandler)
-  router.post('/:type?/cb', cbHandler)
+  router.get(['/cb', '/:type/cb'], cbHandler)
+  router.post(['/cb', '/:type/cb'], cbHandler)
 
   return router
 }
