@@ -44,7 +44,7 @@
     "@lit/context": "^1.1.6",
     "@lit/task": "^1.0.3",
     "@peertube/feed": "^5.6.0",
-    "@peertube/peertube-types": "^5.2.0",
+    "@peertube/peertube-types": "^9.0.1",
     "@stylistic/eslint-plugin": "^3.1.0",
     "@tsconfig/node16": "^16.1.10",
     "@types/async": "^3.2.26",
